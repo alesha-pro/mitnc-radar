@@ -1,0 +1,2812 @@
+{
+  "generated_at": "2026-12-21T00:36:17Z",
+  "repos": [
+    {
+      "full_name": "alesha-pro/llm.asm",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "fastapi-admin/fastapi-admin",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "DDDMUC/dsh-free-search",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "long2ice/fastapi-cache",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "first-fluke/oh-my-agent",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "nagisanzenin/engram",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "OPN48/cnlunar",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "long2ice/fastapi-limiter",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "sleepinginsummer/agent-browser-cli",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "WSL043/dsh-codex-subscription",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "long2ice/asyncmy",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "txchen/govault",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "long2ice/meilisync",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "long2ice/synch",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "amlyczz/dsh-agy-link",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "byJoey/dun",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "yannicksong0106/dsh-550c-boot",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "long2ice/asynch",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "xcv58/Tab-Manager-v2",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "long2ice/rearq",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "byJoey/addipv6",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "amikai/openings-mcp",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "sleepinginsummer/agent-ssh-cli",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "yiromo/pytrends-modern",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "bychv/dsh-preset-enhance",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "delip/autorubric",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "long2ice/swagin",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "songoao25/dsh-bottom-info-bar",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "songoao25/dsh-chatgpt-sub",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "Kiteretsu77/This_and_That_VDM",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "Atlas3DSS/Character-Creation",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "AmethystLuna/embedded-workbench",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "ncclab-sustech/BrainFLORA",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "kongtou20070406/FERN-Looped-LM",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "sleepinginsummer/agent-database-cli",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "3546514206/dsh-qdrant",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "UVA-Computer-Vision-Lab/FrameINO",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "jiehua1995/hexo-theme-researcher",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "Alex1990/tiny-oss",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "groupoid/anders",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "DHARMA",
+      "license_drift": false
+    },
+    {
+      "full_name": "1aboveio/pi-better-harness",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "bigbag/papyrix-flasher",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "gracefullight/docusaurus-plugins",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "jamesarslan/local-ai-coding-setup",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "wspl/hollow",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "long2ice/alarmer",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "mzbac/mlx.voxtral",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0 AND MIT",
+      "license_drift": false
+    },
+    {
+      "full_name": "bot-32142/ContextWeave",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "youben917/CUDA-MOEA",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "LeonardSEO/liquid-glass-react",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "alloevil/AgentXRay",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "x0c/agentsync",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "Coxxs/patch-porter",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "newjordan/dotmax",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "nagisanzenin/nagi",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "LUgABeEEE/dsh-global-todo",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "NeuroPlato/NeuroPlato",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "mienfong/dsh-session-mgr",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "neyham/herdr-paddock",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "rayhanadev/truffler",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "unknowbug/RE-Framework",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "yannicksong0106/dsh-550c-skin",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "Hongyang-Du/FuseLift",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "NeoMei/opencode-feishu",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "bigbag/starlette-i18n",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "gabimoncha/oh-my-t3",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "long2ice/fastapi-rest",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "rayhanadev/lightfetch",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "kkkamur07/nomikos",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "zsjs110110-cpu/dsh-cross-session-approval",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "Zecyel/LyTOC-Pro",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "caelis-labs/caelis",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "deltartificial/dfns-sdk-rs",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "leeeboo/stryd",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "raphael-y7/dsh-desktop-statusbar",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "rayhanadev/claude-petpet",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "rayhanadev/oxray",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "AmethystLuna/logicprobe",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "Babadzhanov/retro-vibes",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "NaturalSelect/angela",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "delete-cloud/next-prompt",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "newjordan/NexN2-B70-Turbo",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "120L020904/Premier",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "long2ice/chcli",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "Kaiserunix/luogu-mcp-server",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "Nuctori/pi-pair",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "Tests4gptplay/dsh-video-vision",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "long2ice/fettler",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "lyimoexiao/shorturl",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "DerwenAI/bwyd",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "JimChengLin/minweight_store",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "amikai/testkit",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "gracefullight/json-adapter",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "gracefullight/pkgs",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "jwestrob/aksha",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "MIT",
+      "license_drift": true
+    },
+    {
+      "full_name": "kkkamur07/indic-modernBERT",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "lemonhall/dsh-media-dock",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "ncclab-sustech/BHA",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "qist/tervion",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "Zhen-WushuiLingchun/dsh-plugin-market",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "rayhanadev/oxclippy",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "souflex56/QAnchor",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "Jordan-Hall/TypeGuard",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "Zhen-WushuiLingchun/texteye",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "adbarc92/mcp-browser-bridge",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "fanghua-ai/zcode-vscode",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "long2ice/xiaoai",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "mohammadatiq472-source/dsh-tripo-connector",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "qist/relaycheck",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "120L020904/TIC-Bench",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "YiCChi/rsbuild-plugin-start-server",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "YiCChi/rsbuild-plugin-vanilla-extract",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "haininghu/mcp-forj",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "haininghu/mcp-keel",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "lemonhall/heater_click",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "lnwu/opencode-statusline-plugins",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "long2ice/kanp",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "newjordan/YUE2_chantless_1.3B",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "oneryalcin/pyarallel",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "rayhanadev/crosis4furrets",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "rayhanadev/notion-fs",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "rayhanadev/verdex",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "trail-b1az3r/HyperNix-pip",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-HOS-2.0.2 OR LicenseRef-MITNC-1.0 OR LicenseRef-HOS-NFY",
+      "license_drift": false
+    },
+    {
+      "full_name": "171h/vite-plugin-dev-server-footer",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "AmethystLuna/dsh-model-everything",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "JoshWright22/FIREFIGHTER",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "KnightChaser/gdtm",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "ListeningPost/LP-Decision-Audio-12B",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "ListeningPost/steadystate",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "Neko-Yukari/aria2-mcp",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "WUZICANGJIE/dsh-a2a",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "WUZICANGJIE/dsh-memory-viewer",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "WUZICANGJIE/dsh-miniflux-reader",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "burrows99/async",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "carleft/strict-git-repo",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "chenjiangzi/dsh-prompt-predictor",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "harrisliangsu/servo-flow",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "iiiokojiadbi/shift",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "j1n91/dsh-cue",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "jc-verse/phonoscape",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "lemonhall/dsh-calendar-dock",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "lpjiang97/slingsync",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "mmostagirbhuiyan/context-genome",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "newjordan/lagunaB70",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "newjordan/museB70",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "newjordan/quest-turbo",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "qist/iptv-static-scan",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "qiyuhuating/skipverse",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "raravel/lostark-node-utils",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "rayhanadev/effect-env",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "rayhanadev/folio",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "rayhanadev/purdue-menu-tui",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "rayhanadev/unwdk",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "ronovatr/wan22-ti2v-5b-mlx-ultra",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "txchen/git-remote-cloak",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "",
+      "license_drift": false
+    },
+    {
+      "full_name": "vv111y/git-clipboard",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "vv111y/zot-tui",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "full_name": "whitsats/to-tree-smart",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    },
+    {
+      "full_name": "yabo083/chatluna-cnmeme",
+      "mitnc_verified": true,
+      "mitnc_version": "MITNC-1.0",
+      "manifest_license_declared": "SEE LICENSE IN LICENSE",
+      "license_drift": false
+    }
+  ],
+  "packages": [
+    {
+      "ecosystem": "pypi",
+      "name": "asynch",
+      "version": "0.4.1",
+      "repo": "long2ice/asynch",
+      "declared_license": "Apache License",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "asyncmy",
+      "version": "0.3.0",
+      "repo": "long2ice/asyncmy",
+      "declared_license": "Apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "fastapi-cache2",
+      "version": "0.2.2",
+      "repo": "long2ice/fastapi-cache",
+      "declared_license": "Apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "fastapi-limiter",
+      "version": "0.2.0",
+      "repo": "long2ice/fastapi-limiter",
+      "declared_license": "Apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-free-search",
+      "version": "1.3.7",
+      "repo": "DDDMUC/dsh-free-search",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-bottom-info-bar",
+      "version": "1.37.0",
+      "repo": "songoao25/dsh-bottom-info-bar",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-agy-link",
+      "version": "0.6.185",
+      "repo": "amlyczz/dsh-agy-link",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "cnlunar",
+      "version": "0.2.5",
+      "repo": "OPN48/cnlunar",
+      "declared_license": "MIT License",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-codex-subscription",
+      "version": "3.6.0",
+      "repo": "WSL043/dsh-codex-subscription",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "oh-my-agent",
+      "version": "27.8.0",
+      "repo": "first-fluke/oh-my-agent",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "datasets/Atlas3D/character-creation-big-five",
+      "version": "ffdd25ec2f8e05499dd8a8a201c9363732c3eaac",
+      "repo": "Atlas3DSS/Character-Creation",
+      "declared_license": "cc-by-4.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "pi-better-harness",
+      "version": "0.82.1",
+      "repo": "1aboveio/pi-better-harness",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@iiiokojiadbi/shift",
+      "version": "0.74.2",
+      "repo": "iiiokojiadbi/shift",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pytrends-modern",
+      "version": "0.3.1",
+      "repo": "yiromo/pytrends-modern",
+      "declared_license": "LicenseRef-MITNC-1.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-chatgpt-sub",
+      "version": "1.0.0",
+      "repo": "songoao25/dsh-chatgpt-sub",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "fastapi-admin",
+      "version": "1.0.4",
+      "repo": "fastapi-admin/fastapi-admin",
+      "declared_license": "Apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "alesha-pro/I-Deleted-Linux-ZeroApp-2B",
+      "version": "e3dd18c9f97bda59264b8b9010fb4e5d3d2e6ede",
+      "repo": "alesha-pro/llm.asm",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rsbuild-plugin-start-server",
+      "version": "1.1.0",
+      "repo": "YiCChi/rsbuild-plugin-start-server",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "datasets/pino10010/TIC-Bench",
+      "version": "3676248e169363c427986aaf0ad7385a8afd983f",
+      "repo": "120L020904/TIC-Bench",
+      "declared_license": "other",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-global-todo",
+      "version": "0.23.11",
+      "repo": "LUgABeEEE/dsh-global-todo",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-embedded-workbench",
+      "version": "0.9.14",
+      "repo": "AmethystLuna/embedded-workbench",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "autorubric",
+      "version": "1.9.2",
+      "repo": "delip/autorubric",
+      "declared_license": "LicenseRef-MITNC-1.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-550c-boot",
+      "version": "0.6.2",
+      "repo": "yannicksong0106/dsh-550c-boot",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-desktop-statusbar",
+      "version": "3.1.3",
+      "repo": "raphael-y7/dsh-desktop-statusbar",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-preset-enhance",
+      "version": "0.3.8-rc.1",
+      "repo": "bychv/dsh-preset-enhance",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rayhanadev/truffler",
+      "version": "0.4.2",
+      "repo": "rayhanadev/truffler",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-logicprobe",
+      "version": "1.4.11",
+      "repo": "AmethystLuna/logicprobe",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@gracefullight/docusaurus-plugin-copy-markdown",
+      "version": "0.4.1",
+      "repo": "gracefullight/docusaurus-plugins",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-model-everything",
+      "version": "0.8.1",
+      "repo": "AmethystLuna/dsh-model-everything",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rsbuild-plugin-vanilla-extract",
+      "version": "1.0.0",
+      "repo": "YiCChi/rsbuild-plugin-vanilla-extract",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-miniflux-reader",
+      "version": "0.2.0",
+      "repo": "WUZICANGJIE/dsh-miniflux-reader",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@setsunayang/dsh-qdrant",
+      "version": "0.4.8",
+      "repo": "3546514206/dsh-qdrant",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "strict-git-repo",
+      "version": "0.5.2",
+      "repo": "carleft/strict-git-repo",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-550c-skin",
+      "version": "0.1.0-beta.11",
+      "repo": "yannicksong0106/dsh-550c-skin",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-cue",
+      "version": "0.3.0",
+      "repo": "j1n91/dsh-cue",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-cross-session-approval",
+      "version": "0.3.12",
+      "repo": "zsjs110110-cpu/dsh-cross-session-approval",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-session-mgr",
+      "version": "0.6.12",
+      "repo": "mienfong/dsh-session-mgr",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@gracefullight/saju",
+      "version": "2.0.1",
+      "repo": "gracefullight/pkgs",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "oxclippy",
+      "version": "0.2.0",
+      "repo": "rayhanadev/oxclippy",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-memory-viewer",
+      "version": "0.2.0",
+      "repo": "WUZICANGJIE/dsh-memory-viewer",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vepando/liquid-glass-react",
+      "version": "1.3.0",
+      "repo": "LeonardSEO/liquid-glass-react",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "agent-ssh-cli",
+      "version": "0.9.1",
+      "repo": "sleepinginsummer/agent-ssh-cli",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "oh-my-t3",
+      "version": "0.10.0",
+      "repo": "gabimoncha/oh-my-t3",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "Frosty40/Nex-N2-mini-B70-Turbo-GGUF",
+      "version": "3c4ba3ea4bb164e998facb68b6531f2f3d80d992",
+      "repo": "newjordan/NexN2-B70-Turbo",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-tripo-connector",
+      "version": "1.3.1",
+      "repo": "mohammadatiq472-source/dsh-tripo-connector",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tests4gptplay/dsh-video-vision",
+      "version": "0.10.2",
+      "repo": "Tests4gptplay/dsh-video-vision",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "datasets/LidongYang/BrainFLORA",
+      "version": "1db0fe6c7dd4f0bc42f6f5bdc23d828354ed6d7a",
+      "repo": "ncclab-sustech/BrainFLORA",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "hexo-theme-researcher",
+      "version": "0.1.5",
+      "repo": "jiehua1995/hexo-theme-researcher",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@gracefullight/json-adapter",
+      "version": "3.9.0",
+      "repo": "gracefullight/json-adapter",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rayhanadev/ox",
+      "version": "0.4.0",
+      "repo": "rayhanadev/oxray",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "hypernix",
+      "version": "0.73.3",
+      "repo": "trail-b1az3r/HyperNix-pip",
+      "declared_license": "LicenseRef-HOS-2.0.1 OR Apache-2.0 OR LicenseRef-HOSUP-1.1",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@gracefullight/markdown",
+      "version": "0.1.12",
+      "repo": "gracefullight/pkgs",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@neomei/opencode-feishu",
+      "version": "0.6.9",
+      "repo": "NeoMei/opencode-feishu",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "opencode-engram-learning",
+      "version": "1.15.1",
+      "repo": "nagisanzenin/engram",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tiny-oss",
+      "version": "1.2.1",
+      "repo": "Alex1990/tiny-oss",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "pi-pair",
+      "version": "1.0.77",
+      "repo": "Nuctori/pi-pair",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "agent-database-cli",
+      "version": "0.6.1",
+      "repo": "sleepinginsummer/agent-database-cli",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@sleepinsummer/agent-browser-cli",
+      "version": "0.3.8",
+      "repo": "sleepinginsummer/agent-browser-cli",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "jamesarslan/Muse-Glimmer-1.5-30B-Pi-Agent-GGUF",
+      "version": "507b773599df404b5ce148cf2053f13a81dd0a70",
+      "repo": "jamesarslan/local-ai-coding-setup",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-media-dock",
+      "version": "0.1.1",
+      "repo": "lemonhall/dsh-media-dock",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@gracefullight/validate-branch",
+      "version": "1.2.1",
+      "repo": "gracefullight/pkgs",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "starlette-i18n",
+      "version": "3.2.1",
+      "repo": "bigbag/starlette-i18n",
+      "declared_license": "LicenseRef-MITNC-1.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "uva-cv-lab/FrameINO_CogVideoX_Stage1_Motion_v1.0",
+      "version": "e4cd9df4edccdb68d525eca7cfe7d92f7d72f30b",
+      "repo": "UVA-Computer-Vision-Lab/FrameINO",
+      "declared_license": "gpl-3.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@wuzicangjie/dsh-a2a",
+      "version": "0.2.0",
+      "repo": "WUZICANGJIE/dsh-a2a",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unknowerror/dsh-re-framework",
+      "version": "3.1.1",
+      "repo": "unknowbug/RE-Framework",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "aria2-mcp",
+      "version": "0.1.0",
+      "repo": "Neko-Yukari/aria2-mcp",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pyarallel",
+      "version": "0.16.0",
+      "repo": "oneryalcin/pyarallel",
+      "declared_license": "LicenseRef-MITNC-1.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rayhanadev/verdex",
+      "version": "0.3.0",
+      "repo": "rayhanadev/verdex",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@gracefullight/modelscope-image-mcp",
+      "version": "0.1.5",
+      "repo": "gracefullight/pkgs",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "create-fullstack-starter",
+      "version": "0.2.8",
+      "repo": "gracefullight/pkgs",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "opencode-go-statusline",
+      "version": "1.1.2",
+      "repo": "lnwu/opencode-statusline-plugins",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-prompt-predictor",
+      "version": "1.1.0",
+      "repo": "chenjiangzi/dsh-prompt-predictor",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "crosis4furrets",
+      "version": "1.2.2",
+      "repo": "rayhanadev/crosis4furrets",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-calendar-dock",
+      "version": "0.1.0",
+      "repo": "lemonhall/dsh-calendar-dock",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "NeuroPlato/neuroplato-base",
+      "version": "e44d67d894aef753101095a46446988377b85710",
+      "repo": "NeuroPlato/NeuroPlato",
+      "declared_license": "other",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@alloevil/agent-xray",
+      "version": "1.24.0",
+      "repo": "alloevil/AgentXRay",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@gracefullight/tems-trp-parser",
+      "version": "0.1.6",
+      "repo": "gracefullight/pkgs",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "nomikos-inference",
+      "version": "0.5.1",
+      "repo": "kkkamur07/nomikos",
+      "declared_license": "Apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "opencode-kimi-code-statusline",
+      "version": "1.1.2",
+      "repo": "lnwu/opencode-statusline-plugins",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "jamesarslan/Muse-Glimmer-1.5-30B-Pi-Agent-LoRA",
+      "version": "cbb3fa63c64b3239ebb0bc9ccf9e1c4f887eb283",
+      "repo": "jamesarslan/local-ai-coding-setup",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "patch-porter",
+      "version": "0.9.1",
+      "repo": "Coxxs/patch-porter",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@gracefullight/docusaurus-plugin-tailwind",
+      "version": "1.1.1",
+      "repo": "gracefullight/docusaurus-plugins",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "opencode-copilot-statusline",
+      "version": "1.2.1",
+      "repo": "lnwu/opencode-statusline-plugins",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "Frosty40/Laguna-XS-2.1-ArcB70-GGUF",
+      "version": "18f25fda6c2a4ea622120de36cfbac1b6b56a8a2",
+      "repo": "newjordan/lagunaB70",
+      "declared_license": "openmdw-1.1",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "Frosty40/Muse-Glimmer-30B-ArcB70-GGUF",
+      "version": "7d1f4c9f2bc2386e101eaf46298c578322d0adb0",
+      "repo": "newjordan/museB70",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "jamesarslan/sabi-noema-1.5-Pi-Agent-LoRA",
+      "version": "3ee2afb723271ea03f81141f9f23e9255f208b69",
+      "repo": "jamesarslan/local-ai-coding-setup",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "listeningpost-steadystate",
+      "version": "0.1.1",
+      "repo": "ListeningPost/steadystate",
+      "declared_license": "Apache License",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "mcp-browser-bridge",
+      "version": "1.2.3",
+      "repo": "adbarc92/mcp-browser-bridge",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lightfetch-node",
+      "version": "1.1.1",
+      "repo": "rayhanadev/lightfetch",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "mlx-voxtral",
+      "version": "0.0.6",
+      "repo": "mzbac/mlx.voxtral",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "pino10010/Premier",
+      "version": "55de887ad3bb7ee0f064efa328f711780c386c71",
+      "repo": "120L020904/Premier",
+      "declared_license": "mit",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "Frosty40/QUEST-30B-RL-B70-Turbo-GGUF",
+      "version": "df1be20726fadf8138d14ec42e9696c2c5930448",
+      "repo": "newjordan/quest-turbo",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "cuda-moea",
+      "version": "1.0.2",
+      "repo": "youben917/CUDA-MOEA",
+      "declared_license": "LicenseRef-MITNC-1.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "Frosty40/YUE2_chantless_1.3B",
+      "version": "d6752ccfd6ead4971611de51fe1e54b9acc5d084",
+      "repo": "newjordan/YUE2_chantless_1.3B",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "synch",
+      "version": "0.7.2",
+      "repo": "long2ice/synch",
+      "declared_license": "Apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@hydrogenoxide18/dsh-plugin-market",
+      "version": "0.3.0",
+      "repo": "Zhen-WushuiLingchun/dsh-plugin-market",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "to-tree-smart",
+      "version": "1.0.4",
+      "repo": "whitsats/to-tree-smart",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "uva-cv-lab/FrameINO_Wan2.2_5B_Stage2_MotionINO_v1.5",
+      "version": "58d1a529b2d456e0b8449b6daaf9b3e4792b4397",
+      "repo": "UVA-Computer-Vision-Lab/FrameINO",
+      "declared_license": "gpl-3.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "uva-cv-lab/FrameINO_Wan2.2_5B_Stage1_Motion_v1.5",
+      "version": "235e9228ad669acebf4c7ebba2c59faa6288876a",
+      "repo": "UVA-Computer-Vision-Lab/FrameINO",
+      "declared_license": "gpl-3.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "chcli",
+      "version": "0.1.0",
+      "repo": "long2ice/chcli",
+      "declared_license": "Apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "luogu-mcp-server",
+      "version": "0.2.0",
+      "repo": "Kaiserunix/luogu-mcp-server",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lostark",
+      "version": "1.0.4",
+      "repo": "raravel/lostark-node-utils",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "alarmer",
+      "version": "0.1.4",
+      "repo": "long2ice/alarmer",
+      "declared_license": "Apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "rearq",
+      "version": "0.2.9",
+      "repo": "long2ice/rearq",
+      "declared_license": "Apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "NeuroPlato/neuroplato-mouse-sensorium2022",
+      "version": "e6343f44b7863aab32d68b065bb463747ed60fae",
+      "repo": "NeuroPlato/NeuroPlato",
+      "declared_license": "other",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "contextweave",
+      "version": "2.8.5",
+      "repo": "bot-32142/ContextWeave",
+      "declared_license": "GPL-3.0-only",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "uva-cv-lab/FrameINO_CogVideoX_Stage2_MotionINO_v1.0",
+      "version": "adede652fbd5ab3c2013394f6677747ccfd24997",
+      "repo": "UVA-Computer-Vision-Lab/FrameINO",
+      "declared_license": "gpl-3.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "fastapi-rest",
+      "version": "0.1.1",
+      "repo": "long2ice/fastapi-rest",
+      "declared_license": "Apache2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "aksha",
+      "version": "0.2.2",
+      "repo": "jwestrob/aksha",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rayhanadev/purdue-menus",
+      "version": "0.1.2",
+      "repo": "rayhanadev/purdue-menu-tui",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "claude-petpet",
+      "version": "1.0.2",
+      "repo": "rayhanadev/claude-petpet",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "git-clipboard",
+      "version": "0.2.3",
+      "repo": "vv111y/git-clipboard",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "meilisync",
+      "version": "0.1.3",
+      "repo": "long2ice/meilisync",
+      "declared_license": "Apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "skipverse",
+      "version": "0.4.0",
+      "repo": "qiyuhuating/skipverse",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "context-genome",
+      "version": "0.3.1",
+      "repo": "mmostagirbhuiyan/context-genome",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "xiaoai",
+      "version": "0.1.0",
+      "repo": "long2ice/xiaoai",
+      "declared_license": "Apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "texteye",
+      "version": "1.0.0",
+      "repo": "Zhen-WushuiLingchun/texteye",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "uva-cv-lab/FrameINO_Wan2.2_5B_Stage2_MotionINO_v1.6",
+      "version": "60ba57f6792d8090be3ede7498ce8684765bc87b",
+      "repo": "UVA-Computer-Vision-Lab/FrameINO",
+      "declared_license": "gpl-3.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "bwyd",
+      "version": "0.4.0",
+      "repo": "DerwenAI/bwyd",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "NeuroPlato/neuroplato-xm",
+      "version": "776ddd526f47cb61b0d139478af5e7e47c8196b5",
+      "repo": "NeuroPlato/NeuroPlato",
+      "declared_license": "other",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "phonoscape",
+      "version": "0.1.8",
+      "repo": "jc-verse/phonoscape",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "datasets/Zecyel/LyTOC-Pro",
+      "version": "45c5467da46d0d194413b8294468d96e3786a367",
+      "repo": "Zecyel/LyTOC-Pro",
+      "declared_license": "mit",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rayhanadev/env",
+      "version": "1.0.0",
+      "repo": "rayhanadev/effect-env",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@jordan-hall/typeguard",
+      "version": "0.1.0",
+      "repo": "Jordan-Hall/TypeGuard",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "unwdk",
+      "version": "0.1.0",
+      "repo": "rayhanadev/unwdk",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rayhanadev/folio",
+      "version": "1.0.0",
+      "repo": "rayhanadev/folio",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rayhanadev/notion-fs",
+      "version": "0.1.0",
+      "repo": "rayhanadev/notion-fs",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "homotopy",
+      "version": "1.3.0",
+      "repo": "groupoid/anders",
+      "declared_license": "DHARMA",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "nagisanzeninz/Nagi-ENORMOUS",
+      "version": "0d8e052d698461ecd49c4f39a09f6bd0179a1d5c",
+      "repo": "nagisanzenin/nagi",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "fettler",
+      "version": "0.1.0",
+      "repo": "long2ice/fettler",
+      "declared_license": "Apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "kanp",
+      "version": "0.1.0",
+      "repo": "long2ice/kanp",
+      "declared_license": "Apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "slingsync",
+      "version": "0.2",
+      "repo": "lpjiang97/slingsync",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "kkkamur07/hindi-modernbert",
+      "version": "6f3c9ca7cc6d2502574dffdf60396c479676a6c0",
+      "repo": "kkkamur07/indic-modernBERT",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "souflex56/qanchor-reranker-qwen3-0.6b-merged",
+      "version": "5c1861220af7042a397c6f64b7c0271c79dd5bcf",
+      "repo": "souflex56/QAnchor",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "nagisanzeninz/Nagi-ENORMOUS-Burst",
+      "version": "55b1a036478633f9bb1b32c5e304cca4174edefc",
+      "repo": "nagisanzenin/nagi",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "nagisanzeninz/Nagi-HUGE",
+      "version": "3e0a58b19116afca7abf7f854d82ba85f5de5c4b",
+      "repo": "nagisanzenin/nagi",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "zotero-tui",
+      "version": "0.1.0",
+      "repo": "vv111y/zot-tui",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "lemonhall/heater-switch-detector",
+      "version": "df94406bc9e9def366c3a961f41f5d453703451e",
+      "repo": "lemonhall/heater_click",
+      "declared_license": "mit",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@gracefullight/docusaurus-plugin-scripts",
+      "version": "1.0.1",
+      "repo": "gracefullight/docusaurus-plugins",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "other",
+      "name": "Babadzhanov.retro-vibes",
+      "version": "1.0.3",
+      "repo": "Babadzhanov/retro-vibes",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "HikariDawn/This-and-That-1.0",
+      "version": "b9a5e47f83cbd78c3deeff81c15e88045ff3cf53",
+      "repo": "Kiteretsu77/This_and_That_VDM",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "HikariDawn/This-and-That-1.1",
+      "version": "3bfbe037e642bfcc655153a5c07dae9b0ff1a790",
+      "repo": "Kiteretsu77/This_and_That_VDM",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "Hongyang-Du/FuseLift",
+      "version": "6814d38cea7ccd1d96c895cff3e884e870c4ee4a",
+      "repo": "Hongyang-Du/FuseLift",
+      "declared_license": "cc-by-nc-4.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "LidongYang/BHA",
+      "version": "0e6f350ed0f83c2cae1b3acd8f5e41d6bce2039f",
+      "repo": "ncclab-sustech/BHA",
+      "declared_license": "mit",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "chatluna-plugin-cnmeme",
+      "version": "0.1.0",
+      "repo": "yabo083/chatluna-cnmeme",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "dfns-sdk-rs",
+      "version": "0.1.40",
+      "repo": "deltartificial/dfns-sdk-rs",
+      "declared_license": "MIT",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "dotmax",
+      "version": "0.1.11",
+      "repo": "newjordan/dotmax",
+      "declared_license": "MIT OR Apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": true
+    },
+    {
+      "ecosystem": "other",
+      "name": "fanghua.zcode-desktop-chat",
+      "version": "2.4.2",
+      "repo": "fanghua-ai/zcode-vscode",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/JimChengLin/minweight_store",
+      "version": "v0.1.4",
+      "repo": "JimChengLin/minweight_store",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/JoshWright22/firefighter",
+      "version": "v0.3.3",
+      "repo": "JoshWright22/FIREFIGHTER",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/KnightChaser/gdtm",
+      "version": "v1.3.0",
+      "repo": "KnightChaser/gdtm",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/NaturalSelect/angela",
+      "version": "v0.0.6",
+      "repo": "NaturalSelect/angela",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/amikai/openings-mcp",
+      "version": "v0.17.0",
+      "repo": "amikai/openings-mcp",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/amikai/testkit",
+      "version": "v0.4.0",
+      "repo": "amikai/testkit",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/bigbag/papyrix-flasher",
+      "version": "v0.6.0",
+      "repo": "bigbag/papyrix-flasher",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/burrows99/async",
+      "version": "v0.2.0",
+      "repo": "burrows99/async",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/byJoey/addipv6",
+      "version": "v1.1.0",
+      "repo": "byJoey/addipv6",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/byJoey/dun",
+      "version": "v1.1.6",
+      "repo": "byJoey/dun",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/caelis-labs/caelis",
+      "version": "v0.97.1",
+      "repo": "caelis-labs/caelis",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/delete-cloud/next-prompt",
+      "version": "v0.2.9",
+      "repo": "delete-cloud/next-prompt",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/haininghu/mcp-forj",
+      "version": "v0.2.0",
+      "repo": "haininghu/mcp-forj",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/haininghu/mcp-keel",
+      "version": "v0.2.0",
+      "repo": "haininghu/mcp-keel",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/leeeboo/stryd",
+      "version": "v0.0.1",
+      "repo": "leeeboo/stryd",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/long2ice/swagin",
+      "version": "v0.1.0",
+      "repo": "long2ice/swagin",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/lyimoexiao/shorturl",
+      "version": "v0.0.3",
+      "repo": "lyimoexiao/shorturl",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/neyham/herdr-paddock",
+      "version": "v0.6.7",
+      "repo": "neyham/herdr-paddock",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/qist/iptv-static-scan",
+      "version": "v1.0.1",
+      "repo": "qist/iptv-static-scan",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/qist/relaycheck",
+      "version": "v1.0.1",
+      "repo": "qist/relaycheck",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/qist/tervion",
+      "version": "v1.2.0",
+      "repo": "qist/tervion",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/txchen/git-remote-cloak",
+      "version": "v0.4.0",
+      "repo": "txchen/git-remote-cloak",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/txchen/govault",
+      "version": "v0.9.12",
+      "repo": "txchen/govault",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/wspl/hollow",
+      "version": "v0.4.0",
+      "repo": "wspl/hollow",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/x0c/agentsync",
+      "version": "v1.8.1",
+      "repo": "x0c/agentsync",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "kongtou2077/FERN-125M",
+      "version": "047b998dc781535e7c21941d83893e5a3225416e",
+      "repo": "kongtou20070406/FERN-Looped-LM",
+      "declared_license": "mit",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "other",
+      "name": "lagdcijjomlmjdankfoejpnmcajpencl",
+      "version": "2.3",
+      "repo": "sleepinginsummer/agent-browser-cli",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "listeningpost/LP-Decision-Audio-12B",
+      "version": "dd2c5aaa90707326a0ebce20690bfb97c3eb550a",
+      "repo": "ListeningPost/LP-Decision-Audio-12B",
+      "declared_license": "other",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "listeningpost/steadystate-eeg-cbramod",
+      "version": "ace475366ba45734b612fcde0ae2d976ac3a6e8b",
+      "repo": "ListeningPost/steadystate",
+      "declared_license": "other",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "listeningpost/steadystate-eeg-cbramod-lejepa",
+      "version": "035502495c09a477b08ea3f80dc13f20c99ceb69",
+      "repo": "ListeningPost/steadystate",
+      "declared_license": "other",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "listeningpost/steadystate-eeg-labram",
+      "version": "0b0fb0a74eff0434492827c50cb1facfd0180be1",
+      "repo": "ListeningPost/steadystate",
+      "declared_license": "other",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "listeningpost/steadystate-eeg-universal-brain",
+      "version": "b535d63bff29a69c9eab39e7b73cc7c52dc67810",
+      "repo": "ListeningPost/steadystate",
+      "declared_license": "cc-by-nc-4.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "nagisanzeninz/Nagi-Burst-V2",
+      "version": "803cdcbb384c81c0a7411aa65fe058b933a4545b",
+      "repo": "nagisanzenin/nagi",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "nagisanzeninz/nagi-big-v3",
+      "version": "0357e819836f5f396f7586d8ac04f7c955148f99",
+      "repo": "nagisanzenin/nagi",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "nagisanzeninz/nagi-smol-v0",
+      "version": "6d842eed3cf2ba619a7ecade77e00eed16f22c57",
+      "repo": "nagisanzenin/nagi",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "other",
+      "name": "nimllkpgmmbdglnjneeakdgcpkbgbfbp",
+      "version": "3.3.1",
+      "repo": "xcv58/Tab-Manager-v2",
+      "declared_license": null,
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "ronovatr/Wan2.2-TI2V-5B-MLX-Ultra",
+      "version": "536f5b4cb113d4bdc88262427bcc1090f64524c3",
+      "repo": "ronovatr/wan22-ti2v-5b-mlx-ultra",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "servo-flow",
+      "version": "4.12.0",
+      "repo": "harrisliangsu/servo-flow",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "huggingface",
+      "name": "souflex56/qanchor-reranker-qwen3-0.6b-lora",
+      "version": "cbc46150f8c8bb25e8cb8c3eac913a752ded801c",
+      "repo": "souflex56/QAnchor",
+      "declared_license": "apache-2.0",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vite-plugin-dev-server-footer",
+      "version": "0.1.3",
+      "repo": "171h/vite-plugin-dev-server-footer",
+      "declared_license": "SEE LICENSE IN LICENSE",
+      "actual_license": "LicenseRef-MITNC-1.0",
+      "license_drift": false
+    }
+  ]
+}

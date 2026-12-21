@@ -1,0 +1,49 @@
+name: MITNC audit example
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '**/package*.json'
+      - '**/pnpm-lock.yaml'
+      - '**/yarn.lock'
+      - '**/requirements.txt'
+      - '**/pyproject.toml'
+      - '**/poetry.lock'
+      - '**/uv.lock'
+      - '**/Cargo.*'
+      - '**/go.mod'
+      - '**/go.sum'
+      - '**/LICENSE*'
+      - '**/COPYING*'
+      - '**/NOTICE*'
+      - '**/*.cdx.json'
+      - '**/*.spdx.json'
+      - '**/bom.json'
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # For another repository, replace ./ with the trusted action pinned to a commit.
+      - uses: ./
+        id: compliance
+        with:
+          path: .
+          fail-on: none
+          upload-sarif: 'true'
+          comment-pr: 'false'
+          # index-path: data/snapshot.json
+          # sbom-file: bom.json
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.compliance.outputs.report-file != ''
+        with:
+          name: mitnc-compliance
+          path: |
+            ${{ steps.compliance.outputs.report-file }}
+            ${{ steps.compliance.outputs.sarif-file }}

@@ -1,0 +1,58 @@
+import json
+
+import pytest
+
+from outputs import clean, validate
+from transport import ROOT
+
+
+def read_feeds():
+    return [
+        json.loads((ROOT.parent / "data" / name).read_text())
+        for name in ("snapshot.json", "supply-chain-graph.json")
+    ]
+
+
+def test_live_schema():
+    snapshot, graph = read_feeds()
+    validate(snapshot, graph)
+    ev = json.loads((ROOT / "evidence.json").read_text())
+    assert ev["generated_at"] == snapshot["generated_at"]
+    assert ev == clean(ev)
+    assert len(ev["anthropics"]) == snapshot["anthropics_audit"]["repos_scanned"]
+    for r in snapshot["repos"]:
+        src = ev["sources"][r["full_name"]]
+        assert len(src["commit"]) in (40, 64) and int(src["commit"], 16) > 0
+        assert len(src["sha256"][r["mitnc_file"]]) == 64
+    assert graph["edges"]
+
+
+def test_corrupted_total_rejected():
+    snapshot, graph = read_feeds()
+    snapshot["summary"]["total_stars"] += 1
+    with pytest.raises(ValueError, match="Inconsistent totals"):
+        validate(snapshot, graph)
+
+
+def test_missing_field_rejected():
+    snapshot, graph = read_feeds()
+    del graph["nodes"][0]["url"]
+    with pytest.raises(ValueError, match="Unexpected fields"):
+        validate(snapshot, graph)
+
+
+def test_edge_evidence():
+    snapshot, graph = read_feeds()
+    ev = json.loads((ROOT / "evidence.json").read_text())
+    for e in graph["edges"]:
+        name = e["source"].split(":", 1)[1]
+        expected = "direct" if e["relation"] == "depends_on" else "indirect"
+        samples = ev["dependents"][e["target"]]["samples"]
+        assert any(
+            n == name and kind == expected and version and source
+            for n, version, kind, source in samples
+        )
+    for p in snapshot["packages"]:
+        counts = ev["dependents"][p["ecosystem"] + ":" + p["name"]]["counts"]
+        assert p["direct_dependents"] == counts.get("directDependentCount")
+        assert p["transitive_dependents"] == counts.get("indirectDependentCount")

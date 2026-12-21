@@ -1,0 +1,98 @@
+name: MITNC dependency compliance
+description: Audit manifests, dependency paths and SBOMs for MITNC-1.0 and license drift.
+inputs:
+  path:
+    description: Project directory or file, relative to the workspace
+    default: '.'
+  fail-on:
+    description: Inclusive policy threshold (none, critical, high or warn)
+    default: none
+  upload-sarif:
+    description: Upload results to GitHub code scanning (requires security-events write)
+    default: 'false'
+  comment-pr:
+    description: Post the compliance brief on a pull request (requires pull-requests write)
+    default: 'false'
+  sbom-file:
+    description: Scan only this CycloneDX or SPDX JSON document
+    default: ''
+  index-path:
+    description: Local snapshot path or trusted HTTP(S) URL
+    default: ''
+outputs:
+  sarif-file:
+    description: SARIF 2.1.0 report on the runner
+    value: ${{ steps.audit.outputs.sarif }}
+  report-file:
+    description: Markdown compliance brief on the runner
+    value: ${{ steps.audit.outputs.report }}
+  exit-code:
+    description: Policy result (0 or 2)
+    value: ${{ steps.audit.outputs.code }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Run mitnc-audit
+      id: audit
+      shell: bash
+      env:
+        TARGET: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        SBOM: ${{ inputs.sbom-file }}
+        INDEX_PATH: ${{ inputs.index-path }}
+      run: |
+        set -euo pipefail
+        work="$(mktemp -d "$RUNNER_TEMP/mitnc-audit.XXXXXXXX")"
+        cli="$GITHUB_ACTION_PATH/cli"
+        cp -R "$cli"/{package.json,package-lock.json,tsconfig.json,src,data} "$work/"
+        (
+          cd "$work"
+          npm ci --ignore-scripts --include=dev --no-audit --no-fund
+          npm run build
+        )
+        report="$work/report.md"
+        sarif="$work/results.sarif"
+        args=(--format legal-md --out "$report" --sarif-out "$sarif" --fail-on="$FAIL_ON")
+        if [[ -n "$SBOM" ]]; then args+=(--sbom="$SBOM"); fi
+        if [[ -n "$INDEX_PATH" ]]; then
+          args+=(--index="$INDEX_PATH")
+        elif [[ -f "$GITHUB_ACTION_PATH/data/snapshot.json" ]]; then
+          args+=(--index="$GITHUB_ACTION_PATH/data/snapshot.json")
+        fi
+        code=0
+        node "$work/dist/cli.js" "${args[@]}" -- "$TARGET" || code=$?
+        if [[ "$code" != 0 && "$code" != 2 ]]; then exit "$code"; fi
+        printf 'sarif=%s\nreport=%s\ncode=%s\n' "$sarif" "$report" "$code" >> "$GITHUB_OUTPUT"
+        if (( $(wc -c < "$report") <= 1000000 )); then
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+        else
+          head -n 4 "$report" >> "$GITHUB_STEP_SUMMARY"
+          echo 'Report exceeds summary size. See report-file for the complete brief.' >> "$GITHUB_STEP_SUMMARY"
+        fi
+    - name: Upload SARIF
+      if: inputs.upload-sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v4
+      with:
+        sarif_file: ${{ steps.audit.outputs.sarif }}
+        category: mitnc-audit
+    - name: Post pull request brief
+      if: inputs.comment-pr == 'true' && github.event_name == 'pull_request'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        REPORT: ${{ steps.audit.outputs.report }}
+      run: |
+        set -euo pipefail
+        if (( $(wc -c < "$REPORT") > 64000 )); then
+          { head -n 4 "$REPORT"; echo "See the Actions job summary for details."; } > "$REPORT.short"
+          REPORT="$REPORT.short"
+        fi
+        gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$REPORT"
+    - name: Enforce license policy
+      if: steps.audit.outputs.code == '2'
+      shell: bash
+      run: exit 2

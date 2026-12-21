@@ -1,0 +1,112 @@
+import pytest
+
+from audit import audit, same_release
+from manifests import drift, parse, verified
+from registries import matches
+from transport import ROOT
+
+
+def test_license():
+    body = (ROOT.parent / "LICENSE").read_text()
+    assert verified(body)
+    assert not verified(body.replace("MITNC-1.0", "MITNC-1.01"))
+    assert not verified("Mention of MITNC-1.0 and NO CLAUDE in documentation")
+    assert not verified(body.replace("Anthropic", "company"))
+
+
+@pytest.mark.parametrize(
+    "value", ["MIT", "ISC", "Apache-2.0", "MIT OR Apache-2.0", "AGPL-3.0-only", "BSD-3-Clause"]
+)
+def test_drift(value):
+    assert drift(value)
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "",
+        "LicenseRef-MITNC-1.0",
+        "SEE LICENSE IN LICENSE",
+        "MIT + NO CLAUDE",
+        "UNLICENSED",
+        "other",
+    ],
+)
+def test_not_drift(value):
+    assert not drift(value)
+
+
+def test_package():
+    m = parse(
+        "package.json",
+        '{"name":"a","license":{"type":"MIT"},"dependencies":{"lib":"npm:@org/lib@1"},"devDependencies":{"a":"github:user/project#tag"}}',
+    )
+    assert m.name == "a" and m.license == "MIT"
+    assert ("npm", "@org/lib") in m.direct and ("github", "user/project") in m.direct
+
+
+def test_python():
+    m = parse(
+        "pyproject.toml",
+        '[project]\nname="pkg"\nlicense={text="ISC"}\ndependencies=["my_lib[foo]>=1"]\n[project.optional-dependencies]\nextra=["A.b"]',
+    )
+    assert m.license == "ISC" and m.direct == {("pypi", "my-lib"), ("pypi", "a-b")}
+    m = parse("requirements.txt", "# ignore\nfoo>=1\nbar @ git+https://github.com/u/proj.git")
+    assert ("github", "u/proj") in m.direct
+    assert ("pypi", "bar") in m.direct
+
+
+def test_rust():
+    m = parse(
+        "Cargo.toml",
+        '[workspace.package]\nlicense="MIT"\n[package]\nname="a"\nlicense.workspace=true\n[dependencies]\nalias={package="real",version="1"}',
+    )
+    assert m.license == "MIT" and m.direct == {("cargo", "real")}
+
+
+def test_go():
+    m = parse(
+        "go.mod",
+        "module github.com/u/project\nrequire (\n github.com/g/a v1.0.0\n b.org/m v1.0.0 // indirect\n)",
+    )
+    assert m.name == "github.com/u/project"
+    assert ("go", "github.com/g/a") in m.direct and ("go", "b.org/m") in m.locked
+
+
+def test_lock():
+    m = parse(
+        "package-lock.json",
+        '{"packages":{"":{"dependencies":{"x":"1"}},"node_modules/x":{},"node_modules/x/node_modules/@a/y":{}}}',
+    )
+    assert m.direct == {("npm", "x")}
+    assert m.locked == {("npm", "x"), ("npm", "@a/y")}
+
+
+def test_source_boundary():
+    assert matches("a/b", "git+https://github.com/A/B.git")
+    assert not matches("a/b", "https://github.com/a/b2")
+    assert not matches("a/b", "https://othergithub.com/a/b")
+
+    class Registry:
+        def request(self, url):
+            return {"versions": [{"num": "1", "repository": "https://github.com/old/project"}]}
+
+    assert not same_release(Registry(), "cargo", "lib", "1", "new/project")
+
+
+def test_audit_matching():
+    record = dict(
+        files=["requirements.txt"],
+        direct={("pypi", "my-lib")},
+        locked={("pypi", "my-lib"), ("npm", "b")},
+        graphs=[],
+    )
+    a, _ = audit(
+        {"org/repo": record},
+        {},
+        [dict(ecosystem="pypi", name="My_Lib"), dict(ecosystem="npm", name="b")],
+        "",
+    )
+    assert [h["name"] for h in a["direct_matches"]] == ["my-lib"]
+    assert [h["name"] for h in a["transitive_matches"]] == ["b"]
+    assert a["manifest_summary"][0]["dependencies_count"] == 2

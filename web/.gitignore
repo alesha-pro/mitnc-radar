@@ -1,0 +1,6 @@
+node_modules/
+dist/
+public/data/
+scripts/.sample-feeds.json
+*.log
+.vite/

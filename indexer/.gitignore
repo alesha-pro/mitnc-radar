@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.cache/
+.discovery.log
+.registry.log
+.audit.log
+.more.log
+.extra.log
+.refresh.log
+.ruff_cache/
+.mid.log

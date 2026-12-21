@@ -1,0 +1,4327 @@
+{
+  "generated_at": "2026-12-21T00:37:17Z",
+  "nodes": [
+    {
+      "id": "github:byJoey/cfnew",
+      "label": "byJoey/cfnew",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 16951,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "byJoey/cfnew",
+      "url": "https://github.com/byJoey/cfnew"
+    },
+    {
+      "id": "github:the-shop/mitnc",
+      "label": "the-shop/mitnc",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 12208,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "the-shop/mitnc",
+      "url": "https://github.com/the-shop/mitnc"
+    },
+    {
+      "id": "github:AAswordman/Operit",
+      "label": "AAswordman/Operit",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 10314,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "AAswordman/Operit",
+      "url": "https://github.com/AAswordman/Operit"
+    },
+    {
+      "id": "github:alesha-pro/llm.asm",
+      "label": "alesha-pro/llm.asm",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 9217,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "alesha-pro/llm.asm",
+      "url": "https://github.com/alesha-pro/llm.asm"
+    },
+    {
+      "id": "github:fastapi-admin/fastapi-admin",
+      "label": "fastapi-admin/fastapi-admin",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 3828,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "fastapi-admin/fastapi-admin",
+      "url": "https://github.com/fastapi-admin/fastapi-admin"
+    },
+    {
+      "id": "github:sergiotapia/magnetissimo",
+      "label": "sergiotapia/magnetissimo",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 3120,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "sergiotapia/magnetissimo",
+      "url": "https://github.com/sergiotapia/magnetissimo"
+    },
+    {
+      "id": "github:mahyarnajibi/SNIPER",
+      "label": "mahyarnajibi/SNIPER",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 2689,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "mahyarnajibi/SNIPER",
+      "url": "https://github.com/mahyarnajibi/SNIPER"
+    },
+    {
+      "id": "github:DDDMUC/dsh-free-search",
+      "label": "DDDMUC/dsh-free-search",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 2326,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "DDDMUC/dsh-free-search",
+      "url": "https://github.com/DDDMUC/dsh-free-search"
+    },
+    {
+      "id": "github:byJoey/ech-wk",
+      "label": "byJoey/ech-wk",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 1900,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "byJoey/ech-wk",
+      "url": "https://github.com/byJoey/ech-wk"
+    },
+    {
+      "id": "github:long2ice/fastapi-cache",
+      "label": "long2ice/fastapi-cache",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 1861,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "long2ice/fastapi-cache",
+      "url": "https://github.com/long2ice/fastapi-cache"
+    },
+    {
+      "id": "github:zhp8341/flink-streaming-platform-web",
+      "label": "zhp8341/flink-streaming-platform-web",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 1845,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "zhp8341/flink-streaming-platform-web",
+      "url": "https://github.com/zhp8341/flink-streaming-platform-web"
+    },
+    {
+      "id": "github:1CatAI/1CatRT",
+      "label": "1CatAI/1CatRT",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 1750,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "1CatAI/1CatRT",
+      "url": "https://github.com/1CatAI/1CatRT"
+    },
+    {
+      "id": "github:byJoey/Actions-bbr-v3",
+      "label": "byJoey/Actions-bbr-v3",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 1588,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "byJoey/Actions-bbr-v3",
+      "url": "https://github.com/byJoey/Actions-bbr-v3"
+    },
+    {
+      "id": "github:first-fluke/oh-my-agent",
+      "label": "first-fluke/oh-my-agent",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 1526,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "first-fluke/oh-my-agent",
+      "url": "https://github.com/first-fluke/oh-my-agent"
+    },
+    {
+      "id": "github:nagisanzenin/engram",
+      "label": "nagisanzenin/engram",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 1504,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "nagisanzenin/engram",
+      "url": "https://github.com/nagisanzenin/engram"
+    },
+    {
+      "id": "github:LiuMengxuan04/MiniCode",
+      "label": "LiuMengxuan04/MiniCode",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 1192,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "LiuMengxuan04/MiniCode",
+      "url": "https://github.com/LiuMengxuan04/MiniCode"
+    },
+    {
+      "id": "github:Kiteretsu77/APISR",
+      "label": "Kiteretsu77/APISR",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 1154,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "Kiteretsu77/APISR",
+      "url": "https://github.com/Kiteretsu77/APISR"
+    },
+    {
+      "id": "github:byJoey/warp-masque-actions",
+      "label": "byJoey/warp-masque-actions",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 1142,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "byJoey/warp-masque-actions",
+      "url": "https://github.com/byJoey/warp-masque-actions"
+    },
+    {
+      "id": "github:xvirobotics/metabot",
+      "label": "xvirobotics/metabot",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 1019,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "xvirobotics/metabot",
+      "url": "https://github.com/xvirobotics/metabot"
+    },
+    {
+      "id": "github:OPN48/cnlunar",
+      "label": "OPN48/cnlunar",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 878,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "OPN48/cnlunar",
+      "url": "https://github.com/OPN48/cnlunar"
+    },
+    {
+      "id": "github:byJoey/cfnew-deployer",
+      "label": "byJoey/cfnew-deployer",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 849,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "byJoey/cfnew-deployer",
+      "url": "https://github.com/byJoey/cfnew-deployer"
+    },
+    {
+      "id": "github:LiuMengxuan04/vibe-resume",
+      "label": "LiuMengxuan04/vibe-resume",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 838,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "LiuMengxuan04/vibe-resume",
+      "url": "https://github.com/LiuMengxuan04/vibe-resume"
+    },
+    {
+      "id": "github:sergiotapia/torrentinim",
+      "label": "sergiotapia/torrentinim",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 828,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "sergiotapia/torrentinim",
+      "url": "https://github.com/sergiotapia/torrentinim"
+    },
+    {
+      "id": "github:long2ice/fastapi-limiter",
+      "label": "long2ice/fastapi-limiter",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 796,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "long2ice/fastapi-limiter",
+      "url": "https://github.com/long2ice/fastapi-limiter"
+    },
+    {
+      "id": "github:bharatsingh430/soft-nms",
+      "label": "bharatsingh430/soft-nms",
+      "type": "mitnc_package",
+      "ecosystem": "github",
+      "stars": 783,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "bharatsingh430/soft-nms",
+      "url": "https://github.com/bharatsingh430/soft-nms"
+    },
+    {
+      "id": "pypi:asynch",
+      "label": "asynch",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 242,
+      "downloads": 3040122,
+      "license_drift": true,
+      "repo": "long2ice/asynch",
+      "url": "https://github.com/long2ice/asynch"
+    },
+    {
+      "id": "pypi:chmigrate",
+      "label": "chmigrate",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:chquery",
+      "label": "chquery",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:clickhouse-query-runner",
+      "label": "clickhouse-query-runner",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:clickhouse-sqlalchemy-ng",
+      "label": "clickhouse-sqlalchemy-ng",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:tradingkit-py",
+      "label": "tradingkit-py",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:chcli",
+      "label": "chcli",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 6,
+      "downloads": 106,
+      "license_drift": true,
+      "repo": "long2ice/chcli",
+      "url": "https://github.com/long2ice/chcli"
+    },
+    {
+      "id": "pypi:asyncmy",
+      "label": "asyncmy",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 401,
+      "downloads": 1789156,
+      "license_drift": true,
+      "repo": "long2ice/asyncmy",
+      "url": "https://github.com/long2ice/asyncmy"
+    },
+    {
+      "id": "pypi:apache-airflow-providers-mysql",
+      "label": "apache-airflow-providers-mysql",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:libtruckeefs",
+      "label": "libtruckeefs",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:awslabs-mysql-mcp-server",
+      "label": "awslabs-mysql-mcp-server",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:myrtille",
+      "label": "myrtille",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:yitool",
+      "label": "yitool",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:datapill",
+      "label": "datapill",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:gpustack",
+      "label": "gpustack",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:crawlo",
+      "label": "crawlo",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:fettler",
+      "label": "fettler",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 5,
+      "downloads": 25,
+      "license_drift": true,
+      "repo": "long2ice/fettler",
+      "url": "https://github.com/long2ice/fettler"
+    },
+    {
+      "id": "pypi:dokku-api",
+      "label": "dokku-api",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:onestep-mysql",
+      "label": "onestep-mysql",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:iflow-mcp-mariadb-mariadb-server",
+      "label": "iflow-mcp-mariadb-mariadb-server",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:piko-cucc",
+      "label": "piko-cucc",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:mcp-blueprint",
+      "label": "mcp-blueprint",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:chuni-scanner",
+      "label": "chuni-scanner",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:my-fastapi-scaffold",
+      "label": "my-fastapi-scaffold",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:meldfabric",
+      "label": "meldfabric",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:decnet",
+      "label": "decnet",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:zhanshop-py",
+      "label": "zhanshop-py",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:neurocad-dev",
+      "label": "neurocad-dev",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nonebot-plugin-qqfarm",
+      "label": "nonebot-plugin-qqfarm",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nonebot-plugin-trans-progress",
+      "label": "nonebot-plugin-trans-progress",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:mcp-sql-helper",
+      "label": "mcp-sql-helper",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:onramp",
+      "label": "onramp",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:open-ant-harness",
+      "label": "open-ant-harness",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:paig-securechat",
+      "label": "paig-securechat",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:tinyworkflow",
+      "label": "tinyworkflow",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:pomelo-dbtalk",
+      "label": "pomelo-dbtalk",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:prefect-ob",
+      "label": "prefect-ob",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:prefect-oceanbase",
+      "label": "prefect-oceanbase",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:project-agent",
+      "label": "project-agent",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:mcp-manager-gateway",
+      "label": "mcp-manager-gateway",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:tterp-cores",
+      "label": "tterp-cores",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:verlihub-py",
+      "label": "verlihub-py",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:vindex-dfir",
+      "label": "vindex-dfir",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:vorm",
+      "label": "vorm",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:yaml-to-backend",
+      "label": "yaml-to-backend",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:dbmasta",
+      "label": "dbmasta",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:boti-data",
+      "label": "boti-data",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:aiodatalayer",
+      "label": "aiodatalayer",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nonebot-plugin-tortoise-orm",
+      "label": "nonebot-plugin-tortoise-orm",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:awslabs-core-mcp-server",
+      "label": "awslabs-core-mcp-server",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nonebot-plugin-lolmatch",
+      "label": "nonebot-plugin-lolmatch",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:data-ops-cli",
+      "label": "data-ops-cli",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:django-fastapi-async",
+      "label": "django-fastapi-async",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:dungngo-awslabs-core-mcp-server",
+      "label": "dungngo-awslabs-core-mcp-server",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:insanic",
+      "label": "insanic",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:larafastapi",
+      "label": "larafastapi",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:mcp-bridge",
+      "label": "mcp-bridge",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nonebot-plugin-admin",
+      "label": "nonebot-plugin-admin",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nonebot-plugin-animepush",
+      "label": "nonebot-plugin-animepush",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nonebot-plugin-error-report",
+      "label": "nonebot-plugin-error-report",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nonebot-plugin-l4d2-server",
+      "label": "nonebot-plugin-l4d2-server",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nonebot-plugin-learning-chat",
+      "label": "nonebot-plugin-learning-chat",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:awslabs-dynamodb-mcp-server",
+      "label": "awslabs-dynamodb-mcp-server",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nonebot-plugin-mcsmanager",
+      "label": "nonebot-plugin-mcsmanager",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nonebot-plugin-osubot",
+      "label": "nonebot-plugin-osubot",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nonebot-plugin-setu-now",
+      "label": "nonebot-plugin-setu-now",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:apache-airflow-providers-fastetl",
+      "label": "apache-airflow-providers-fastetl",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:py-auth-micro",
+      "label": "py-auth-micro",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:rainycode",
+      "label": "rainycode",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:titto",
+      "label": "titto",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:truckeefs",
+      "label": "truckeefs",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:truckees3",
+      "label": "truckees3",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:yitech-fastapi",
+      "label": "yitech-fastapi",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:airflow-operators",
+      "label": "airflow-operators",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:fastapi-cache2",
+      "label": "fastapi-cache2",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 1861,
+      "downloads": 1249237,
+      "license_drift": true,
+      "repo": "long2ice/fastapi-cache",
+      "url": "https://github.com/long2ice/fastapi-cache"
+    },
+    {
+      "id": "pypi:tractusx-sdk",
+      "label": "tractusx-sdk",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:reyserver",
+      "label": "reyserver",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:zen-temple",
+      "label": "zen-temple",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:orm-collector",
+      "label": "orm-collector",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:easy-gateway",
+      "label": "easy-gateway",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:erp-staging",
+      "label": "erp-staging",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:datajunction",
+      "label": "datajunction",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:fasttower",
+      "label": "fasttower",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:doorbeen",
+      "label": "doorbeen",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:htmlgraph",
+      "label": "htmlgraph",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:locallab",
+      "label": "locallab",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:lvmapi",
+      "label": "lvmapi",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:open-schools",
+      "label": "open-schools",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:fastapi-memory",
+      "label": "fastapi-memory",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:quark-py",
+      "label": "quark-py",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:pytest-conda-solvers",
+      "label": "pytest-conda-solvers",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:resc-backend",
+      "label": "resc-backend",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:resinkit-api-python",
+      "label": "resinkit-api-python",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:fast-clean",
+      "label": "fast-clean",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:sovai",
+      "label": "sovai",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:tilemaker",
+      "label": "tilemaker",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:datajunction-server",
+      "label": "datajunction-server",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:chowda",
+      "label": "chowda",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:aindy-runtime",
+      "label": "aindy-runtime",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nomad-simulations",
+      "label": "nomad-simulations",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nomad-docs",
+      "label": "nomad-docs",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nomad-gui",
+      "label": "nomad-gui",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nomad-parser-plugins-workflow",
+      "label": "nomad-parser-plugins-workflow",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nomad-catalysis",
+      "label": "nomad-catalysis",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:reywechat",
+      "label": "reywechat",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:tractusx-testlab",
+      "label": "tractusx-testlab",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:zen-garden",
+      "label": "zen-garden",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:gnss-collector",
+      "label": "gnss-collector",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:fastapi-limiter",
+      "label": "fastapi-limiter",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 796,
+      "downloads": 1086929,
+      "license_drift": true,
+      "repo": "long2ice/fastapi-limiter",
+      "url": "https://github.com/long2ice/fastapi-limiter"
+    },
+    {
+      "id": "pypi:mkdocs-gemini-chat",
+      "label": "mkdocs-gemini-chat",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:tencent-cloud-hackathon-intelligent-pentest-competition-api-server",
+      "label": "tencent-cloud-hackathon-intelligent-pentest-competition-api-server",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:yak-server",
+      "label": "yak-server",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:fastapi-limiter-valkey",
+      "label": "fastapi-limiter-valkey",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "npm:dsh-free-search",
+      "label": "dsh-free-search",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 2326,
+      "downloads": 185279,
+      "license_drift": true,
+      "repo": "DDDMUC/dsh-free-search",
+      "url": "https://github.com/DDDMUC/dsh-free-search"
+    },
+    {
+      "id": "npm:dsh-bottom-info-bar",
+      "label": "dsh-bottom-info-bar",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 67,
+      "downloads": 73896,
+      "license_drift": true,
+      "repo": "songoao25/dsh-bottom-info-bar",
+      "url": "https://github.com/songoao25/dsh-bottom-info-bar"
+    },
+    {
+      "id": "npm:dsh-agy-link",
+      "label": "dsh-agy-link",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 352,
+      "downloads": 55301,
+      "license_drift": true,
+      "repo": "amlyczz/dsh-agy-link",
+      "url": "https://github.com/amlyczz/dsh-agy-link"
+    },
+    {
+      "id": "pypi:cnlunar",
+      "label": "cnlunar",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 878,
+      "downloads": 50912,
+      "license_drift": true,
+      "repo": "OPN48/cnlunar",
+      "url": "https://github.com/OPN48/cnlunar"
+    },
+    {
+      "id": "pypi:lunarz",
+      "label": "lunarz",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:nonebot-plugin-sanyao",
+      "label": "nonebot-plugin-sanyao",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:txquant",
+      "label": "txquant",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:x-cmd-ccal",
+      "label": "x-cmd-ccal",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:x-cmd-rili",
+      "label": "x-cmd-rili",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:canphone-weather-almanac",
+      "label": "canphone-weather-almanac",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "npm:dsh-codex-subscription",
+      "label": "dsh-codex-subscription",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 630,
+      "downloads": 45786,
+      "license_drift": false,
+      "repo": "WSL043/dsh-codex-subscription",
+      "url": "https://github.com/WSL043/dsh-codex-subscription"
+    },
+    {
+      "id": "npm:oh-my-agent",
+      "label": "oh-my-agent",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 1526,
+      "downloads": 27202,
+      "license_drift": false,
+      "repo": "first-fluke/oh-my-agent",
+      "url": "https://github.com/first-fluke/oh-my-agent"
+    },
+    {
+      "id": "huggingface:datasets/Atlas3D/character-creation-big-five",
+      "label": "datasets/Atlas3D/character-creation-big-five",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 46,
+      "downloads": 21735,
+      "license_drift": false,
+      "repo": "Atlas3DSS/Character-Creation",
+      "url": "https://github.com/Atlas3DSS/Character-Creation"
+    },
+    {
+      "id": "npm:pi-better-harness",
+      "label": "pi-better-harness",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 27,
+      "downloads": 20586,
+      "license_drift": false,
+      "repo": "1aboveio/pi-better-harness",
+      "url": "https://github.com/1aboveio/pi-better-harness"
+    },
+    {
+      "id": "npm:@iiiokojiadbi/shift",
+      "label": "@iiiokojiadbi/shift",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 17554,
+      "license_drift": false,
+      "repo": "iiiokojiadbi/shift",
+      "url": "https://github.com/iiiokojiadbi/shift"
+    },
+    {
+      "id": "pypi:pytrends-modern",
+      "label": "pytrends-modern",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 84,
+      "downloads": 15344,
+      "license_drift": false,
+      "repo": "yiromo/pytrends-modern",
+      "url": "https://github.com/yiromo/pytrends-modern"
+    },
+    {
+      "id": "npm:dsh-chatgpt-sub",
+      "label": "dsh-chatgpt-sub",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 59,
+      "downloads": 15173,
+      "license_drift": true,
+      "repo": "songoao25/dsh-chatgpt-sub",
+      "url": "https://github.com/songoao25/dsh-chatgpt-sub"
+    },
+    {
+      "id": "pypi:fastapi-admin",
+      "label": "fastapi-admin",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 3828,
+      "downloads": 9294,
+      "license_drift": true,
+      "repo": "fastapi-admin/fastapi-admin",
+      "url": "https://github.com/fastapi-admin/fastapi-admin"
+    },
+    {
+      "id": "pypi:fast-django-asgi",
+      "label": "fast-django-asgi",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:fastapi18n",
+      "label": "fastapi18n",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:fast-django",
+      "label": "fast-django",
+      "type": "dependent",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "huggingface:alesha-pro/I-Deleted-Linux-ZeroApp-2B",
+      "label": "alesha-pro/I-Deleted-Linux-ZeroApp-2B",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 9217,
+      "downloads": 7588,
+      "license_drift": false,
+      "repo": "alesha-pro/llm.asm",
+      "url": "https://github.com/alesha-pro/llm.asm"
+    },
+    {
+      "id": "npm:rsbuild-plugin-start-server",
+      "label": "rsbuild-plugin-start-server",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 1,
+      "downloads": 7467,
+      "license_drift": false,
+      "repo": "YiCChi/rsbuild-plugin-start-server",
+      "url": "https://github.com/YiCChi/rsbuild-plugin-start-server"
+    },
+    {
+      "id": "huggingface:datasets/pino10010/TIC-Bench",
+      "label": "datasets/pino10010/TIC-Bench",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 1,
+      "downloads": 5799,
+      "license_drift": false,
+      "repo": "120L020904/TIC-Bench",
+      "url": "https://github.com/120L020904/TIC-Bench"
+    },
+    {
+      "id": "npm:dsh-global-todo",
+      "label": "dsh-global-todo",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 12,
+      "downloads": 5340,
+      "license_drift": true,
+      "repo": "LUgABeEEE/dsh-global-todo",
+      "url": "https://github.com/LUgABeEEE/dsh-global-todo"
+    },
+    {
+      "id": "npm:dsh-embedded-workbench",
+      "label": "dsh-embedded-workbench",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 40,
+      "downloads": 4807,
+      "license_drift": false,
+      "repo": "AmethystLuna/embedded-workbench",
+      "url": "https://github.com/AmethystLuna/embedded-workbench"
+    },
+    {
+      "id": "pypi:autorubric",
+      "label": "autorubric",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 79,
+      "downloads": 4473,
+      "license_drift": false,
+      "repo": "delip/autorubric",
+      "url": "https://github.com/delip/autorubric"
+    },
+    {
+      "id": "npm:dsh-550c-boot",
+      "label": "dsh-550c-boot",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 258,
+      "downloads": 4436,
+      "license_drift": false,
+      "repo": "yannicksong0106/dsh-550c-boot",
+      "url": "https://github.com/yannicksong0106/dsh-550c-boot"
+    },
+    {
+      "id": "npm:dsh-desktop-statusbar",
+      "label": "dsh-desktop-statusbar",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 8,
+      "downloads": 4032,
+      "license_drift": false,
+      "repo": "raphael-y7/dsh-desktop-statusbar",
+      "url": "https://github.com/raphael-y7/dsh-desktop-statusbar"
+    },
+    {
+      "id": "npm:dsh-preset-enhance",
+      "label": "dsh-preset-enhance",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 82,
+      "downloads": 3802,
+      "license_drift": true,
+      "repo": "bychv/dsh-preset-enhance",
+      "url": "https://github.com/bychv/dsh-preset-enhance"
+    },
+    {
+      "id": "npm:@rayhanadev/truffler",
+      "label": "@rayhanadev/truffler",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 12,
+      "downloads": 3535,
+      "license_drift": true,
+      "repo": "rayhanadev/truffler",
+      "url": "https://github.com/rayhanadev/truffler"
+    },
+    {
+      "id": "npm:dsh-logicprobe",
+      "label": "dsh-logicprobe",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 7,
+      "downloads": 2818,
+      "license_drift": false,
+      "repo": "AmethystLuna/logicprobe",
+      "url": "https://github.com/AmethystLuna/logicprobe"
+    },
+    {
+      "id": "npm:@gracefullight/docusaurus-plugin-copy-markdown",
+      "label": "@gracefullight/docusaurus-plugin-copy-markdown",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 24,
+      "downloads": 2799,
+      "license_drift": false,
+      "repo": "gracefullight/docusaurus-plugins",
+      "url": "https://github.com/gracefullight/docusaurus-plugins"
+    },
+    {
+      "id": "npm:dsh-model-everything",
+      "label": "dsh-model-everything",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 2707,
+      "license_drift": false,
+      "repo": "AmethystLuna/dsh-model-everything",
+      "url": "https://github.com/AmethystLuna/dsh-model-everything"
+    },
+    {
+      "id": "npm:rsbuild-plugin-vanilla-extract",
+      "label": "rsbuild-plugin-vanilla-extract",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 1,
+      "downloads": 2574,
+      "license_drift": false,
+      "repo": "YiCChi/rsbuild-plugin-vanilla-extract",
+      "url": "https://github.com/YiCChi/rsbuild-plugin-vanilla-extract"
+    },
+    {
+      "id": "npm:dsh-miniflux-reader",
+      "label": "dsh-miniflux-reader",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 2560,
+      "license_drift": false,
+      "repo": "WUZICANGJIE/dsh-miniflux-reader",
+      "url": "https://github.com/WUZICANGJIE/dsh-miniflux-reader"
+    },
+    {
+      "id": "npm:@setsunayang/dsh-qdrant",
+      "label": "@setsunayang/dsh-qdrant",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 36,
+      "downloads": 2360,
+      "license_drift": true,
+      "repo": "3546514206/dsh-qdrant",
+      "url": "https://github.com/3546514206/dsh-qdrant"
+    },
+    {
+      "id": "npm:strict-git-repo",
+      "label": "strict-git-repo",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 2298,
+      "license_drift": false,
+      "repo": "carleft/strict-git-repo",
+      "url": "https://github.com/carleft/strict-git-repo"
+    },
+    {
+      "id": "npm:dsh-550c-skin",
+      "label": "dsh-550c-skin",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 12,
+      "downloads": 1988,
+      "license_drift": false,
+      "repo": "yannicksong0106/dsh-550c-skin",
+      "url": "https://github.com/yannicksong0106/dsh-550c-skin"
+    },
+    {
+      "id": "npm:dsh-cue",
+      "label": "dsh-cue",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 1890,
+      "license_drift": false,
+      "repo": "j1n91/dsh-cue",
+      "url": "https://github.com/j1n91/dsh-cue"
+    },
+    {
+      "id": "npm:dsh-cross-session-approval",
+      "label": "dsh-cross-session-approval",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 9,
+      "downloads": 1841,
+      "license_drift": true,
+      "repo": "zsjs110110-cpu/dsh-cross-session-approval",
+      "url": "https://github.com/zsjs110110-cpu/dsh-cross-session-approval"
+    },
+    {
+      "id": "npm:dsh-session-mgr",
+      "label": "dsh-session-mgr",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 12,
+      "downloads": 1768,
+      "license_drift": true,
+      "repo": "mienfong/dsh-session-mgr",
+      "url": "https://github.com/mienfong/dsh-session-mgr"
+    },
+    {
+      "id": "npm:@gracefullight/saju",
+      "label": "@gracefullight/saju",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 4,
+      "downloads": 1736,
+      "license_drift": false,
+      "repo": "gracefullight/pkgs",
+      "url": "https://github.com/gracefullight/pkgs"
+    },
+    {
+      "id": "npm:oxclippy",
+      "label": "oxclippy",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 3,
+      "downloads": 1689,
+      "license_drift": true,
+      "repo": "rayhanadev/oxclippy",
+      "url": "https://github.com/rayhanadev/oxclippy"
+    },
+    {
+      "id": "npm:@maxmilton/oxlint-config",
+      "label": "@maxmilton/oxlint-config",
+      "type": "dependent",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "npm:dsh-memory-viewer",
+      "label": "dsh-memory-viewer",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 1641,
+      "license_drift": false,
+      "repo": "WUZICANGJIE/dsh-memory-viewer",
+      "url": "https://github.com/WUZICANGJIE/dsh-memory-viewer"
+    },
+    {
+      "id": "npm:@vepando/liquid-glass-react",
+      "label": "@vepando/liquid-glass-react",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 17,
+      "downloads": 1418,
+      "license_drift": true,
+      "repo": "LeonardSEO/liquid-glass-react",
+      "url": "https://github.com/LeonardSEO/liquid-glass-react"
+    },
+    {
+      "id": "npm:agent-ssh-cli",
+      "label": "agent-ssh-cli",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 90,
+      "downloads": 1411,
+      "license_drift": false,
+      "repo": "sleepinginsummer/agent-ssh-cli",
+      "url": "https://github.com/sleepinginsummer/agent-ssh-cli"
+    },
+    {
+      "id": "npm:oh-my-t3",
+      "label": "oh-my-t3",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 11,
+      "downloads": 1340,
+      "license_drift": true,
+      "repo": "gabimoncha/oh-my-t3",
+      "url": "https://github.com/gabimoncha/oh-my-t3"
+    },
+    {
+      "id": "huggingface:Frosty40/Nex-N2-mini-B70-Turbo-GGUF",
+      "label": "Frosty40/Nex-N2-mini-B70-Turbo-GGUF",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 7,
+      "downloads": 1274,
+      "license_drift": false,
+      "repo": "newjordan/NexN2-B70-Turbo",
+      "url": "https://github.com/newjordan/NexN2-B70-Turbo"
+    },
+    {
+      "id": "npm:dsh-tripo-connector",
+      "label": "dsh-tripo-connector",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 2,
+      "downloads": 1263,
+      "license_drift": false,
+      "repo": "mohammadatiq472-source/dsh-tripo-connector",
+      "url": "https://github.com/mohammadatiq472-source/dsh-tripo-connector"
+    },
+    {
+      "id": "npm:@tests4gptplay/dsh-video-vision",
+      "label": "@tests4gptplay/dsh-video-vision",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 5,
+      "downloads": 1257,
+      "license_drift": true,
+      "repo": "Tests4gptplay/dsh-video-vision",
+      "url": "https://github.com/Tests4gptplay/dsh-video-vision"
+    },
+    {
+      "id": "huggingface:datasets/LidongYang/BrainFLORA",
+      "label": "datasets/LidongYang/BrainFLORA",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 40,
+      "downloads": 1236,
+      "license_drift": false,
+      "repo": "ncclab-sustech/BrainFLORA",
+      "url": "https://github.com/ncclab-sustech/BrainFLORA"
+    },
+    {
+      "id": "npm:hexo-theme-researcher",
+      "label": "hexo-theme-researcher",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 34,
+      "downloads": 1184,
+      "license_drift": true,
+      "repo": "jiehua1995/hexo-theme-researcher",
+      "url": "https://github.com/jiehua1995/hexo-theme-researcher"
+    },
+    {
+      "id": "npm:@gracefullight/json-adapter",
+      "label": "@gracefullight/json-adapter",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 4,
+      "downloads": 1109,
+      "license_drift": false,
+      "repo": "gracefullight/json-adapter",
+      "url": "https://github.com/gracefullight/json-adapter"
+    },
+    {
+      "id": "npm:@rayhanadev/ox",
+      "label": "@rayhanadev/ox",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 8,
+      "downloads": 1073,
+      "license_drift": true,
+      "repo": "rayhanadev/oxray",
+      "url": "https://github.com/rayhanadev/oxray"
+    },
+    {
+      "id": "pypi:hypernix",
+      "label": "hypernix",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 1,
+      "downloads": 1049,
+      "license_drift": false,
+      "repo": "trail-b1az3r/HyperNix-pip",
+      "url": "https://github.com/trail-b1az3r/HyperNix-pip"
+    },
+    {
+      "id": "npm:@gracefullight/markdown",
+      "label": "@gracefullight/markdown",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 4,
+      "downloads": 1005,
+      "license_drift": false,
+      "repo": "gracefullight/pkgs",
+      "url": "https://github.com/gracefullight/pkgs"
+    },
+    {
+      "id": "npm:@neomei/opencode-feishu",
+      "label": "@neomei/opencode-feishu",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 11,
+      "downloads": 924,
+      "license_drift": true,
+      "repo": "NeoMei/opencode-feishu",
+      "url": "https://github.com/NeoMei/opencode-feishu"
+    },
+    {
+      "id": "npm:opencode-engram-learning",
+      "label": "opencode-engram-learning",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 1504,
+      "downloads": 891,
+      "license_drift": true,
+      "repo": "nagisanzenin/engram",
+      "url": "https://github.com/nagisanzenin/engram"
+    },
+    {
+      "id": "npm:tiny-oss",
+      "label": "tiny-oss",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 31,
+      "downloads": 888,
+      "license_drift": true,
+      "repo": "Alex1990/tiny-oss",
+      "url": "https://github.com/Alex1990/tiny-oss"
+    },
+    {
+      "id": "npm:pi-pair",
+      "label": "pi-pair",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 5,
+      "downloads": 849,
+      "license_drift": true,
+      "repo": "Nuctori/pi-pair",
+      "url": "https://github.com/Nuctori/pi-pair"
+    },
+    {
+      "id": "npm:agent-database-cli",
+      "label": "agent-database-cli",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 37,
+      "downloads": 837,
+      "license_drift": false,
+      "repo": "sleepinginsummer/agent-database-cli",
+      "url": "https://github.com/sleepinginsummer/agent-database-cli"
+    },
+    {
+      "id": "npm:@sleepinsummer/agent-browser-cli",
+      "label": "@sleepinsummer/agent-browser-cli",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 649,
+      "downloads": 836,
+      "license_drift": true,
+      "repo": "sleepinginsummer/agent-browser-cli",
+      "url": "https://github.com/sleepinginsummer/agent-browser-cli"
+    },
+    {
+      "id": "huggingface:jamesarslan/Muse-Glimmer-1.5-30B-Pi-Agent-GGUF",
+      "label": "jamesarslan/Muse-Glimmer-1.5-30B-Pi-Agent-GGUF",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 22,
+      "downloads": 835,
+      "license_drift": false,
+      "repo": "jamesarslan/local-ai-coding-setup",
+      "url": "https://github.com/jamesarslan/local-ai-coding-setup"
+    },
+    {
+      "id": "npm:dsh-media-dock",
+      "label": "dsh-media-dock",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 4,
+      "downloads": 768,
+      "license_drift": true,
+      "repo": "lemonhall/dsh-media-dock",
+      "url": "https://github.com/lemonhall/dsh-media-dock"
+    },
+    {
+      "id": "npm:@gracefullight/validate-branch",
+      "label": "@gracefullight/validate-branch",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 4,
+      "downloads": 705,
+      "license_drift": false,
+      "repo": "gracefullight/pkgs",
+      "url": "https://github.com/gracefullight/pkgs"
+    },
+    {
+      "id": "pypi:starlette-i18n",
+      "label": "starlette-i18n",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 11,
+      "downloads": 699,
+      "license_drift": false,
+      "repo": "bigbag/starlette-i18n",
+      "url": "https://github.com/bigbag/starlette-i18n"
+    },
+    {
+      "id": "huggingface:uva-cv-lab/FrameINO_CogVideoX_Stage1_Motion_v1.0",
+      "label": "uva-cv-lab/FrameINO_CogVideoX_Stage1_Motion_v1.0",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 34,
+      "downloads": 670,
+      "license_drift": false,
+      "repo": "UVA-Computer-Vision-Lab/FrameINO",
+      "url": "https://github.com/UVA-Computer-Vision-Lab/FrameINO"
+    },
+    {
+      "id": "npm:@wuzicangjie/dsh-a2a",
+      "label": "@wuzicangjie/dsh-a2a",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 664,
+      "license_drift": false,
+      "repo": "WUZICANGJIE/dsh-a2a",
+      "url": "https://github.com/WUZICANGJIE/dsh-a2a"
+    },
+    {
+      "id": "npm:@unknowerror/dsh-re-framework",
+      "label": "@unknowerror/dsh-re-framework",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 12,
+      "downloads": 656,
+      "license_drift": true,
+      "repo": "unknowbug/RE-Framework",
+      "url": "https://github.com/unknowbug/RE-Framework"
+    },
+    {
+      "id": "npm:aria2-mcp",
+      "label": "aria2-mcp",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 482,
+      "license_drift": true,
+      "repo": "Neko-Yukari/aria2-mcp",
+      "url": "https://github.com/Neko-Yukari/aria2-mcp"
+    },
+    {
+      "id": "pypi:pyarallel",
+      "label": "pyarallel",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 1,
+      "downloads": 472,
+      "license_drift": false,
+      "repo": "oneryalcin/pyarallel",
+      "url": "https://github.com/oneryalcin/pyarallel"
+    },
+    {
+      "id": "npm:@rayhanadev/verdex",
+      "label": "@rayhanadev/verdex",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 1,
+      "downloads": 458,
+      "license_drift": true,
+      "repo": "rayhanadev/verdex",
+      "url": "https://github.com/rayhanadev/verdex"
+    },
+    {
+      "id": "npm:@gracefullight/modelscope-image-mcp",
+      "label": "@gracefullight/modelscope-image-mcp",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 4,
+      "downloads": 429,
+      "license_drift": false,
+      "repo": "gracefullight/pkgs",
+      "url": "https://github.com/gracefullight/pkgs"
+    },
+    {
+      "id": "npm:create-fullstack-starter",
+      "label": "create-fullstack-starter",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 4,
+      "downloads": 413,
+      "license_drift": false,
+      "repo": "gracefullight/pkgs",
+      "url": "https://github.com/gracefullight/pkgs"
+    },
+    {
+      "id": "npm:opencode-go-statusline",
+      "label": "opencode-go-statusline",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 1,
+      "downloads": 397,
+      "license_drift": false,
+      "repo": "lnwu/opencode-statusline-plugins",
+      "url": "https://github.com/lnwu/opencode-statusline-plugins"
+    },
+    {
+      "id": "npm:dsh-prompt-predictor",
+      "label": "dsh-prompt-predictor",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 381,
+      "license_drift": true,
+      "repo": "chenjiangzi/dsh-prompt-predictor",
+      "url": "https://github.com/chenjiangzi/dsh-prompt-predictor"
+    },
+    {
+      "id": "npm:crosis4furrets",
+      "label": "crosis4furrets",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 1,
+      "downloads": 380,
+      "license_drift": true,
+      "repo": "rayhanadev/crosis4furrets",
+      "url": "https://github.com/rayhanadev/crosis4furrets"
+    },
+    {
+      "id": "npm:homebridge-repl",
+      "label": "homebridge-repl",
+      "type": "dependent",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "npm:herokutorepl",
+      "label": "herokutorepl",
+      "type": "dependent",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "npm:dsh-calendar-dock",
+      "label": "dsh-calendar-dock",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 371,
+      "license_drift": true,
+      "repo": "lemonhall/dsh-calendar-dock",
+      "url": "https://github.com/lemonhall/dsh-calendar-dock"
+    },
+    {
+      "id": "huggingface:NeuroPlato/neuroplato-base",
+      "label": "NeuroPlato/neuroplato-base",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 12,
+      "downloads": 370,
+      "license_drift": false,
+      "repo": "NeuroPlato/NeuroPlato",
+      "url": "https://github.com/NeuroPlato/NeuroPlato"
+    },
+    {
+      "id": "npm:@alloevil/agent-xray",
+      "label": "@alloevil/agent-xray",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 16,
+      "downloads": 346,
+      "license_drift": true,
+      "repo": "alloevil/AgentXRay",
+      "url": "https://github.com/alloevil/AgentXRay"
+    },
+    {
+      "id": "npm:@gracefullight/tems-trp-parser",
+      "label": "@gracefullight/tems-trp-parser",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 4,
+      "downloads": 311,
+      "license_drift": false,
+      "repo": "gracefullight/pkgs",
+      "url": "https://github.com/gracefullight/pkgs"
+    },
+    {
+      "id": "pypi:nomikos-inference",
+      "label": "nomikos-inference",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 9,
+      "downloads": 308,
+      "license_drift": true,
+      "repo": "kkkamur07/nomikos",
+      "url": "https://github.com/kkkamur07/nomikos"
+    },
+    {
+      "id": "npm:opencode-kimi-code-statusline",
+      "label": "opencode-kimi-code-statusline",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 1,
+      "downloads": 297,
+      "license_drift": false,
+      "repo": "lnwu/opencode-statusline-plugins",
+      "url": "https://github.com/lnwu/opencode-statusline-plugins"
+    },
+    {
+      "id": "huggingface:jamesarslan/Muse-Glimmer-1.5-30B-Pi-Agent-LoRA",
+      "label": "jamesarslan/Muse-Glimmer-1.5-30B-Pi-Agent-LoRA",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 22,
+      "downloads": 275,
+      "license_drift": false,
+      "repo": "jamesarslan/local-ai-coding-setup",
+      "url": "https://github.com/jamesarslan/local-ai-coding-setup"
+    },
+    {
+      "id": "npm:patch-porter",
+      "label": "patch-porter",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 15,
+      "downloads": 272,
+      "license_drift": false,
+      "repo": "Coxxs/patch-porter",
+      "url": "https://github.com/Coxxs/patch-porter"
+    },
+    {
+      "id": "npm:@gracefullight/docusaurus-plugin-tailwind",
+      "label": "@gracefullight/docusaurus-plugin-tailwind",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 24,
+      "downloads": 268,
+      "license_drift": false,
+      "repo": "gracefullight/docusaurus-plugins",
+      "url": "https://github.com/gracefullight/docusaurus-plugins"
+    },
+    {
+      "id": "npm:opencode-copilot-statusline",
+      "label": "opencode-copilot-statusline",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 1,
+      "downloads": 245,
+      "license_drift": false,
+      "repo": "lnwu/opencode-statusline-plugins",
+      "url": "https://github.com/lnwu/opencode-statusline-plugins"
+    },
+    {
+      "id": "huggingface:Frosty40/Laguna-XS-2.1-ArcB70-GGUF",
+      "label": "Frosty40/Laguna-XS-2.1-ArcB70-GGUF",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 0,
+      "downloads": 234,
+      "license_drift": false,
+      "repo": "newjordan/lagunaB70",
+      "url": "https://github.com/newjordan/lagunaB70"
+    },
+    {
+      "id": "huggingface:Frosty40/Muse-Glimmer-30B-ArcB70-GGUF",
+      "label": "Frosty40/Muse-Glimmer-30B-ArcB70-GGUF",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 0,
+      "downloads": 228,
+      "license_drift": false,
+      "repo": "newjordan/museB70",
+      "url": "https://github.com/newjordan/museB70"
+    },
+    {
+      "id": "huggingface:jamesarslan/sabi-noema-1.5-Pi-Agent-LoRA",
+      "label": "jamesarslan/sabi-noema-1.5-Pi-Agent-LoRA",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 22,
+      "downloads": 226,
+      "license_drift": false,
+      "repo": "jamesarslan/local-ai-coding-setup",
+      "url": "https://github.com/jamesarslan/local-ai-coding-setup"
+    },
+    {
+      "id": "pypi:listeningpost-steadystate",
+      "label": "listeningpost-steadystate",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": 206,
+      "license_drift": true,
+      "repo": "ListeningPost/steadystate",
+      "url": "https://github.com/ListeningPost/steadystate"
+    },
+    {
+      "id": "npm:mcp-browser-bridge",
+      "label": "mcp-browser-bridge",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 2,
+      "downloads": 206,
+      "license_drift": true,
+      "repo": "adbarc92/mcp-browser-bridge",
+      "url": "https://github.com/adbarc92/mcp-browser-bridge"
+    },
+    {
+      "id": "npm:lightfetch-node",
+      "label": "lightfetch-node",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 10,
+      "downloads": 202,
+      "license_drift": true,
+      "repo": "rayhanadev/lightfetch",
+      "url": "https://github.com/rayhanadev/lightfetch"
+    },
+    {
+      "id": "npm:replapi-it",
+      "label": "replapi-it",
+      "type": "dependent",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "npm:replit-login",
+      "label": "replit-login",
+      "type": "dependent",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "npm:mvrepl",
+      "label": "mvrepl",
+      "type": "dependent",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "",
+      "url": ""
+    },
+    {
+      "id": "pypi:mlx-voxtral",
+      "label": "mlx-voxtral",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 19,
+      "downloads": 199,
+      "license_drift": true,
+      "repo": "mzbac/mlx.voxtral",
+      "url": "https://github.com/mzbac/mlx.voxtral"
+    },
+    {
+      "id": "huggingface:pino10010/Premier",
+      "label": "pino10010/Premier",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 6,
+      "downloads": 177,
+      "license_drift": false,
+      "repo": "120L020904/Premier",
+      "url": "https://github.com/120L020904/Premier"
+    },
+    {
+      "id": "huggingface:Frosty40/QUEST-30B-RL-B70-Turbo-GGUF",
+      "label": "Frosty40/QUEST-30B-RL-B70-Turbo-GGUF",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 0,
+      "downloads": 173,
+      "license_drift": false,
+      "repo": "newjordan/quest-turbo",
+      "url": "https://github.com/newjordan/quest-turbo"
+    },
+    {
+      "id": "pypi:cuda-moea",
+      "label": "cuda-moea",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 18,
+      "downloads": 165,
+      "license_drift": false,
+      "repo": "youben917/CUDA-MOEA",
+      "url": "https://github.com/youben917/CUDA-MOEA"
+    },
+    {
+      "id": "huggingface:Frosty40/YUE2_chantless_1.3B",
+      "label": "Frosty40/YUE2_chantless_1.3B",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 1,
+      "downloads": 140,
+      "license_drift": false,
+      "repo": "newjordan/YUE2_chantless_1.3B",
+      "url": "https://github.com/newjordan/YUE2_chantless_1.3B"
+    },
+    {
+      "id": "pypi:synch",
+      "label": "synch",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 355,
+      "downloads": 130,
+      "license_drift": true,
+      "repo": "long2ice/synch",
+      "url": "https://github.com/long2ice/synch"
+    },
+    {
+      "id": "npm:@hydrogenoxide18/dsh-plugin-market",
+      "label": "@hydrogenoxide18/dsh-plugin-market",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 3,
+      "downloads": 121,
+      "license_drift": true,
+      "repo": "Zhen-WushuiLingchun/dsh-plugin-market",
+      "url": "https://github.com/Zhen-WushuiLingchun/dsh-plugin-market"
+    },
+    {
+      "id": "npm:to-tree-smart",
+      "label": "to-tree-smart",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 121,
+      "license_drift": true,
+      "repo": "whitsats/to-tree-smart",
+      "url": "https://github.com/whitsats/to-tree-smart"
+    },
+    {
+      "id": "huggingface:uva-cv-lab/FrameINO_Wan2.2_5B_Stage2_MotionINO_v1.5",
+      "label": "uva-cv-lab/FrameINO_Wan2.2_5B_Stage2_MotionINO_v1.5",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 34,
+      "downloads": 109,
+      "license_drift": false,
+      "repo": "UVA-Computer-Vision-Lab/FrameINO",
+      "url": "https://github.com/UVA-Computer-Vision-Lab/FrameINO"
+    },
+    {
+      "id": "huggingface:uva-cv-lab/FrameINO_Wan2.2_5B_Stage1_Motion_v1.5",
+      "label": "uva-cv-lab/FrameINO_Wan2.2_5B_Stage1_Motion_v1.5",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 34,
+      "downloads": 107,
+      "license_drift": false,
+      "repo": "UVA-Computer-Vision-Lab/FrameINO",
+      "url": "https://github.com/UVA-Computer-Vision-Lab/FrameINO"
+    },
+    {
+      "id": "npm:luogu-mcp-server",
+      "label": "luogu-mcp-server",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 5,
+      "downloads": 103,
+      "license_drift": true,
+      "repo": "Kaiserunix/luogu-mcp-server",
+      "url": "https://github.com/Kaiserunix/luogu-mcp-server"
+    },
+    {
+      "id": "npm:lostark",
+      "label": "lostark",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 100,
+      "license_drift": true,
+      "repo": "raravel/lostark-node-utils",
+      "url": "https://github.com/raravel/lostark-node-utils"
+    },
+    {
+      "id": "pypi:alarmer",
+      "label": "alarmer",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 19,
+      "downloads": 96,
+      "license_drift": true,
+      "repo": "long2ice/alarmer",
+      "url": "https://github.com/long2ice/alarmer"
+    },
+    {
+      "id": "pypi:rearq",
+      "label": "rearq",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 158,
+      "downloads": 95,
+      "license_drift": true,
+      "repo": "long2ice/rearq",
+      "url": "https://github.com/long2ice/rearq"
+    },
+    {
+      "id": "huggingface:NeuroPlato/neuroplato-mouse-sensorium2022",
+      "label": "NeuroPlato/neuroplato-mouse-sensorium2022",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 12,
+      "downloads": 90,
+      "license_drift": false,
+      "repo": "NeuroPlato/NeuroPlato",
+      "url": "https://github.com/NeuroPlato/NeuroPlato"
+    },
+    {
+      "id": "pypi:contextweave",
+      "label": "contextweave",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 18,
+      "downloads": 88,
+      "license_drift": true,
+      "repo": "bot-32142/ContextWeave",
+      "url": "https://github.com/bot-32142/ContextWeave"
+    },
+    {
+      "id": "huggingface:uva-cv-lab/FrameINO_CogVideoX_Stage2_MotionINO_v1.0",
+      "label": "uva-cv-lab/FrameINO_CogVideoX_Stage2_MotionINO_v1.0",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 34,
+      "downloads": 87,
+      "license_drift": false,
+      "repo": "UVA-Computer-Vision-Lab/FrameINO",
+      "url": "https://github.com/UVA-Computer-Vision-Lab/FrameINO"
+    },
+    {
+      "id": "pypi:fastapi-rest",
+      "label": "fastapi-rest",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 10,
+      "downloads": 84,
+      "license_drift": false,
+      "repo": "long2ice/fastapi-rest",
+      "url": "https://github.com/long2ice/fastapi-rest"
+    },
+    {
+      "id": "pypi:aksha",
+      "label": "aksha",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 4,
+      "downloads": 82,
+      "license_drift": true,
+      "repo": "jwestrob/aksha",
+      "url": "https://github.com/jwestrob/aksha"
+    },
+    {
+      "id": "npm:@rayhanadev/purdue-menus",
+      "label": "@rayhanadev/purdue-menus",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 78,
+      "license_drift": true,
+      "repo": "rayhanadev/purdue-menu-tui",
+      "url": "https://github.com/rayhanadev/purdue-menu-tui"
+    },
+    {
+      "id": "npm:claude-petpet",
+      "label": "claude-petpet",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 8,
+      "downloads": 75,
+      "license_drift": true,
+      "repo": "rayhanadev/claude-petpet",
+      "url": "https://github.com/rayhanadev/claude-petpet"
+    },
+    {
+      "id": "pypi:git-clipboard",
+      "label": "git-clipboard",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": 75,
+      "license_drift": true,
+      "repo": "vv111y/git-clipboard",
+      "url": "https://github.com/vv111y/git-clipboard"
+    },
+    {
+      "id": "pypi:meilisync",
+      "label": "meilisync",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 384,
+      "downloads": 74,
+      "license_drift": true,
+      "repo": "long2ice/meilisync",
+      "url": "https://github.com/long2ice/meilisync"
+    },
+    {
+      "id": "npm:skipverse",
+      "label": "skipverse",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 68,
+      "license_drift": true,
+      "repo": "qiyuhuating/skipverse",
+      "url": "https://github.com/qiyuhuating/skipverse"
+    },
+    {
+      "id": "npm:context-genome",
+      "label": "context-genome",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 64,
+      "license_drift": true,
+      "repo": "mmostagirbhuiyan/context-genome",
+      "url": "https://github.com/mmostagirbhuiyan/context-genome"
+    },
+    {
+      "id": "pypi:xiaoai",
+      "label": "xiaoai",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 2,
+      "downloads": 61,
+      "license_drift": true,
+      "repo": "long2ice/xiaoai",
+      "url": "https://github.com/long2ice/xiaoai"
+    },
+    {
+      "id": "npm:texteye",
+      "label": "texteye",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 2,
+      "downloads": 54,
+      "license_drift": true,
+      "repo": "Zhen-WushuiLingchun/texteye",
+      "url": "https://github.com/Zhen-WushuiLingchun/texteye"
+    },
+    {
+      "id": "huggingface:uva-cv-lab/FrameINO_Wan2.2_5B_Stage2_MotionINO_v1.6",
+      "label": "uva-cv-lab/FrameINO_Wan2.2_5B_Stage2_MotionINO_v1.6",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 34,
+      "downloads": 54,
+      "license_drift": false,
+      "repo": "UVA-Computer-Vision-Lab/FrameINO",
+      "url": "https://github.com/UVA-Computer-Vision-Lab/FrameINO"
+    },
+    {
+      "id": "pypi:bwyd",
+      "label": "bwyd",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 4,
+      "downloads": 47,
+      "license_drift": false,
+      "repo": "DerwenAI/bwyd",
+      "url": "https://github.com/DerwenAI/bwyd"
+    },
+    {
+      "id": "huggingface:NeuroPlato/neuroplato-xm",
+      "label": "NeuroPlato/neuroplato-xm",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 12,
+      "downloads": 40,
+      "license_drift": false,
+      "repo": "NeuroPlato/NeuroPlato",
+      "url": "https://github.com/NeuroPlato/NeuroPlato"
+    },
+    {
+      "id": "pypi:phonoscape",
+      "label": "phonoscape",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": 40,
+      "license_drift": false,
+      "repo": "jc-verse/phonoscape",
+      "url": "https://github.com/jc-verse/phonoscape"
+    },
+    {
+      "id": "huggingface:datasets/Zecyel/LyTOC-Pro",
+      "label": "datasets/Zecyel/LyTOC-Pro",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 8,
+      "downloads": 36,
+      "license_drift": false,
+      "repo": "Zecyel/LyTOC-Pro",
+      "url": "https://github.com/Zecyel/LyTOC-Pro"
+    },
+    {
+      "id": "npm:@rayhanadev/env",
+      "label": "@rayhanadev/env",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 35,
+      "license_drift": true,
+      "repo": "rayhanadev/effect-env",
+      "url": "https://github.com/rayhanadev/effect-env"
+    },
+    {
+      "id": "npm:@jordan-hall/typeguard",
+      "label": "@jordan-hall/typeguard",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 2,
+      "downloads": 32,
+      "license_drift": false,
+      "repo": "Jordan-Hall/TypeGuard",
+      "url": "https://github.com/Jordan-Hall/TypeGuard"
+    },
+    {
+      "id": "npm:unwdk",
+      "label": "unwdk",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 32,
+      "license_drift": true,
+      "repo": "rayhanadev/unwdk",
+      "url": "https://github.com/rayhanadev/unwdk"
+    },
+    {
+      "id": "npm:@rayhanadev/folio",
+      "label": "@rayhanadev/folio",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": 31,
+      "license_drift": true,
+      "repo": "rayhanadev/folio",
+      "url": "https://github.com/rayhanadev/folio"
+    },
+    {
+      "id": "npm:@rayhanadev/notion-fs",
+      "label": "@rayhanadev/notion-fs",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 1,
+      "downloads": 31,
+      "license_drift": true,
+      "repo": "rayhanadev/notion-fs",
+      "url": "https://github.com/rayhanadev/notion-fs"
+    },
+    {
+      "id": "npm:homotopy",
+      "label": "homotopy",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 29,
+      "downloads": 30,
+      "license_drift": false,
+      "repo": "groupoid/anders",
+      "url": "https://github.com/groupoid/anders"
+    },
+    {
+      "id": "huggingface:nagisanzeninz/Nagi-ENORMOUS",
+      "label": "nagisanzeninz/Nagi-ENORMOUS",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 13,
+      "downloads": 29,
+      "license_drift": false,
+      "repo": "nagisanzenin/nagi",
+      "url": "https://github.com/nagisanzenin/nagi"
+    },
+    {
+      "id": "pypi:kanp",
+      "label": "kanp",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 1,
+      "downloads": 25,
+      "license_drift": true,
+      "repo": "long2ice/kanp",
+      "url": "https://github.com/long2ice/kanp"
+    },
+    {
+      "id": "pypi:slingsync",
+      "label": "slingsync",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": 22,
+      "license_drift": true,
+      "repo": "lpjiang97/slingsync",
+      "url": "https://github.com/lpjiang97/slingsync"
+    },
+    {
+      "id": "huggingface:kkkamur07/hindi-modernbert",
+      "label": "kkkamur07/hindi-modernbert",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 4,
+      "downloads": 21,
+      "license_drift": false,
+      "repo": "kkkamur07/indic-modernBERT",
+      "url": "https://github.com/kkkamur07/indic-modernBERT"
+    },
+    {
+      "id": "huggingface:souflex56/qanchor-reranker-qwen3-0.6b-merged",
+      "label": "souflex56/qanchor-reranker-qwen3-0.6b-merged",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 3,
+      "downloads": 17,
+      "license_drift": false,
+      "repo": "souflex56/QAnchor",
+      "url": "https://github.com/souflex56/QAnchor"
+    },
+    {
+      "id": "huggingface:nagisanzeninz/Nagi-ENORMOUS-Burst",
+      "label": "nagisanzeninz/Nagi-ENORMOUS-Burst",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 13,
+      "downloads": 15,
+      "license_drift": false,
+      "repo": "nagisanzenin/nagi",
+      "url": "https://github.com/nagisanzenin/nagi"
+    },
+    {
+      "id": "huggingface:nagisanzeninz/Nagi-HUGE",
+      "label": "nagisanzeninz/Nagi-HUGE",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 13,
+      "downloads": 15,
+      "license_drift": false,
+      "repo": "nagisanzenin/nagi",
+      "url": "https://github.com/nagisanzenin/nagi"
+    },
+    {
+      "id": "pypi:zotero-tui",
+      "label": "zotero-tui",
+      "type": "mitnc_package",
+      "ecosystem": "pypi",
+      "stars": 0,
+      "downloads": 14,
+      "license_drift": true,
+      "repo": "vv111y/zot-tui",
+      "url": "https://github.com/vv111y/zot-tui"
+    },
+    {
+      "id": "huggingface:lemonhall/heater-switch-detector",
+      "label": "lemonhall/heater-switch-detector",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 1,
+      "downloads": 12,
+      "license_drift": false,
+      "repo": "lemonhall/heater_click",
+      "url": "https://github.com/lemonhall/heater_click"
+    },
+    {
+      "id": "npm:@gracefullight/docusaurus-plugin-scripts",
+      "label": "@gracefullight/docusaurus-plugin-scripts",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 24,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "gracefullight/docusaurus-plugins",
+      "url": "https://github.com/gracefullight/docusaurus-plugins"
+    },
+    {
+      "id": "other:Babadzhanov.retro-vibes",
+      "label": "Babadzhanov.retro-vibes",
+      "type": "mitnc_package",
+      "ecosystem": "other",
+      "stars": 7,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "Babadzhanov/retro-vibes",
+      "url": "https://github.com/Babadzhanov/retro-vibes"
+    },
+    {
+      "id": "huggingface:HikariDawn/This-and-That-1.0",
+      "label": "HikariDawn/This-and-That-1.0",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 49,
+      "downloads": 0,
+      "license_drift": false,
+      "repo": "Kiteretsu77/This_and_That_VDM",
+      "url": "https://github.com/Kiteretsu77/This_and_That_VDM"
+    },
+    {
+      "id": "huggingface:HikariDawn/This-and-That-1.1",
+      "label": "HikariDawn/This-and-That-1.1",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 49,
+      "downloads": 0,
+      "license_drift": false,
+      "repo": "Kiteretsu77/This_and_That_VDM",
+      "url": "https://github.com/Kiteretsu77/This_and_That_VDM"
+    },
+    {
+      "id": "huggingface:Hongyang-Du/FuseLift",
+      "label": "Hongyang-Du/FuseLift",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 11,
+      "downloads": 0,
+      "license_drift": false,
+      "repo": "Hongyang-Du/FuseLift",
+      "url": "https://github.com/Hongyang-Du/FuseLift"
+    },
+    {
+      "id": "huggingface:LidongYang/BHA",
+      "label": "LidongYang/BHA",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 4,
+      "downloads": 0,
+      "license_drift": false,
+      "repo": "ncclab-sustech/BHA",
+      "url": "https://github.com/ncclab-sustech/BHA"
+    },
+    {
+      "id": "npm:chatluna-plugin-cnmeme",
+      "label": "chatluna-plugin-cnmeme",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "yabo083/chatluna-cnmeme",
+      "url": "https://github.com/yabo083/chatluna-cnmeme"
+    },
+    {
+      "id": "cargo:dfns-sdk-rs",
+      "label": "dfns-sdk-rs",
+      "type": "mitnc_package",
+      "ecosystem": "cargo",
+      "stars": 8,
+      "downloads": null,
+      "license_drift": true,
+      "repo": "deltartificial/dfns-sdk-rs",
+      "url": "https://github.com/deltartificial/dfns-sdk-rs"
+    },
+    {
+      "id": "cargo:dotmax",
+      "label": "dotmax",
+      "type": "mitnc_package",
+      "ecosystem": "cargo",
+      "stars": 15,
+      "downloads": null,
+      "license_drift": true,
+      "repo": "newjordan/dotmax",
+      "url": "https://github.com/newjordan/dotmax"
+    },
+    {
+      "id": "other:fanghua.zcode-desktop-chat",
+      "label": "fanghua.zcode-desktop-chat",
+      "type": "mitnc_package",
+      "ecosystem": "other",
+      "stars": 2,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "fanghua-ai/zcode-vscode",
+      "url": "https://github.com/fanghua-ai/zcode-vscode"
+    },
+    {
+      "id": "go:github.com/JimChengLin/minweight_store",
+      "label": "github.com/JimChengLin/minweight_store",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 4,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "JimChengLin/minweight_store",
+      "url": "https://github.com/JimChengLin/minweight_store"
+    },
+    {
+      "id": "go:github.com/JoshWright22/firefighter",
+      "label": "github.com/JoshWright22/firefighter",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "JoshWright22/FIREFIGHTER",
+      "url": "https://github.com/JoshWright22/FIREFIGHTER"
+    },
+    {
+      "id": "go:github.com/KnightChaser/gdtm",
+      "label": "github.com/KnightChaser/gdtm",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "KnightChaser/gdtm",
+      "url": "https://github.com/KnightChaser/gdtm"
+    },
+    {
+      "id": "go:github.com/NaturalSelect/angela",
+      "label": "github.com/NaturalSelect/angela",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 7,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "NaturalSelect/angela",
+      "url": "https://github.com/NaturalSelect/angela"
+    },
+    {
+      "id": "go:github.com/amikai/openings-mcp",
+      "label": "github.com/amikai/openings-mcp",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 112,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "amikai/openings-mcp",
+      "url": "https://github.com/amikai/openings-mcp"
+    },
+    {
+      "id": "go:github.com/amikai/testkit",
+      "label": "github.com/amikai/testkit",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 4,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "amikai/testkit",
+      "url": "https://github.com/amikai/testkit"
+    },
+    {
+      "id": "go:github.com/bigbag/papyrix-flasher",
+      "label": "github.com/bigbag/papyrix-flasher",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 25,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "bigbag/papyrix-flasher",
+      "url": "https://github.com/bigbag/papyrix-flasher"
+    },
+    {
+      "id": "go:github.com/burrows99/async",
+      "label": "github.com/burrows99/async",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "burrows99/async",
+      "url": "https://github.com/burrows99/async"
+    },
+    {
+      "id": "go:github.com/byJoey/addipv6",
+      "label": "github.com/byJoey/addipv6",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 140,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "byJoey/addipv6",
+      "url": "https://github.com/byJoey/addipv6"
+    },
+    {
+      "id": "go:github.com/byJoey/dun",
+      "label": "github.com/byJoey/dun",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 267,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "byJoey/dun",
+      "url": "https://github.com/byJoey/dun"
+    },
+    {
+      "id": "go:github.com/caelis-labs/caelis",
+      "label": "github.com/caelis-labs/caelis",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 8,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "caelis-labs/caelis",
+      "url": "https://github.com/caelis-labs/caelis"
+    },
+    {
+      "id": "go:github.com/delete-cloud/next-prompt",
+      "label": "github.com/delete-cloud/next-prompt",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 7,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "delete-cloud/next-prompt",
+      "url": "https://github.com/delete-cloud/next-prompt"
+    },
+    {
+      "id": "go:github.com/haininghu/mcp-forj",
+      "label": "github.com/haininghu/mcp-forj",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 1,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "haininghu/mcp-forj",
+      "url": "https://github.com/haininghu/mcp-forj"
+    },
+    {
+      "id": "go:github.com/haininghu/mcp-keel",
+      "label": "github.com/haininghu/mcp-keel",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 1,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "haininghu/mcp-keel",
+      "url": "https://github.com/haininghu/mcp-keel"
+    },
+    {
+      "id": "go:github.com/leeeboo/stryd",
+      "label": "github.com/leeeboo/stryd",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 8,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "leeeboo/stryd",
+      "url": "https://github.com/leeeboo/stryd"
+    },
+    {
+      "id": "go:github.com/long2ice/swagin",
+      "label": "github.com/long2ice/swagin",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 70,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "long2ice/swagin",
+      "url": "https://github.com/long2ice/swagin"
+    },
+    {
+      "id": "go:github.com/lyimoexiao/shorturl",
+      "label": "github.com/lyimoexiao/shorturl",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 5,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "lyimoexiao/shorturl",
+      "url": "https://github.com/lyimoexiao/shorturl"
+    },
+    {
+      "id": "go:github.com/neyham/herdr-paddock",
+      "label": "github.com/neyham/herdr-paddock",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 12,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "neyham/herdr-paddock",
+      "url": "https://github.com/neyham/herdr-paddock"
+    },
+    {
+      "id": "go:github.com/qist/iptv-static-scan",
+      "label": "github.com/qist/iptv-static-scan",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "qist/iptv-static-scan",
+      "url": "https://github.com/qist/iptv-static-scan"
+    },
+    {
+      "id": "go:github.com/qist/relaycheck",
+      "label": "github.com/qist/relaycheck",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 2,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "qist/relaycheck",
+      "url": "https://github.com/qist/relaycheck"
+    },
+    {
+      "id": "go:github.com/qist/tervion",
+      "label": "github.com/qist/tervion",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 4,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "qist/tervion",
+      "url": "https://github.com/qist/tervion"
+    },
+    {
+      "id": "go:github.com/txchen/git-remote-cloak",
+      "label": "github.com/txchen/git-remote-cloak",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "txchen/git-remote-cloak",
+      "url": "https://github.com/txchen/git-remote-cloak"
+    },
+    {
+      "id": "go:github.com/txchen/govault",
+      "label": "github.com/txchen/govault",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 386,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "txchen/govault",
+      "url": "https://github.com/txchen/govault"
+    },
+    {
+      "id": "go:github.com/wspl/hollow",
+      "label": "github.com/wspl/hollow",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 20,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "wspl/hollow",
+      "url": "https://github.com/wspl/hollow"
+    },
+    {
+      "id": "go:github.com/x0c/agentsync",
+      "label": "github.com/x0c/agentsync",
+      "type": "mitnc_package",
+      "ecosystem": "go",
+      "stars": 16,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "x0c/agentsync",
+      "url": "https://github.com/x0c/agentsync"
+    },
+    {
+      "id": "huggingface:kongtou2077/FERN-125M",
+      "label": "kongtou2077/FERN-125M",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 37,
+      "downloads": 0,
+      "license_drift": false,
+      "repo": "kongtou20070406/FERN-Looped-LM",
+      "url": "https://github.com/kongtou20070406/FERN-Looped-LM"
+    },
+    {
+      "id": "other:lagdcijjomlmjdankfoejpnmcajpencl",
+      "label": "lagdcijjomlmjdankfoejpnmcajpencl",
+      "type": "mitnc_package",
+      "ecosystem": "other",
+      "stars": 649,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "sleepinginsummer/agent-browser-cli",
+      "url": "https://github.com/sleepinginsummer/agent-browser-cli"
+    },
+    {
+      "id": "huggingface:listeningpost/LP-Decision-Audio-12B",
+      "label": "listeningpost/LP-Decision-Audio-12B",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 0,
+      "downloads": 0,
+      "license_drift": false,
+      "repo": "ListeningPost/LP-Decision-Audio-12B",
+      "url": "https://github.com/ListeningPost/LP-Decision-Audio-12B"
+    },
+    {
+      "id": "huggingface:listeningpost/steadystate-eeg-cbramod",
+      "label": "listeningpost/steadystate-eeg-cbramod",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 0,
+      "downloads": 0,
+      "license_drift": false,
+      "repo": "ListeningPost/steadystate",
+      "url": "https://github.com/ListeningPost/steadystate"
+    },
+    {
+      "id": "huggingface:listeningpost/steadystate-eeg-cbramod-lejepa",
+      "label": "listeningpost/steadystate-eeg-cbramod-lejepa",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 0,
+      "downloads": 0,
+      "license_drift": false,
+      "repo": "ListeningPost/steadystate",
+      "url": "https://github.com/ListeningPost/steadystate"
+    },
+    {
+      "id": "huggingface:listeningpost/steadystate-eeg-labram",
+      "label": "listeningpost/steadystate-eeg-labram",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 0,
+      "downloads": 0,
+      "license_drift": false,
+      "repo": "ListeningPost/steadystate",
+      "url": "https://github.com/ListeningPost/steadystate"
+    },
+    {
+      "id": "huggingface:listeningpost/steadystate-eeg-universal-brain",
+      "label": "listeningpost/steadystate-eeg-universal-brain",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 0,
+      "downloads": 0,
+      "license_drift": false,
+      "repo": "ListeningPost/steadystate",
+      "url": "https://github.com/ListeningPost/steadystate"
+    },
+    {
+      "id": "huggingface:nagisanzeninz/Nagi-Burst-V2",
+      "label": "nagisanzeninz/Nagi-Burst-V2",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 13,
+      "downloads": 0,
+      "license_drift": false,
+      "repo": "nagisanzenin/nagi",
+      "url": "https://github.com/nagisanzenin/nagi"
+    },
+    {
+      "id": "huggingface:nagisanzeninz/nagi-big-v3",
+      "label": "nagisanzeninz/nagi-big-v3",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 13,
+      "downloads": 0,
+      "license_drift": false,
+      "repo": "nagisanzenin/nagi",
+      "url": "https://github.com/nagisanzenin/nagi"
+    },
+    {
+      "id": "huggingface:nagisanzeninz/nagi-smol-v0",
+      "label": "nagisanzeninz/nagi-smol-v0",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 13,
+      "downloads": 0,
+      "license_drift": false,
+      "repo": "nagisanzenin/nagi",
+      "url": "https://github.com/nagisanzenin/nagi"
+    },
+    {
+      "id": "other:nimllkpgmmbdglnjneeakdgcpkbgbfbp",
+      "label": "nimllkpgmmbdglnjneeakdgcpkbgbfbp",
+      "type": "mitnc_package",
+      "ecosystem": "other",
+      "stars": 223,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "xcv58/Tab-Manager-v2",
+      "url": "https://github.com/xcv58/Tab-Manager-v2"
+    },
+    {
+      "id": "huggingface:ronovatr/Wan2.2-TI2V-5B-MLX-Ultra",
+      "label": "ronovatr/Wan2.2-TI2V-5B-MLX-Ultra",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 0,
+      "downloads": 0,
+      "license_drift": false,
+      "repo": "ronovatr/wan22-ti2v-5b-mlx-ultra",
+      "url": "https://github.com/ronovatr/wan22-ti2v-5b-mlx-ultra"
+    },
+    {
+      "id": "npm:servo-flow",
+      "label": "servo-flow",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "harrisliangsu/servo-flow",
+      "url": "https://github.com/harrisliangsu/servo-flow"
+    },
+    {
+      "id": "huggingface:souflex56/qanchor-reranker-qwen3-0.6b-lora",
+      "label": "souflex56/qanchor-reranker-qwen3-0.6b-lora",
+      "type": "mitnc_package",
+      "ecosystem": "huggingface",
+      "stars": 3,
+      "downloads": 0,
+      "license_drift": false,
+      "repo": "souflex56/QAnchor",
+      "url": "https://github.com/souflex56/QAnchor"
+    },
+    {
+      "id": "npm:vite-plugin-dev-server-footer",
+      "label": "vite-plugin-dev-server-footer",
+      "type": "mitnc_package",
+      "ecosystem": "npm",
+      "stars": 0,
+      "downloads": null,
+      "license_drift": false,
+      "repo": "171h/vite-plugin-dev-server-footer",
+      "url": "https://github.com/171h/vite-plugin-dev-server-footer"
+    }
+  ],
+  "edges": [
+    {
+      "source": "pypi:chmigrate",
+      "target": "pypi:asynch",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:chquery",
+      "target": "pypi:asynch",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:clickhouse-query-runner",
+      "target": "pypi:asynch",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:clickhouse-sqlalchemy-ng",
+      "target": "pypi:asynch",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:tradingkit-py",
+      "target": "pypi:asynch",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:chcli",
+      "target": "pypi:asynch",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:apache-airflow-providers-mysql",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:libtruckeefs",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:awslabs-mysql-mcp-server",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:myrtille",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:yitool",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:datapill",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:gpustack",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:crawlo",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:fettler",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:dokku-api",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:onestep-mysql",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:iflow-mcp-mariadb-mariadb-server",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:piko-cucc",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:mcp-blueprint",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:chuni-scanner",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:my-fastapi-scaffold",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:meldfabric",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:decnet",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:zhanshop-py",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:neurocad-dev",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:nonebot-plugin-qqfarm",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:nonebot-plugin-trans-progress",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:mcp-sql-helper",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:onramp",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:open-ant-harness",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:paig-securechat",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:tinyworkflow",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:pomelo-dbtalk",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:prefect-ob",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:prefect-oceanbase",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:project-agent",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:mcp-manager-gateway",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:tterp-cores",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:verlihub-py",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:vindex-dfir",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:vorm",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:yaml-to-backend",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:dbmasta",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:boti-data",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:aiodatalayer",
+      "target": "pypi:asyncmy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:nonebot-plugin-tortoise-orm",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:awslabs-core-mcp-server",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:nonebot-plugin-lolmatch",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:data-ops-cli",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:django-fastapi-async",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:dungngo-awslabs-core-mcp-server",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:insanic",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:larafastapi",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:mcp-bridge",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:nonebot-plugin-admin",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:nonebot-plugin-animepush",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:nonebot-plugin-error-report",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:nonebot-plugin-l4d2-server",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:nonebot-plugin-learning-chat",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:awslabs-dynamodb-mcp-server",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:nonebot-plugin-mcsmanager",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:nonebot-plugin-osubot",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:nonebot-plugin-setu-now",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:apache-airflow-providers-fastetl",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:py-auth-micro",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:rainycode",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:titto",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:truckeefs",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:truckees3",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:yitech-fastapi",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:airflow-operators",
+      "target": "pypi:asyncmy",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:tractusx-sdk",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:reyserver",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:zen-temple",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:orm-collector",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:easy-gateway",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:erp-staging",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:datajunction",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:fasttower",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:doorbeen",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:htmlgraph",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:locallab",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:lvmapi",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:open-schools",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:fastapi-memory",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:quark-py",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:pytest-conda-solvers",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:resc-backend",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:resinkit-api-python",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:fast-clean",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:sovai",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:tilemaker",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:datajunction-server",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:chowda",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:aindy-runtime",
+      "target": "pypi:fastapi-cache2",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:nomad-simulations",
+      "target": "pypi:fastapi-cache2",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:nomad-docs",
+      "target": "pypi:fastapi-cache2",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:nomad-gui",
+      "target": "pypi:fastapi-cache2",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:nomad-parser-plugins-workflow",
+      "target": "pypi:fastapi-cache2",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:nomad-catalysis",
+      "target": "pypi:fastapi-cache2",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:reywechat",
+      "target": "pypi:fastapi-cache2",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:tractusx-testlab",
+      "target": "pypi:fastapi-cache2",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:zen-garden",
+      "target": "pypi:fastapi-cache2",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:gnss-collector",
+      "target": "pypi:fastapi-cache2",
+      "relation": "transitively_depends_on"
+    },
+    {
+      "source": "pypi:mkdocs-gemini-chat",
+      "target": "pypi:fastapi-limiter",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:tencent-cloud-hackathon-intelligent-pentest-competition-api-server",
+      "target": "pypi:fastapi-limiter",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:yak-server",
+      "target": "pypi:fastapi-limiter",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:fastapi-limiter-valkey",
+      "target": "pypi:fastapi-limiter",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:lunarz",
+      "target": "pypi:cnlunar",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:nonebot-plugin-sanyao",
+      "target": "pypi:cnlunar",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:txquant",
+      "target": "pypi:cnlunar",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:x-cmd-ccal",
+      "target": "pypi:cnlunar",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:x-cmd-rili",
+      "target": "pypi:cnlunar",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:canphone-weather-almanac",
+      "target": "pypi:cnlunar",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:fast-django-asgi",
+      "target": "pypi:fastapi-admin",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:fastapi18n",
+      "target": "pypi:fastapi-admin",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:fasttower",
+      "target": "pypi:fastapi-admin",
+      "relation": "depends_on"
+    },
+    {
+      "source": "pypi:fast-django",
+      "target": "pypi:fastapi-admin",
+      "relation": "depends_on"
+    },
+    {
+      "source": "npm:@maxmilton/oxlint-config",
+      "target": "npm:oxclippy",
+      "relation": "depends_on"
+    },
+    {
+      "source": "npm:homebridge-repl",
+      "target": "npm:crosis4furrets",
+      "relation": "depends_on"
+    },
+    {
+      "source": "npm:herokutorepl",
+      "target": "npm:crosis4furrets",
+      "relation": "depends_on"
+    },
+    {
+      "source": "npm:crosis4furrets",
+      "target": "npm:lightfetch-node",
+      "relation": "depends_on"
+    },
+    {
+      "source": "npm:replapi-it",
+      "target": "npm:lightfetch-node",
+      "relation": "depends_on"
+    },
+    {
+      "source": "npm:replit-login",
+      "target": "npm:lightfetch-node",
+      "relation": "depends_on"
+    },
+    {
+      "source": "npm:herokutorepl",
+      "target": "npm:lightfetch-node",
+      "relation": "depends_on"
+    },
+    {
+      "source": "npm:mvrepl",
+      "target": "npm:lightfetch-node",
+      "relation": "transitively_depends_on"
+    }
+  ]
+}

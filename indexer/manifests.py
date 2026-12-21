@@ -1,0 +1,281 @@
+"""Static parsing only. Never install a candidate or run its build scripts."""
+
+import configparser
+import json
+import re
+import tomllib
+from dataclasses import dataclass, field
+
+from packaging.requirements import InvalidRequirement, Requirement
+from packaging.utils import canonicalize_name
+
+from discover import LICENSE, MANIFESTS, links
+
+
+@dataclass
+class Manifest:
+    ecosystem: str
+    name: str = ""
+    version: str = ""
+    license: str = ""
+    direct: set = field(default_factory=set)
+    locked: set = field(default_factory=set)
+    vscode: str = ""
+
+
+def verified(body):
+    # Exclude mentions in license lists and unrelated copies of plain MIT.
+    return bool(
+        re.search(r"\bMITNC-1\.0\b(?!\.\d)", body, re.I)
+        and re.search(r"MIT\s*\+\s*NO\s+CLAUDE", body, re.I)
+        and re.search(r"\bAnthropic,?\s+PBC\b", body, re.I)
+        and re.search(r"permission is hereby granted", body, re.I)
+    )
+
+
+def drift(license):
+    s = license.strip().lower()
+    if not s or "mitnc" in s or "no claude" in s or "licenseref-" in s:
+        return False
+    if s in {
+        "unlicensed",
+        "proprietary",
+        "unknown",
+        "other",
+        "none",
+        "noassertion",
+        "custom",
+        "private",
+        "license",
+        "license.md",
+    }:
+        return False
+    return bool(
+        re.search(
+            r"\b(mit|isc|apache|bsd|gpl|lgpl|agpl|mpl|cc0|unlicense|zlib|wtfpl|bsl|artistic|epl|0bsd)\b",
+            s,
+        )
+    )
+
+
+def key(eco, name):
+    if eco == "pypi":
+        name = canonicalize_name(name)
+    return eco, name
+
+
+def dependency(dest, eco, name, spec=""):
+    if not isinstance(name, str) or not name:
+        return
+    if eco == "npm" and str(spec).startswith("npm:"):
+        name = re.split(r"(?<!^)@", spec[4:])[0]
+    if isinstance(spec, dict):
+        name = spec.get("package", name)
+    dest.add(key(eco, name))
+    for slug in links(spec):
+        dest.add(("github", slug.lower()))
+    if eco == "npm" and re.fullmatch(r"(github:)?[\w.-]+/[\w.-]+(?:#.*)?", str(spec)):
+        dest.add(("github", spec.split(":")[-1].split("#")[0].lower()))
+
+
+def python_deps(dest, lines):
+    for item in lines:
+        if not isinstance(item, str):
+            continue
+        item = item.strip().split(" #")[0]
+        if not item or item.startswith("#"):
+            continue
+        try:
+            dependency(dest, "pypi", Requirement(item).name, item)
+        except InvalidRequirement:
+            for slug in links(item):
+                dest.add(("github", slug.lower()))
+
+
+def parse(path, text):
+    if path in (
+        "package.json",
+        "composer.json",
+        "manifest.json",
+        "package-lock.json",
+        "npm-shrinkwrap.json",
+    ):
+        d = json.loads(text.lstrip("\ufeff"))
+        if not isinstance(d, dict):
+            return None
+        eco = "npm" if path.startswith(("package", "npm-")) else "other"
+        meta = (
+            d.get("packages", {}).get("", d)
+            if path.endswith(("lock.json", "shrinkwrap.json"))
+            else d
+        )
+        m = Manifest(eco, meta.get("name", ""), meta.get("version", ""), meta.get("license", ""))
+        if isinstance(m.license, dict):
+            m.license = m.license.get("type", "")
+        if path == "package.json" and d.get("publisher") and "vscode" in (d.get("engines") or {}):
+            m.vscode = d["publisher"] + "." + m.name
+        if path == "composer.json":
+            m.direct.update(
+                ("composer", n)
+                for k in ("require", "require-dev")
+                for n in meta.get(k, {})
+                if "/" in n
+            )
+        elif path != "manifest.json":
+            groups = ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies")
+            if path == "package.json" or "" in d.get("packages", {}):
+                for group in groups:
+                    for n, spec in (meta.get(group) or {}).items():
+                        dependency(m.direct, eco, n, spec)
+            for p, v in d.get("packages", {}).items():
+                if "node_modules/" in p:
+                    dependency(
+                        m.locked,
+                        eco,
+                        v.get("name") or p.split("node_modules/")[-1],
+                        v.get("resolved"),
+                    )
+            if "packages" not in d and path != "package.json":
+                stack = [d]
+                while stack:
+                    for n, v in stack.pop().get("dependencies", {}).items():
+                        dependency(m.locked, eco, n, v.get("resolved"))
+                        stack.append(v)
+    elif path == "go.mod":
+        m = Manifest("go")
+        block = False
+        for line in text.splitlines():
+            line = line.strip()
+            if line.startswith("module "):
+                m.name = line.split()[1].strip('"')
+            if line.startswith("require ("):
+                block = True
+            elif line == ")":
+                block = False
+            elif line.startswith("require ") or block:
+                parts = line.removeprefix("require ").split()
+                if len(parts) >= 2 and not parts[0].startswith("//"):
+                    dependency(
+                        m.locked if "// indirect" in line else m.direct, "go", parts[0], parts[0]
+                    )
+    elif path == "setup.cfg":
+        d = configparser.ConfigParser(interpolation=None, strict=False)
+        d.read_string(text)
+        meta = d["metadata"] if "metadata" in d else {}
+        m = Manifest("pypi", meta.get("name", ""), meta.get("version", ""), meta.get("license", ""))
+        python_deps(m.direct, d.get("options", "install_requires", fallback="").splitlines())
+    elif path == "requirements.txt":
+        m = Manifest("pypi")
+        python_deps(m.direct, text.splitlines())
+    elif path in ("pyproject.toml", "Cargo.toml", "Cargo.lock", "poetry.lock", "uv.lock"):
+        d = tomllib.loads(text)
+        if path.endswith(".lock"):
+            m = Manifest("cargo" if path == "Cargo.lock" else "pypi")
+            for p in d.get("package", []):
+                if p.get("source") in ({"editable": "."}, {"virtual": "."}) or (
+                    path == "Cargo.lock" and not p.get("source")
+                ):
+                    continue
+                dependency(m.locked, m.ecosystem, p["name"], p.get("source"))
+        elif path == "pyproject.toml":
+            poetry = d.get("tool", {}).get("poetry", {})
+            meta = {**poetry, **d.get("project", {})}
+            m = Manifest(
+                "pypi", meta.get("name", ""), meta.get("version", ""), meta.get("license", "")
+            )
+            if isinstance(m.license, dict):
+                m.license = m.license.get("text", "")
+            python_deps(m.direct, d.get("project", {}).get("dependencies", []))
+            for group in [meta.get("optional-dependencies", {}), d.get("dependency-groups", {})]:
+                for values in group.values():
+                    python_deps(m.direct, values)
+            for group in [poetry, *poetry.get("group", {}).values()]:
+                for n, v in group.get("dependencies", {}).items():
+                    if n != "python":
+                        dependency(m.direct, "pypi", n, v)
+        else:
+            pkg = d.get("package", {})
+            workspace = d.get("workspace", {})
+            meta = {**workspace.get("package", {}), **pkg}
+            lic = meta.get("license", "")
+            if isinstance(lic, dict) and lic.get("workspace"):
+                lic = workspace.get("package", {}).get("license", "")
+            m = Manifest("cargo", pkg.get("name", ""), meta.get("version", ""), lic)
+            for group in [d, *d.get("target", {}).values()]:
+                for k in ("dependencies", "dev-dependencies", "build-dependencies"):
+                    for n, v in group.get(k, {}).items():
+                        if isinstance(v, dict) and v.get("workspace"):
+                            v = workspace.get(k, {}).get(n, v)
+                        dependency(m.direct, "cargo", n, v)
+    elif path in ("yarn.lock", "pnpm-lock.yaml"):
+        m = Manifest("npm")
+        for name in re.findall(r"""(?m)^\s*['"]?(@[\w.-]+/[\w.-]+|[\w.-]+)@[^\n]+:\s*$""", text):
+            dependency(m.locked, "npm", name)
+    else:
+        return None
+    for attr in ("name", "version", "license"):
+        value = getattr(m, attr)
+        setattr(m, attr, str(value or "").strip())
+    return m
+
+
+def manifests(row):
+    out = {}
+    for path, text in row["files"].items():
+        try:
+            m = parse(path, text)
+            if m:
+                out[path] = m
+        except (
+            ValueError,
+            AttributeError,
+            TypeError,
+            KeyError,
+            IndexError,
+            configparser.Error,
+            RecursionError,
+        ):
+            print("Parse skipped", row["nameWithOwner"], path, flush=True)
+    return out
+
+
+def repository(row):
+    file = next((n for n, s in row["files"].items() if LICENSE.fullmatch(n) and verified(s)), None)
+    if not file:
+        return None
+    ms = manifests(row)
+    name = row["nameWithOwner"]
+    priority = sorted(
+        ms, key=lambda f: (not drift(ms[f].license), not ms[f].license, MANIFESTS.index(f))
+    )
+    path = priority[0] if priority else ""
+    declared = ms[path].license if path else ""
+    reason = " | ".join(
+        f"{file} is MITNC-1.0 but {n} declares {ms[n].license}"
+        for n in priority
+        if drift(ms[n].license)
+    )
+    return dict(
+        full_name=name,
+        url="https://github.com/" + name,
+        description=re.split(
+            r"(?i)\b(?:generated|authored|coded|written|built)\s+(?:by|with)\s+(?:Claude|GPT|ChatGPT|Codex|Gemini|AI)\b",
+            row["description"] or "",
+            maxsplit=1,
+        )[0].rstrip(),
+        stars=row["stargazerCount"],
+        forks=row["forkCount"],
+        language=(row["primaryLanguage"] or {}).get("name", ""),
+        created_at=row["createdAt"],
+        pushed_at=row["pushedAt"],
+        github_detected_license=(row["licenseInfo"] or {}).get("spdxId"),
+        mitnc_verified=True,
+        mitnc_file=file,
+        mitnc_version="MITNC-1.0",
+        manifest_file=path,
+        manifest_license_declared=declared,
+        license_drift=bool(reason),
+        drift_reason=reason,
+        ecosystems=sorted({m.ecosystem for m in ms.values()}),
+        packages=[],
+    )

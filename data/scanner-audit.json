@@ -1,0 +1,193 @@
+{
+  "generated_at": "2026-12-21T00:44:41Z",
+  "scanners": [
+    {
+      "id": "scancode-toolkit",
+      "name": "ScanCode Toolkit (AboutCode)",
+      "repo": "aboutcode-org/scancode-toolkit",
+      "used_by": [
+        "ORT",
+        "ClearlyDefined",
+        "Tern"
+      ],
+      "tested_version": "33.0.0 (develop 3c4fddd0e14f)",
+      "current_detection_on_mitnc": "Both files: unknown-spdx AND mit. The MIT fragment scored 45.88 with 46.34% rule coverage. This was not a pure MIT result.",
+      "raw_output_excerpt": "Before: \"detected_license_expression\": \"unknown-spdx AND mit\"; \"rule_identifier\": \"mit_728.RULE\"; \"score\": 45.88. After: \"detected_license_expression\": \"mitnc-1.0\"; \"rule_identifier\": \"mitnc-1.0.LICENSE\"; \"score\": 100.0; \"match_coverage\": 100.0.",
+      "severity": "critical_false_positive",
+      "enterprise_risk": "Selecting the MIT component alone would omit Section 1 flow-down, the Section 2 exclusion and the stated text and data mining reservation.",
+      "patch_status": "pr_opened_tested",
+      "local_patch_path": "https://github.com/aboutcode-org/scancode-toolkit/pull/5673",
+      "upstream_policy_fit": "high",
+      "test_proof": "Two new regression cases failed before the change. After reindexing, 16 targeted tests and a 534-test selection passed. Both files return only mitnc-1.0, exported as LicenseRef-scancode-mitnc-1.0. Plain MIT stays MIT.",
+      "pr_draft_path": "https://github.com/aboutcode-org/scancode-toolkit/pull/5673"
+    },
+    {
+      "id": "licensee",
+      "name": "Licensee",
+      "repo": "licensee/licensee",
+      "used_by": [
+        "GitHub",
+        "GitLab"
+      ],
+      "tested_version": "10.1.0 (48012ce80b02)",
+      "current_detection_on_mitnc": "Both files: Other / NOASSERTION at 98 (default), 85 and 50. At 30 and 0 the nearest accepted result was OFL-1.1, not MIT.",
+      "raw_output_excerpt": "Before and after at default: \"key\":\"other\",\"spdx_id\":\"NOASSERTION\"; \"matcher\":null,\"matched_license\":\"NOASSERTION\". At 30: \"spdx_id\":\"OFL-1.1\".",
+      "severity": "blind_noassertion",
+      "enterprise_risk": "NOASSERTION requires review, not an MIT allow-list decision. Very low confidence thresholds can introduce an unrelated license.",
+      "patch_status": "ready_locally_tested",
+      "local_patch_path": "",
+      "upstream_policy_fit": "medium",
+      "test_proof": "Test-only negative fixture, not a catalog change. 2,900 RSpec examples passed; RuboCop found no offenses in 95 files. The MIT control matched exactly. Hosted services may cache other versions.",
+      "pr_draft_path": ""
+    },
+    {
+      "id": "go-license-detector",
+      "name": "Go License Detector",
+      "repo": "go-enry/go-license-detector",
+      "used_by": [
+        "CycloneDX GoMod",
+        "Artifact Hub"
+      ],
+      "tested_version": "master 93f32743aeaa (Go 1.27.5)",
+      "current_detection_on_mitnc": "Both isolated files: no match. The upstream checkout with its README produced 220 candidates including MIT at 1.0, tied with three other licenses.",
+      "raw_output_excerpt": "Before (files): \"error\": \"no license file was found\". With README.md: \"license\": \"MIT\", \"confidence\": 1, \"file\": \"README.md\". After (all three): \"license\": \"LicenseRef-MITNC-1.0\", \"confidence\": 1, \"file\": \"LICENSE\".",
+      "severity": "critical_false_positive",
+      "enterprise_risk": "README guesses can be mistaken for terms from LICENSE. The patch reports a local declaration, not a registered SPDX ID or a verification of the terms. Review downstream serializers before adoption.",
+      "patch_status": "ready_locally_tested",
+      "local_patch_path": "",
+      "upstream_policy_fit": "medium",
+      "test_proof": "go test ./... passed in 8 tested packages (17 top-level tests, 4 subtests); go vet passed. The two new tests failed before the patch. The ordinary MIT control is unchanged. Pair with the CycloneDX conversion fix.",
+      "pr_draft_path": ""
+    },
+    {
+      "id": "cyclonedx-gomod",
+      "name": "CycloneDX GoMod",
+      "repo": "CycloneDX/cyclonedx-gomod",
+      "used_by": [
+        "CycloneDX Go SBOM Action"
+      ],
+      "tested_version": "v0.0.0-20260907104231-fa31933f854c (go-license-detector v4.3.1)",
+      "current_detection_on_mitnc": "With -licenses, no evidence on either isolated file. Adding the upstream README produced Apache-2.0 as evidence, not a declared license.",
+      "raw_output_excerpt": "Stock with README: \"id\": \"Apache-2.0\". Detector change alone: \"id\": \"LicenseRef-MITNC-1.0\" (invalid enum). Both changes: \"name\": \"LicenseRef-MITNC-1.0\". Control: \"id\": \"MIT\".",
+      "severity": "critical_false_positive",
+      "enterprise_risk": "The stock tie-break can select an unrelated permissive license. Passing a local reference as license.id instead of license.name also breaks schema validation.",
+      "patch_status": "ready_locally_tested",
+      "local_patch_path": "",
+      "upstream_policy_fit": "medium",
+      "test_proof": "Conversion patch only: stock recognition is unchanged. The short suite passed 64 top-level tests, 3 skipped. All 4 combined outputs validate against the bundled CycloneDX 1.6 schema; 3 detector-only outputs failed its ID enum.",
+      "pr_draft_path": ""
+    },
+    {
+      "id": "license-checker",
+      "name": "license-checker",
+      "repo": "davglass/license-checker",
+      "used_by": [
+        "Apache Pulsar Node.js client",
+        "prettier-plugin-tailwindcss"
+      ],
+      "tested_version": "25.0.1 (de6e9a42513a)",
+      "current_detection_on_mitnc": "Both copies yielded MIT* without a manifest license, with the upstream README, or with SEE LICENSE IN LICENSE. The star means a guess. Explicit manifest values were preserved.",
+      "raw_output_excerpt": "Before: \"licenses\": \"MIT*\". After: \"licenses\": \"LicenseRef-MITNC-1.0*\". With explicit metadata: \"licenses\": \"MIT\" or \"licenses\": \"LicenseRef-MITNC-1.0\".",
+      "severity": "critical_false_positive",
+      "enterprise_risk": "An MIT-style grant or README mention can produce a permissive guess even when the license file carries a specific local reference.",
+      "patch_status": "ready_locally_tested",
+      "local_patch_path": "",
+      "upstream_policy_fit": "medium",
+      "test_proof": "42 targeted Mocha tests passed and ESLint found no errors. Both original files, both README cases and the MIT control were checked via the CLI. Last default-branch commit tested is from 2019.",
+      "pr_draft_path": ""
+    },
+    {
+      "id": "license-checker-rseidelsohn",
+      "name": "license-checker-rseidelsohn",
+      "repo": "RSeidelsohn/license-checker-rseidelsohn",
+      "used_by": [
+        "Anki",
+        "Joplin tools"
+      ],
+      "tested_version": "5.0.1 (npm); 6.0.0-rc.1 (c23c16556aa3)",
+      "current_detection_on_mitnc": "Both versions guessed MIT* for either copy without a manifest license, including when the upstream README was present. SEE LICENSE IN LICENSE remained Custom: LICENSE.",
+      "raw_output_excerpt": "Before: \"licenses\": \"MIT*\". Patched 6.0.0-rc.1: \"licenses\": \"LicenseRef-MITNC-1.0*\". Explicit MIT: \"licenses\": \"MIT\". File pointer: \"licenses\": \"Custom: LICENSE\".",
+      "severity": "critical_false_positive",
+      "enterprise_risk": "A policy that strips the guess marker could allow this as MIT. An explicit stale manifest is still a separate problem.",
+      "patch_status": "pr_opened_tested",
+      "local_patch_path": "https://github.com/RSeidelsohn/license-checker-rseidelsohn/pull/172",
+      "upstream_policy_fit": "high",
+      "test_proof": "189 Vitest tests passed in 22 files. Biome and TypeScript checks passed. Patched CLI preserved explicit manifest values and returned MIT* on plain MIT text. The 5.0.1 release was not patched.",
+      "pr_draft_path": "https://github.com/RSeidelsohn/license-checker-rseidelsohn/pull/172"
+    },
+    {
+      "id": "syft",
+      "name": "Syft",
+      "repo": "anchore/syft",
+      "used_by": [
+        "Grype",
+        "Anchore SBOM Action"
+      ],
+      "tested_version": "1.58.0 (0849d9ac0695)",
+      "current_detection_on_mitnc": "Default directory scan cataloged no bare root package. With javascript-package-cataloger, both copies followed the manifest. Absent a declaration, Syft emitted a content hash.",
+      "raw_output_excerpt": "SPDX JSON with MIT: \"licenseConcluded\":\"NOASSERTION\",\"licenseDeclared\":\"MIT\". With the reference: \"licenseConcluded\":\"NOASSERTION\",\"licenseDeclared\":\"LicenseRef-MITNC-1.0\". Without a declaration: \"licenseConcluded\":\"LicenseRef-2090f6c6012b88de074e5c60de0a0fcd54bccae4b6250be747ebe0e90c9dfb71\".",
+      "severity": "drift_vulnerable",
+      "enterprise_risk": "A stale MIT declaration can reach the SBOM without a license-text comparison. This is declared metadata, not a false MIT text match.",
+      "patch_status": "not_proposed",
+      "local_patch_path": "",
+      "upstream_policy_fit": "low",
+      "test_proof": "Nine npm fixtures scanned with the default and explicit package catalogers, plus nine SPDX JSON exports. Plain MIT without metadata was concluded as MIT. No change proposed to declaration semantics.",
+      "pr_draft_path": ""
+    },
+    {
+      "id": "trivy",
+      "name": "Trivy",
+      "repo": "aquasecurity/trivy",
+      "used_by": [
+        "Trivy Action",
+        "Trivy Operator"
+      ],
+      "tested_version": "0.77.0 (4443afacf0ed)",
+      "current_detection_on_mitnc": "Full license-only filesystem scans reported no license findings for either file. No literal NOASSERTION was emitted.",
+      "raw_output_excerpt": "Both: \"Target\": \"Loose File License(s)\", \"Class\": \"license-file\" (Licenses field absent). MIT control: \"Name\": \"MIT\", \"Text\": \"\", \"Confidence\": 1.",
+      "severity": "blind_noassertion",
+      "enterprise_risk": "A report with no recognized license is not evidence that the file is unrestricted.",
+      "patch_status": "not_proposed",
+      "local_patch_path": "",
+      "upstream_policy_fit": "low",
+      "test_proof": "trivy fs --scanners license --license-full with default confidence 0.9, offline and telemetry disabled. Both files and a positive control were scanned. No threshold override or hard-coded match proposed.",
+      "pr_draft_path": ""
+    },
+    {
+      "id": "cargo-deny",
+      "name": "cargo-deny",
+      "repo": "EmbarkStudios/cargo-deny",
+      "used_by": [
+        "cargo-deny GitHub Action"
+      ],
+      "tested_version": "0.22.3 (ad2e4bfa0993)",
+      "current_detection_on_mitnc": "With license-file = \"LICENSE\", both files were marked unlicensed. The reported text score was 0.33, below the default 0.8 threshold.",
+      "raw_output_excerpt": "Both list outputs show \"licenses\":[] and place the crate in \"unlicensed\". Both checks report \"score = 0.33\" and \"error[unlicensed]: audit-fixture = 1.0.0 is unlicensed\".",
+      "severity": "blind_noassertion",
+      "enterprise_risk": "The check stops rather than granting MIT permissions. Review the local terms instead of reducing the detection threshold.",
+      "patch_status": "not_proposed",
+      "local_patch_path": "",
+      "upstream_policy_fit": "low",
+      "test_proof": "cargo-deny --offline list and check licenses on three isolated crates. The MIT control was recognized, then rejected by the empty allow list. No change proposed to the SPDX text store.",
+      "pr_draft_path": ""
+    },
+    {
+      "id": "reuse",
+      "name": "REUSE",
+      "repo": "fsfe/reuse-tool",
+      "used_by": [
+        "FSFE REUSE Action"
+      ],
+      "tested_version": "6.3.0 (REUSE specification 3.3)",
+      "current_detection_on_mitnc": "Preserves LicenseRef-MITNC-1.0 when explicitly declared in a source header and paired with LICENSES/LicenseRef-MITNC-1.0.txt. A lone root LICENSE produced zero in-scope files.",
+      "raw_output_excerpt": "Declared layout: \"used_licenses\": [\"LicenseRef-MITNC-1.0\"]; \"files_total\": 1. SPDX: LicenseInfoInFile: LicenseRef-MITNC-1.0; LicenseConcluded: NOASSERTION. Lone LICENSE: \"files_total\": 0.",
+      "severity": "supported",
+      "enterprise_risk": "Declaration support does not validate the text. A compliant result for zero covered files should not be treated as successful detection.",
+      "patch_status": "not_proposed",
+      "local_patch_path": "",
+      "upstream_policy_fit": "high",
+      "test_proof": "Both declared layouts and the MIT control passed reuse lint --json. reuse spdx emitted the declared references and extracted text. No patch needed.",
+      "pr_draft_path": ""
+    }
+  ]
+}
