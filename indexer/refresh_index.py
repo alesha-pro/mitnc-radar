@@ -46,11 +46,16 @@ def main():
 
         task = pool.submit(org_scan)
         names, estimates, code_counts, npm = collect(c)
-        estimate, incomplete = estimates['"MITNC-1.0" in:name,description,readme,topics']
-        if incomplete or not estimate or not code_counts:
+        estimate, incomplete = estimates.get(
+            '"MITNC-1.0" in:name,description,readme,topics', (0, True)
+        )
+        apache_search = code_counts.get('"LicenseRef-Apache-2.0-NC"')
+        if incomplete or not estimate or not apache_search or apache_search[1]:
             raise RuntimeError("Incomplete GitHub search, preserving existing feeds")
         discovered = scan(c, names)
         repos = {r["full_name"]: r for row in discovered if (r := repository(row))}
+        if not {"the-shop/mitnc", "try-works/apachenc"} <= repos.keys():
+            raise RuntimeError("Missing a reference license, preserving existing feeds")
         rows = [row for row in discovered if row["nameWithOwner"] in repos]
         print("Verified", len(rows), "of", len(names), flush=True)
         pkgs, dependents, checked = packages(c, rows, repos, npm)

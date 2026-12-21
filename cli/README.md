@@ -1,6 +1,6 @@
 # mitnc-audit
 
-Find LicenseRef-MITNC-1.0 in dependency graphs, local licenses and software bills of materials. Report inconsistent declarations separately from the underlying exposure. No package manager, install script or repository code is executed by the scan.
+Find `LicenseRef-MITNC-1.0` and [`LicenseRef-Apache-2.0-NC`](https://github.com/try-works/apachenc/blob/main/LICENSE) in dependency graphs, local licenses and software bills of materials. Neither is the standard MIT or Apache-2.0 grant. No package manager, install script or repository code is executed by the scan.
 
 ## Run locally
 
@@ -37,7 +37,13 @@ The npm binary is `mitnc-audit`. Once installed, use `npx mitnc-audit [path]` or
 
 `--fail-on none` is the default. Thresholds are inclusive: critical, high, warn. Status 0 means policy met, 1 means an input or runtime error, and 2 means a policy threshold was met or exceeded. Reports are written before the policy exit. Quiet mode suppresses the terminal table, not errors or requested machine output.
 
-Choose `table`, `json`, `sarif` (2.1.0), `legal-md` or `cyclonedx` (1.5). A single CycloneDX 1.4/1.5 document is patched while retaining component metadata and relationships. Signatures are removed because the output is a new revision. Other inputs generate a new inventory, not a lossless conversion. The custom license is encoded as an SPDX expression, not an enumerated license ID. Review and re-sign the result as appropriate.
+Choose `table`, `json`, `sarif` (2.1.0), `legal-md` or `cyclonedx`. A single CycloneDX 1.4/1.5 document is patched as 1.5, retaining component metadata and relationships. Newer 1.6/1.7 documents retain their version. Signatures are removed because the output is a new revision. Other inputs generate a new 1.5 inventory. Review and re-sign the result as appropriate.
+
+### Release evidence vs upstream HEAD
+
+- `evidenceScope: artifact` means the scanned input supplies the evidence. A local license or explicit declaration can establish the custom LicenseRef expression. Correlation requires the same ecosystem, normalized name and exact version. A source header alone does not relicense its package.
+- `evidenceScope: upstream` is an index alert, not a license correction. CycloneDX retains existing licenses, including MIT and Apache-2.0. It never promotes NOASSERTION or a missing license to a custom grant from HEAD alone. When generating an inventory, an exact indexed release can supply its standard registry declaration.
+- Check `mitnc:license-drift`, `mitnc:upstream-license`, `mitnc:upstream-repo` and `mitnc:review` in component properties. For example, [asynch 0.4.1](https://pypi.org/project/asynch/0.4.1/) and [asyncmy 0.3.0](https://pypi.org/project/asyncmy/0.3.0/) ship Apache-2.0 in their source archives and CPython 3.11 Windows x64 wheels. Their [asynch](https://github.com/long2ice/asynch/commit/132798f8a1) and [asyncmy](https://github.com/long2ice/asyncmy/commit/e1559a8817) repositories changed to MITNC-1.0 on 2026-12-20. Review upgrades and git installs separately.
 
 ## GitHub Actions
 

@@ -4,11 +4,11 @@
 
 Live Radar: **https://mitnc-radar.pages.dev**
 
-Following the rapid adoption of the [MIT + NO CLAUDE License (`MITNC-1.0` / `LicenseRef-MITNC-1.0`)](https://github.com/the-shop/mitnc) across thousands of open-source repositories, enterprise SBOM and license-compliance pipelines face an immediate blind spot:
+The radar tracks the [MIT + NO CLAUDE License](https://github.com/the-shop/mitnc) (`LicenseRef-MITNC-1.0`) and [Apache 2.0-NC](https://github.com/try-works/apachenc/blob/main/LICENSE) (`LicenseRef-Apache-2.0-NC`). The scanner comparison covers MITNC-1.0 only.
 
 - **9 out of 10** major open-source license and SBOM scanners tested fail to identify `MITNC-1.0` on a repository `LICENSE` file.
 - **5 out of 10** tested tools (including **ScanCode Toolkit**, **go-license-detector**, **CycloneDX GoMod**, and both **npm `license-checker`** packages) produce **false-positive permissive detections (`MIT` or `Apache-2.0`)** in real repository layouts.
-- **1,742 verified GitHub repositories** (`114,530` total stars; `4,545` GitHub mention estimate) and **188 published registry packages** (~`7.82M` estimated monthly downloads across npm, PyPI, crates.io, Go, and Hugging Face) are indexed in this snapshot, including **16 root manifest conflicts** and **68 registry license-drift flags** where package metadata still claims `MIT` or `Apache-2.0` while the upstream repository `LICENSE` is `MITNC-1.0`.
+- **2,216 verified repositories** (2,196 MITNC-1.0 and 20 Apache 2.0-NC) and **256 published packages** (254 and 2 respectively) were indexed on 2026-12-21 at 13:58 UTC. The snapshot contains 21 root manifest conflicts and 87 registry drift flags, all on MITNC-1.0 sources.
 
 ## Upstream Compliance Pull Requests
 
@@ -20,12 +20,12 @@ Note on **MITNC-1.0 Section 2(c)**: independent third-party developers remain fr
 ## Repository Structure
 
 - [`web/`](./web/) - **MITNC Supply-Chain Radar** static web app (Vite + React + TypeScript):
-  - Live KPI dashboard, interactive Blast Radius dependency graph (`335` nodes, `127` consumer edges via `deps.dev`),
+  - Live KPI dashboard, license filters and interactive Blast Radius dependency graph (`417` nodes, `140` consumer edges),
   - **100% browser-local Lockfile & SBOM Checker** (Web Worker, strict CSP, zero data upload; supports `package.json`, `package-lock.json` v2/v3, `pnpm-lock.yaml`, `yarn.lock`, `requirements.txt`, `pyproject.toml`, `uv.lock`, `Cargo.toml`, `Cargo.lock`, `go.mod`, `go.sum`, CycloneDX JSON, SPDX JSON, and raw `LICENSE` text) with one-click Legal Compliance Brief (`.md`) export,
   - Empirical **Scanner Blindness Matrix** with expandable raw CLI proofs,
   - Searchable registry, License Drift explorer, and public `github.com/anthropics/*` audit ledger (`124` repos scanned, `0` direct/transitive matches).
 - [`cli/`](./cli/) - **`mitnc-audit`** CLI (`npx mitnc-audit`):
-  - Zero-bloat TypeScript SBOM & lockfile compliance auditor with full transitive dependency chains, local `node_modules` / `.venv` License Drift scanning, and 5 output formats: `table`, `json`, **SARIF 2.1.0** (GitHub Code Scanning), **CycloneDX 1.5** (corrected SBOM), and `legal-md`.
+  - TypeScript auditor with dependency chains, opt-in `node_modules` and `.venv` checks, and five formats: `table`, `json`, SARIF 2.1.0, CycloneDX and `legal-md`. The [CycloneDX export](./cli/README.md#release-evidence-vs-upstream-head) preserves release licenses on upstream-only matches and records drift as component properties.
 - [`action.yml`](./action.yml) & [`.github/workflows/mitnc-audit-example.yml`](./.github/workflows/mitnc-audit-example.yml) - Reusable GitHub Action with `$GITHUB_STEP_SUMMARY`, SARIF upload, and configurable `--fail-on` policy gate.
 - [`indexer/`](./indexer/) - Reproducible Python indexer (`indexer/refresh_index.py`) for GitHub, npm, PyPI, crates.io, Go, Hugging Face, `deps.dev`, and public `anthropics/*` repositories.
 - [`data/`](./data/) - Generated live JSON feeds conforming to [`SCHEMA.md`](./SCHEMA.md):

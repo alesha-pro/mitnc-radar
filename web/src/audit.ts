@@ -1,5 +1,6 @@
 import type { Package, Repo, Snapshot } from '../shared/schema'
-import { parseFile, detectMITNC } from './parser'
+import { MITNC } from '../shared/schema'
+import { parseFile, identify } from './parser'
 
 export type CheckInput = {
   text: string
@@ -21,6 +22,8 @@ export type Hit = {
   stars?: number
   drift: boolean
   declared: string
+  licenseId: string
+  upstream?: string
   indexedVersion?: string
 }
 export type Report = {
@@ -47,10 +50,11 @@ export function check({
   const { entries, roots, notes, format } = parseFile(text, filename)
   const byId = new Map(entries.map((e) => [e.id, e]))
   const repoIndex = new Map(
-    repos.filter((r) => r.mitnc_verified).map((r) => [r.full_name.toLowerCase(), r]),
+    repos.filter((r) => r.mitnc_verified || identify(r.license_id || '')).map((r) => [r.full_name.toLowerCase(), r]),
   )
   const index = new Map<string, Package[]>()
   for (const p of packages) {
+    if (!identify(p.actual_license) && !repoIndex.has(p.repo.toLowerCase())) continue
     const id = p.ecosystem + ':' + key(p.ecosystem, p.name)
     if (!index.has(id)) index.set(id, [])
     index.get(id)!.push(p)
@@ -76,7 +80,7 @@ export function check({
           )
         : index.get(e.ecosystem + ':' + key(e.ecosystem, e.name)) || []
     const knownRepo = repoIndex.get(e.repo.toLowerCase())
-    const explicit = detectMITNC(e.license)
+    const explicit = identify(e.license)
     if (!matches.length && !knownRepo && !explicit) continue
     const chain = [e.name]
     let id = parent.get(e.id)
@@ -99,8 +103,11 @@ export function check({
       const unique = JSON.stringify([e.id, e.version, p?.repo, p?.ecosystem])
       if (seen.has(unique)) continue
       seen.add(unique)
-      const conflict = /^MIT$/i.test(e.license.trim()) && !!(p || repo)
-      const drift = !!(conflict || p?.license_drift || (!p && repo?.license_drift))
+      const upstream = identify(p?.actual_license || repo?.license_id || '') || (repo?.mitnc_verified ? MITNC : '')
+      const licenseId = explicit || upstream
+      if (!licenseId) continue
+      const conflict = !!upstream && !!e.license && explicit !== upstream && !/^see license in /i.test(e.license)
+      const drift = e.license ? conflict : !!(p ? p.license_drift : repo?.license_drift)
       hits.push({
         name: e.name,
         version: e.version,
@@ -109,19 +116,19 @@ export function check({
         depth,
         evidence:
           format === 'LICENSE'
-            ? 'MITNC-1.0 text detected'
+            ? 'License text'
             : explicit
-              ? 'MITNC-1.0 declaration'
+              ? 'Input declaration'
               : p
-                ? 'Indexed package'
-                : 'Repository reference',
+                ? 'Package upstream HEAD'
+                : 'Repository HEAD',
         repo: p?.repo || repo?.full_name,
         url: repo?.url || (p?.repo && !demo && !sample ? 'https://github.com/' + p.repo : undefined),
         stars: p?.stars ?? repo?.stars,
         drift,
-        declared: conflict
-          ? 'MIT'
-          : p?.declared_license || repo?.manifest_license_declared || e.license || 'Not stated',
+        licenseId,
+        upstream: upstream || undefined,
+        declared: e.license || p?.declared_license || repo?.manifest_license_declared || 'Not stated',
         indexedVersion: p?.version,
       })
     }
@@ -131,7 +138,7 @@ export function check({
       'Listed = no root path in this file. A direct hit can mean an inventory match, not a proven direct dependency.',
     )
   if (hits.some((h) => h.repo))
-    notes.push('Index matches identify candidates. Verify the license shipped with your exact release.')
+    notes.push('Upstream HEAD does not change a published release. Verify the shipped license and review upgrades or git installs.')
   if (format !== 'LICENSE' && !packages.length)
     notes.push(
       'No registry packages are indexed. Only declarations and repository references could be checked.',

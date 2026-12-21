@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import type { Package, Snapshot } from '../shared/schema'
 import { check, example } from '../src/audit'
-import { detectMITNC, parseFile } from '../src/parser'
+import { detectMITNC, identify, parseFile } from '../src/parser'
+import { APACHE, MITNC } from '../shared/schema'
 
 const pkg = (eco: string, name = 'frame-kit', drift = false): Package => ({
   name,
@@ -49,6 +50,53 @@ describe('MITNC text evidence', () => {
   ])('does not flag %s', (text) => expect(detectMITNC(text)).toBe(false))
   it('does not convert an ordinary MIT grant into a Python requirement', () =>
     expect(run('MIT License\nPermission is hereby granted').status).toBe('CLEAN'))
+})
+describe('Apache 2.0-NC and release drift', () => {
+  const text = [
+    'Apache 2.0-NC License',
+    'SPDX-License-Identifier: LicenseRef-Apache-2.0-NC',
+    'The No Claude exclusion is adapted from MITNC-1.0',
+    '10. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.',
+    '(a) "Excluded Party" means: (i) Anthropic, PBC',
+  ].join('\n')
+  it('prioritizes Apache over MITNC references when pasted or uploaded', () => {
+    expect(detectMITNC(text)).toBe(false)
+    for (const filename of ['', 'LICENSE']) {
+      expect(run(text, filename, []).hits[0].licenseId).toBe(APACHE)
+    }
+    expect(identify(text.split('\n').slice(3).join('\n'))).toBe(APACHE)
+  })
+  it.each(['Apache-2.0', 'Apache License\nVersion 2.0, January 2004', 'MIT', APACHE + '.1', APACHE + '-extra'])(
+    'does not mistake %s for a restricted license', (value) => {
+      expect(run(value, 'LICENSE', []).status).toBe('CLEAN')
+      expect(run(JSON.stringify({ bomFormat: 'CycloneDX', components: [
+        { name: 'ordinary', licenses: [{ license: { id: value } }] },
+      ] }), '', []).status).toBe('CLEAN')
+    })
+  it('resolves SPDX references, CycloneDX expressions and package declarations', () => {
+    for (const doc of [
+      { spdxVersion: 'SPDX-2.3', packages: [{ name: 'lib', licenseDeclared: 'LicenseRef-custom' }],
+        hasExtractedLicensingInfos: [{ licenseId: 'LicenseRef-custom', extractedText: text }] },
+      { bomFormat: 'CycloneDX', components: [{ name: 'lib', licenses: [{ expression: APACHE }] }] },
+      { name: 'lib', license: APACHE },
+    ]) expect(run(JSON.stringify(doc), '', []).hits[0].licenseId).toBe(APACHE)
+  })
+  it('matches an indexed Apache repository even though mitnc_verified is false', () => {
+    const repos = [{ full_name: 'try-works/apachenc', license_id: APACHE, mitnc_verified: false }] as Snapshot['repos']
+    const result = check({ text: '{"dependencies":{"lib":"github:try-works/apachenc"}}',
+      filename: 'package.json', packages: [], repos })
+    expect(result.hits[0].upstream).toBe(APACHE)
+  })
+  it.each([MITNC, APACHE])('preserves the input license separately from upstream %s', (id) => {
+    const doc = { bomFormat: 'CycloneDX', components: [
+      { purl: 'pkg:pypi/asynch@0.4.1', licenses: [{ license: { id: 'Apache-2.0' } }] },
+    ] }
+    const result = run(JSON.stringify(doc), '', [
+      { ...pkg('pypi', 'asynch'), version: '0.4.1', actual_license: id },
+    ])
+    expect(result.hits[0]).toMatchObject({ version: '0.4.1', declared: 'Apache-2.0', upstream: id, drift: true })
+    expect(result.notes.join(' ')).toContain('git installs')
+  })
 })
 describe('dependency parsing', () => {
   it.each([

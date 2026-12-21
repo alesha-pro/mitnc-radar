@@ -21,6 +21,19 @@ def esc(name):
     return quote(name, safe="")
 
 
+def registry_license(value):
+    if isinstance(value, dict):
+        value = value.get("type")
+    if not value:
+        return None
+    text = str(value).strip()
+    # PyPI can carry the full grant instead of an SPDX expression. Keep the
+    # version rather than truncating to the ambiguous first line "Apache License".
+    if re.match(r"Apache License\s+Version 2\.0, January 2004\b", text, re.IGNORECASE):
+        return "Apache-2.0"
+    return text.splitlines()[0].strip()[:180] if text else None
+
+
 def matches(repo, metadata):
     return repo.lower() in {s.lower() for s in links(metadata)}
 
@@ -212,19 +225,13 @@ def lookup(c, eco, name, repo):
         return None
     if not version:
         return None
-    if isinstance(license, dict):
-        license = license.get("type")
-    if license:
-        license = str(license).splitlines()[0].strip()[:180]
     return dict(
         ecosystem=eco,
         name=name,
         version=version,
         repo=repo,
         registry_url=url,
-        declared_license=license,
-        actual_license="LicenseRef-MITNC-1.0",
-        license_drift=eco != "huggingface" and drift(license or ""),
+        declared_license=registry_license(license),
         downloads_last_month=monthly,
         direct_dependents=None,
         transitive_dependents=None,
@@ -262,6 +269,10 @@ def packages(c, rows, repos, npm):
         if not out:
             return None
         p, reverse = out
+        p["actual_license"] = repos[p["repo"]]["license_id"]
+        p["license_drift"] = p["ecosystem"] != "huggingface" and drift(
+            p["declared_license"] or "", p["actual_license"]
+        )
         counts = dependents(c, p, reverse)
         p["sample_dependents"] = sorted({t[0] for t in reverse if t[0] != p["name"]})
         p["stars"] = repos[p["repo"]]["stars"]

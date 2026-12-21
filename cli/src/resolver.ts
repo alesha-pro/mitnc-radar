@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
-import { relative, sep } from "node:path";
+import { basename, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ID, isMITNC } from "./detector.js";
+import { ID, identify } from "./detector.js";
 import { json, key, list, rows, str, type Finding, type Graph, type Obj, type Options,
   type Report, type Scope, type Vertex } from "./model.js";
 import { scan } from "./scan.js";
@@ -24,7 +24,7 @@ async function loadIndex(path?: string) {
     text = await response.text();
   } else {
     text = readFileSync(location, "utf8");
-    source = path ?? (location === fallback ? "bundled fallback" : "data/snapshot.json");
+    source = path ? basename(path) : location === fallback ? "bundled fallback" : "data/snapshot.json";
   }
   const doc = json(text);
   if (!Array.isArray(doc.packages) || (doc.repos !== undefined && !Array.isArray(doc.repos)))
@@ -42,16 +42,16 @@ async function loadIndex(path?: string) {
     packages.set(id, values);
   }
   for (const record of rows(doc.repos)) {
-    if (record.mitnc_verified === true && str(record.full_name) &&
-        (!record.mitnc_version || isMITNC(str(record.mitnc_version))))
-      repos.set(str(record.full_name).toLowerCase(), record);
+    const license = identify(str(record.license_id)) || (record.mitnc_verified === true &&
+      (record.mitnc_version ? identify(str(record.mitnc_version)) : ID));
+    if (license && str(record.full_name))
+      repos.set(str(record.full_name).toLowerCase(), { ...record, license_id: license });
   }
   for (const pkg of rows(doc.packages)) {
     if (!str(pkg.name) || !str(pkg.ecosystem)) throw new Error("Index package missing ecosystem or name");
     const repo = repos.get(str(pkg.repo).toLowerCase());
-    if (isMITNC(str(pkg.actual_license)) || repo || isMITNC(str(pkg.declared_license))) {
-      put(str(pkg.ecosystem), str(pkg.name), pkg);
-    }
+    const license = identify(str(pkg.actual_license)) || repo?.license_id || identify(str(pkg.declared_license));
+    if (license) put(str(pkg.ecosystem), str(pkg.name), { ...pkg, actual_license: license });
   }
   // Some verified repositories do not yet have a registry record. Avoid
   // inventing a cross-product when multiple ecosystems share one repository.
@@ -60,7 +60,8 @@ async function loadIndex(path?: string) {
     if (eco.length !== 1) continue;
     for (const name of list(record.packages).map(str)) {
       if (name && !packages.has(key(eco[0]!, name))) put(eco[0]!, name, {
-        repo: record.full_name, declared_license: record.manifest_license_declared, license_drift: record.license_drift
+        repo: record.full_name, actual_license: record.license_id,
+        declared_license: record.manifest_license_declared, license_drift: record.license_drift
       });
     }
   }
@@ -75,7 +76,7 @@ async function loadIndex(path?: string) {
       ?? entries.find(entry => !valid(v) || !valid(str(entry.version)));
     if (pkg) return { ...pkg, basis: valid(v) && valid(str(pkg.version)) ? "indexed release" : "indexed package (version unverified)" };
     if (repo && !entries.length) return { repo: repo.full_name, declared_license: repo.manifest_license_declared,
-      license_drift: repo.license_drift,
+      license_drift: repo.license_drift, actual_license: repo.license_id,
       basis: "verified repository (version unverified)" };
   }
   return { find, info: { source, generated_at: str(doc.generated_at) || undefined,
@@ -155,32 +156,42 @@ export async function audit(options: Options): Promise<Report> {
     const ref = (id: string) => i + ":" + id;
     for (const node of graph.nodes.values()) {
       const hit = index.find(node);
-      const explicit = isMITNC(node.declared ?? "");
+      const explicit = identify(node.declared ?? "");
+      const artifactLicense = node.artifactLicense || explicit;
+      const upstreamLicense = identify(str(hit?.actual_license));
+      const changedFamily = !!artifactLicense && !!upstreamLicense && artifactLicense !== upstreamLicense;
+      const actual = artifactLicense || upstreamLicense;
+      const declaration = node.declared || str(hit?.declared_license);
+      const drift = !node.declared && typeof hit?.license_drift === "boolean"
+        ? hit.license_drift : !!declaration && identify(declaration) !== actual && !/^see license in /i.test(declaration);
       const evidence = node.licenseFile || node.verified || (explicit ? "license declaration" : hit?.basis);
       report.components.push({ ...node, id: ref(node.id), root: graph.roots.has(node.id),
+        artifactLicense, upstreamLicense, upstreamRepo: str(hit?.repo) || undefined,
+        upstreamDrift: upstreamLicense ? (artifactLicense ? changedFamily : drift) : undefined,
+        registryLicense: hit?.basis === "indexed release" ? str(hit.declared_license) || undefined : undefined,
         children: [...node.children].filter(id => graph.nodes.has(id)).map(ref), matched: !!evidence });
-      if (!evidence) continue;
+      if (!evidence || !actual) continue;
       const path = route(node);
       const critical = path.scope === "local" || path.scope === "direct";
-      const declaration = node.declared || str(hit?.declared_license);
       const finding: Finding = {
         severity: critical ? "CRITICAL" : "HIGH", rule: critical ? "MITNC001" : "MITNC002",
         name: node.name, version: node.version || undefined, ecosystem: node.ecosystem,
         file: node.licenseFile ?? node.source, evidence, repo: str(hit?.repo) || undefined,
         declarationSource: node.declared ? node.source : declaration ? "snapshot index" : undefined,
-        declared: declaration || undefined, actual: ID, ...path
+        declared: declaration || undefined, actual, evidenceScope: artifactLicense ? "artifact" : "upstream", ...path
       };
       const origin = JSON.stringify([finding.file, finding.ecosystem, finding.name, finding.version,
-        finding.scope, finding.declared, finding.chain, node.ref]);
+        finding.scope, finding.declared, finding.chain, node.ref, actual, finding.evidenceScope]);
       if (reported.has(origin)) continue;
       reported.add(origin);
       report.findings.push(finding);
-      // Index-only labels (e.g. model card categories) are not necessarily
-      // package declarations. A declaration in the input takes precedence.
-      const drift = !node.declared && typeof hit?.license_drift === "boolean"
-        ? hit.license_drift : declaration && !isMITNC(declaration) && !/^see license in /i.test(declaration);
       if (drift) {
         report.findings.push({ ...finding, file: node.source, rule: "MITNC003", severity: "WARN" });
+      }
+      if (changedFamily && upstreamLicense && hit) {
+        report.findings.push({ ...finding, rule: "MITNC003", severity: "WARN", actual: upstreamLicense,
+          declared: artifactLicense, declarationSource: node.licenseFile || node.verified || node.source,
+          evidence: hit.basis, evidenceScope: "upstream" });
       }
     }
   }
@@ -188,6 +199,8 @@ export async function audit(options: Options): Promise<Report> {
   report.findings.sort((a, b) => order[a.severity] - order[b.severity] || a.name.localeCompare(b.name));
   for (const f of report.findings) report.summary[f.severity]++;
   report.summary.components = report.components.length;
+  if (report.findings.some(f => f.evidenceScope === "upstream"))
+    report.notes.push("Upstream HEAD is not the shipped license. Review the next upgrade or git install.");
   if (report.findings.some(f => f.scope === "unresolved"))
     report.notes.push("Unresolved: the input does not establish a root path. Verify reachability before release.");
   if (report.findings.some(f => f.evidence.includes("version unverified")))

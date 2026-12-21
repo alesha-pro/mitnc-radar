@@ -34,6 +34,21 @@ def test_corrupted_total_rejected():
         validate(snapshot, graph)
 
 
+def test_legacy_mitnc_records_are_readable():
+    snapshot, graph = read_feeds()
+    for repo in snapshot["repos"]:
+        if repo["mitnc_verified"]:
+            repo.pop("license_id", None)
+    validate(snapshot, graph)
+
+
+def test_upstream_family_must_match_package():
+    snapshot, graph = read_feeds()
+    snapshot["packages"][0]["actual_license"] = "Apache-2.0"
+    with pytest.raises(ValueError, match="Unlinked package"):
+        validate(snapshot, graph)
+
+
 def test_missing_field_rejected():
     snapshot, graph = read_feeds()
     del graph["nodes"][0]["url"]

@@ -10,7 +10,8 @@ import {
 } from 'd3-force'
 import { Crosshair, Maximize2, Minus, Network, Plus, X } from 'lucide-react'
 import type { Graph, GraphNode, Snapshot } from '../shared/schema'
-import { Empty, External, fmt, Pager, Sample, SearchField, time } from './ui'
+import { MITNC } from '../shared/schema'
+import { Empty, External, fmt, LicenseFilter, Pager, Sample, SearchField, time } from './ui'
 
 interface Point extends SimulationNodeDatum {
   id: string
@@ -211,10 +212,10 @@ function Inspector({
       ? [['Registry', pkg.declared_license]]
       : []),
     [
-      'LICENSE',
+      'Upstream HEAD',
       pkg?.actual_license ||
         repo?.mitnc_version ||
-        (node.type === 'mitnc_package' ? 'MITNC-1.0' : 'Not verified'),
+        'Not verified',
     ],
     ['GitHub detection', repo?.github_detected_license || 'Not reported'],
     [
@@ -243,7 +244,7 @@ function Inspector({
               ? 'Dependent'
               : node.ecosystem === 'github'
                 ? 'Repository'
-                : 'MITNC package'}
+                : 'Indexed package'}
           </small>
           <h3>{node.label}</h3>
         </div>
@@ -283,6 +284,7 @@ function Inspector({
 export function BlastGraph({ graph, snapshot }: { graph: Graph; snapshot: Snapshot }) {
   const [query, search] = useState(''),
     [eco, setEco] = useState(''),
+    [family, setFamily] = useState(''),
     [drift, setDrift] = useState(false)
   const [selected, select] = useState<GraphNode>(),
     [page, setPage] = useState(0)
@@ -318,14 +320,20 @@ export function BlastGraph({ graph, snapshot }: { graph: Graph; snapshot: Snapsh
   useEffect(() => {
     reset()
     select(undefined)
-  }, [query, eco, drift, page, width])
+  }, [query, eco, family, drift, page, width])
+  const filtered = useMemo(() => {
+    if (!family) return graph
+    const repos = new Set(snapshot.repos.filter(r => (r.license_id || MITNC) === family).map(r => r.full_name))
+    return { ...graph, nodes: graph.nodes.filter(n => n.type === 'dependent' || repos.has(n.repo)) }
+  }, [graph, snapshot, family])
   const view = useMemo(
-    () => layout(graph, query, eco, drift, page, width, height),
-    [graph, query, eco, drift, page, width, height],
+    () => layout(filtered, query, eco, drift, page, width, height),
+    [filtered, query, eco, drift, page, width, height],
   )
   function clear() {
     search('')
     setEco('')
+    setFamily('')
     setDrift(false)
     setPage(0)
   }
@@ -366,6 +374,7 @@ export function BlastGraph({ graph, snapshot }: { graph: Graph; snapshot: Snapsh
             </option>
           ))}
         </select>
+        <LicenseFilter value={family} change={(value) => { setFamily(value); setPage(0) }} />
         <label className="check">
           <input
             type="checkbox"
@@ -508,7 +517,7 @@ export function BlastGraph({ graph, snapshot }: { graph: Graph; snapshot: Snapsh
       <div className="legend flex flex-wrap items-center">
         <span>
           <i className="key-pkg" />
-          MITNC
+          Indexed
         </span>
         <span>
           <i className="key-risk" />

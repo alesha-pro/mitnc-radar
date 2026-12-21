@@ -445,6 +445,10 @@ select:hover {
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+.badge.apache {
+  background: #e6efff;
+  color: #224b90;
+}
 .badge.red {
   background: #fce9e6;
   color: #ac291d;

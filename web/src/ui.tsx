@@ -1,5 +1,6 @@
 import { Check, ChevronLeft, ChevronRight, Copy, ExternalLink, Search, SearchX } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
+import { MITNC, APACHE, licenseLabel } from '../shared/schema'
 
 const nums = new Intl.NumberFormat('en-US')
 export function fmt(n?: number | null) {
@@ -139,5 +140,17 @@ export function CopyButton({ value, label = 'Copy' }: { value: string; label?: s
         />
       )}
     </>
+  )
+}
+export function LicenseBadge({ id }: { id: string }) {
+  return <span className={'badge' + (id === APACHE ? ' apache' : '')} title={id}>{licenseLabel(id)}</span>
+}
+
+export function LicenseFilter({ value, change }: { value: string; change: (s: string) => void }) {
+  return (
+    <select aria-label="Upstream license" value={value} onChange={(e) => change(e.target.value)}>
+      <option value="">All licenses</option>
+      {[MITNC, APACHE].map((id) => <option key={id} value={id}>{licenseLabel(id)}</option>)}
+    </select>
   )
 }

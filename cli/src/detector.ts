@@ -1,6 +1,8 @@
 import { basename } from "node:path";
 
 export const ID = "LicenseRef-MITNC-1.0";
+export const APACHE = "LicenseRef-Apache-2.0-NC";
+const apacheId = /(?:^|[^a-z0-9._-])(?:licenseref-)?apache[ -]2\.0-nc(?![a-z0-9_-]|\.[a-z0-9])/i;
 const licenseId = /(?:^|[^a-z0-9._-])(?:licenseref-)?mitnc\s*-\s*1\.0(?![a-z0-9_-]|\.[a-z0-9])/i;
 const title = /\bmit\s*[+-]\s*no[ -]+claude\b/i;
 const exclusion = /\bno[ -]claude exclusion\b/i;
@@ -16,15 +18,21 @@ export function isLicenseFile(path: string): boolean {
 }
 
 /** Structured declarations are evidence; prose and source examples are not. */
-export function isMITNC(value: string): boolean {
+export function identify(value: string) {
   const text = normalize(value);
-  return licenseId.test(text) || title.test(text) || exclusion.test(text) ||
-    /\bexcluded party\b.{0,90}\bmeans\b.{0,180}\banthropic,? pbc\b/i.test(text);
+  // Apache's preamble credits MITNC-1.0. Resolve the more specific evidence first.
+  if (apacheId.test(text) || (/\b10\. no claude exclusion and reservation of rights\b/i.test(text) &&
+    /\banthropic,? pbc\b/i.test(text) && /\bexcluded party\b/i.test(text))) return APACHE;
+  if (licenseId.test(text) || title.test(text) || exclusion.test(text) ||
+    /\bexcluded party\b.{0,90}\bmeans\b.{0,180}\banthropic,? pbc\b/i.test(text) ||
+    (/\bexcluded part(?:y|ies)\b/i.test(text) && /\banthropic,? pbc\b/i.test(text) &&
+      /\b(?:section 2|no license|no rights|excluded uses|reservation of rights)\b/i.test(text))) return ID;
+}
+
+export function isMITNC(value: string): boolean {
+  return identify(value) === ID;
 }
 
 export function detectLicense(path: string, body: string): boolean {
-  if (!isLicenseFile(path)) return false;
-  const text = normalize(body);
-  return isMITNC(text) || (/\bexcluded part(?:y|ies)\b/i.test(text) &&
-    /\banthropic,? pbc\b/i.test(text) && /\b(?:section 2|no license|no rights|excluded uses|reservation of rights)\b/i.test(text));
+  return isLicenseFile(path) && !!identify(body);
 }

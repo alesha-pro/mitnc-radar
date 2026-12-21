@@ -107,14 +107,14 @@ function Overview({ snapshot, audit }: { snapshot: Snapshot; audit: Feeds['audit
     .join(' / ')
   const hits = s.anthropics_org_direct_hits + s.anthropics_org_transitive_hits
   const claims = snapshot.packages.filter(
-    (p) => p.license_drift && /^MIT(?: License)?$/i.test(p.declared_license || ''),
+    (p) => p.license_drift,
   ).length
   const metrics = [
     {
       icon: FolderGit2,
       title: 'Verified repos',
       value: fmt(s.total_repos_indexed),
-      sub: fmt(s.total_repos_github_estimate) + ' GitHub estimate',
+      sub: fmt(s.total_repos_github_estimate) + ' MITNC mentions',
       target: 'registry',
     },
     {
@@ -136,8 +136,8 @@ function Overview({ snapshot, audit }: { snapshot: Snapshot; audit: Feeds['audit
       icon: CircleAlert,
       title: 'License drift',
       value: fmt(s.license_drift_count),
-      sub: 'Repos / ' + fmt(claims) + ' MIT packages',
-      info: 'Repositories with manifest drift / flagged registry packages declaring MIT',
+      sub: 'Repos / ' + fmt(claims) + ' packages',
+      info: 'Root manifest conflicts / registry declarations differing from upstream HEAD',
       tone: 'red',
       target: 'drift',
     },
@@ -163,9 +163,9 @@ function Overview({ snapshot, audit }: { snapshot: Snapshot; audit: Feeds['audit
         <div>
           <h1>MITNC Supply-Chain Radar</h1>
           <div className="position">
-            We audit corporate compliance, not models.{' '}
+            MITNC-1.0 and Apache 2.0-NC.{' '}
             <button className="link" onClick={() => jump('policy')}>
-              Section 2(c) <ArrowUpRight size={13} />
+              License terms <ArrowUpRight size={13} />
             </button>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { ID, isMITNC } from "../detector.js";
+import { identify } from "../detector.js";
 import { Graph, list, obj, repo, rows, str, type Obj, type Package } from "../model.js";
 
 function purlInfo(purl: string) {
@@ -64,17 +64,21 @@ function spdx(doc: Obj, source: string) {
     if (rel.relationshipType === "DESCRIBES") roots.add(str(rel.relatedSpdxElement));
     if (rel.relationshipType === "DESCRIBED_BY") roots.add(str(rel.spdxElementId));
   }
-  const refs = new Set(rows(doc.hasExtractedLicensingInfos).filter(item =>
-    isMITNC(str(item.name)) || isMITNC(str(item.extractedText))).map(item => str(item.licenseId)));
+  const refs = new Map<string, string>();
+  for (const item of rows(doc.hasExtractedLicensingInfos)) {
+    const license = identify(str(item.extractedText)) || identify(str(item.name));
+    if (license && str(item.licenseId)) refs.set(str(item.licenseId), license);
+  }
   for (const item of rows(doc.packages)) {
     const pkg = component(item, source, true);
     const id = pkg.ref || "package:" + graph.nodes.size;
     if (graph.nodes.has(id)) throw new Error("Duplicate SPDXID: " + id);
     const values = [pkg.declared, str(item.licenseConcluded), ...list(item.licenseInfoFromFiles).map(str)];
-    const matched = values.some(value => value &&
-      (isMITNC(value) || value.split(/[\s()]+/).some(token => refs.has(token))));
-    if (refs.has(pkg.declared ?? "")) pkg.declared = ID;
-    graph.add(id, { ...pkg, root: roots.has(id), verified: matched ? "SPDX license evidence" : undefined });
+    const artifactLicense = values.map(value => identify(value ?? "") ||
+      value?.split(/[\s()]+/).map(token => refs.get(token)).find(Boolean)).find(Boolean);
+    pkg.declared = refs.get(pkg.declared ?? "") || pkg.declared;
+    graph.add(id, { ...pkg, root: roots.has(id), artifactLicense,
+      verified: artifactLicense ? "SPDX license evidence" : undefined });
   }
   for (const rel of relationships) {
     const from = str(rel.spdxElementId);

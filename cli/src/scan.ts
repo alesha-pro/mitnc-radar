@@ -1,6 +1,6 @@
 import { closeSync, openSync, readFileSync, readSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
-import { detectLicense, isLicenseFile, isMITNC } from "./detector.js";
+import { identify, isLicenseFile } from "./detector.js";
 import { Graph, json, key, type FileMap, type Options, type Package, type Vertex } from "./model.js";
 import { javascript, nodePackage } from "./parsers/node.js";
 import { go, metadata, native, tomlPackage } from "./parsers/native.js";
@@ -23,19 +23,25 @@ function variants(files: FileMap, names: string[]) {
 // Local evidence may correct an SBOM only for the same ecosystem and release.
 // Do not transfer an installed license to another version or an unpinned range.
 function correlate(graphs: Graph[]) {
-  const licenses = new Map<string, string>();
+  const licenses = new Map<string, { source: string; license: string }>();
   const identity = (node: Vertex) => key(node.ecosystem, node.name) + "@" + node.version;
   for (const graph of graphs) {
     for (const node of graph.nodes.values()) {
-      if (node.licenseFile && node.version && node.ecosystem !== "other")
-        licenses.set(identity(node), node.licenseFile);
+      if (!node.version || node.ecosystem === "other" || node.original || node.ref) continue;
+      const license = node.artifactLicense || identify(node.declared ?? "");
+      if (license && (node.licenseFile || !licenses.has(identity(node))))
+        licenses.set(identity(node), { source: node.licenseFile || node.source, license });
     }
   }
   if (!licenses.size) return;
   for (const graph of graphs) {
     for (const node of graph.nodes.values()) {
-      if (node.version && !node.licenseFile && (node.original || node.ref))
-        node.verified ??= licenses.get(identity(node));
+      if (!node.version || !(node.original || node.ref)) continue;
+      const match = licenses.get(identity(node));
+      if (match) {
+        node.verified = match.source;
+        node.artifactLicense = match.license;
+      }
     }
   }
 }
@@ -46,10 +52,11 @@ function headerMatch(path: string) {
   try {
     const size = readSync(fd, buffer, 0, buffer.length, 0);
     const header = buffer.toString("utf8", 0, size);
-    return header.split(/\r?\n/).some(line => {
+    for (const line of header.split(/\r?\n/)) {
       const value = line.match(/^\s*(?:\/\/+|#|\/\*+|\*)\s*SPDX-License-Identifier:\s*(.+)$/i)?.[1];
-      return value && isMITNC(value);
-    });
+      const license = value && identify(value);
+      if (license) return license;
+    }
   } finally { closeSync(fd); }
 }
 
@@ -91,9 +98,10 @@ export function scan(options: Options) {
     if (existing) {
       if (pkg.declared) existing.declared = pkg.declared;
       if (pkg.repository) existing.repository = pkg.repository;
-      if (evidence || isMITNC(pkg.declared ?? "")) {
+      if (evidence || identify(pkg.declared ?? "")) {
         existing.local = true;
         existing.licenseFile = evidence;
+        existing.artifactLicense = pkg.artifactLicense;
         existing.source = pkg.source;
       }
       return;
@@ -106,8 +114,12 @@ export function scan(options: Options) {
     const fallback = basename(path);
     const files: FileMap = new Map();
     const children: string[] = [];
-    let license: string | undefined;
-    let header: string | undefined;
+    let license: { source: string; id: string } | undefined;
+    let header: { source: string; id: string } | undefined;
+    function inspect(item: { text: string; source: string }) {
+      const id = identify(item.text);
+      if (id) license ??= { source: item.source, id };
+    }
     const entries = readdirSync(path, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
     for (const entry of entries) {
       const name = entry.name;
@@ -120,47 +132,51 @@ export function scan(options: Options) {
           for (const nested of readdirSync(full, { withFileTypes: true, recursive: true })) {
             if (!nested.isFile()) continue;
             const item = read(join(nested.parentPath, nested.name));
-            if (!/^readme\b/i.test(nested.name) && detectLicense("LICENSE", item.text)) license = item.source;
+            if (!/^readme\b/i.test(nested.name)) inspect(item);
           }
         } else children.push(full);
       } else if (entry.isFile() && (!selected || installed)) {
         if (isLicenseFile(name)) {
-          const item = read(full);
-          if (detectLicense(name, item.text)) license ??= item.source;
+          inspect(read(full));
         } else if (manifests.has(name)) {
           files.set(name, read(full));
         } else if (!installed && bomName.test(name)) {
           const file = read(full);
           graphs.push(sbom(json(file.text), file.source));
-        } else if (!installed && !header && sourceName.test(name) && headerMatch(full)) {
-          count++;
-          header = display(full);
+        } else if (!installed && !header && sourceName.test(name)) {
+          const id = headerMatch(full);
+          if (id) {
+            count++;
+            header = { source: display(full), id };
+          }
         }
       }
     }
     // A licensed source file does not relicense its parent package.
-    if (header && !license) local({ name: basename(header), ecosystem: "other", source: header }, header);
-    const evidence = license;
+    if (header && !license) local({ name: basename(header.source), ecosystem: "other",
+      source: header.source, artifactLicense: header.id }, header.source);
+    const evidence = license?.source;
     try {
       if (installed || files.has("METADATA") || files.has("PKG-INFO")) {
         const pkg = localManifest(files, fallback);
         const existing = installs.get(path);
-        if (pkg || evidence) local(pkg ?? existing ?? { name: fallback, ecosystem: "other", source: evidence! },
-          evidence, existing);
+        if (pkg || evidence) local({ ...(pkg ?? existing ?? { name: fallback, ecosystem: "other", source: evidence! }),
+          artifactLicense: license?.id }, evidence, existing);
       } else {
         const projects = [
           ...variants(files, ["package-lock.json", "pnpm-lock.yaml", "yarn.lock"]).map(f => javascript(f, fallback)),
           ...variants(files, ["uv.lock", "poetry.lock"]).map(f => native(f, fallback, "pypi")),
           native(files, fallback, "cargo"), go(files, fallback)].filter((g): g is Graph => !!g);
         for (const g of projects) {
-          if (evidence) g.nodes.get("")!.licenseFile = evidence;
+          if (license) Object.assign(g.nodes.get("")!, { licenseFile: evidence, artifactLicense: license.id });
           for (const [id, item] of g.nodes) {
             if (item.ecosystem === "npm" && id.startsWith("node_modules/") &&
               !id.split("/").includes("..")) installs.set(join(path, id), item);
           }
           graphs.push(g);
         }
-        if (!projects.length && evidence) local({ name: fallback, ecosystem: "other", source: evidence }, evidence);
+        if (!projects.length && license) local({ name: fallback, ecosystem: "other", source: license.source,
+          artifactLicense: license.id }, evidence);
       }
     } catch (err) {
       throw new Error((display(path) || ".") + ": " + (err as Error).message);

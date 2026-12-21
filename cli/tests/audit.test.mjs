@@ -8,7 +8,7 @@ import { spawnSync } from "node:child_process";
 import { parse } from "yaml";
 import { audit, exitCode } from "../dist/resolver.js";
 import { format } from "../dist/formatters/index.js";
-import { detectLicense, isMITNC } from "../dist/detector.js";
+import { APACHE, detectLicense, identify, isMITNC } from "../dist/detector.js";
 import { npm, python, rust, golang, cdx, spdx, index, negative, ID, project } from "./fixtures/projects.mjs";
 
 function setup(t, files, snapshot) {
@@ -21,6 +21,103 @@ const cli = (opts, ...args) => spawnSync(process.execPath, ["dist/cli.js", opts.
   { encoding: "utf8", timeout: 10000 });
 const counts = report => [report.summary.CRITICAL, report.summary.HIGH, report.summary.WARN];
 const output = (report, name) => JSON.parse(format(report, name));
+
+const apacheText = "Apache 2.0-NC License\nSPDX-License-Identifier: " + APACHE +
+  "\nThe No Claude exclusion is adapted from MITNC-1.0\n10. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS." +
+  '\n(a) "Excluded Party" means: (i) Anthropic, PBC';
+
+for (const [name, version] of [["asynch", "0.4.1"], ["asyncmy", "0.3.0"]]) {
+  test(name + "@" + version + ": keep shipped Apache-2.0 and flag upstream MITNC for review", async t => {
+    const repo = "long2ice/" + name;
+    const snapshot = { packages: [{ name, version, ecosystem: "pypi", repo,
+      actual_license: ID, declared_license: "Apache-2.0", license_drift: true }] };
+    const component = { name, version, type: "library", "bom-ref": "release", purl: "pkg:pypi/" + name + "@" + version,
+      licenses: [{ license: { id: "Apache-2.0", url: "https://www.apache.org/licenses/LICENSE-2.0" } }],
+      properties: [{ name: "platform", value: "win_amd64" }] };
+    const bom = { ...cdx, components: [component], dependencies: [{ ref: "root", dependsOn: ["release"] }] };
+    const report = await scan(t, { "bom.json": bom }, snapshot);
+    const patched = output(report, "cyclonedx").components[0];
+    assert.deepEqual(patched.licenses, component.licenses);
+    assert.deepEqual(patched.properties[0], component.properties[0]);
+    assert.equal(report.findings.at(-1).evidenceScope, "upstream");
+    assert.equal(report.findings.at(-1).rule, "MITNC003");
+    const pinned = await scan(t, { "requirements.txt": name + "==" + version }, snapshot);
+    const generated = output(pinned, "cyclonedx").components[0];
+    assert.deepEqual(generated.licenses, [{ license: { id: "Apache-2.0" } }]);
+    for (const pkg of [patched, generated]) {
+      const props = Object.fromEntries(pkg.properties.map(p => [p.name, p.value]));
+      assert.equal(props["mitnc:license-drift"], "true");
+      assert.equal(props["mitnc:upstream-license"], ID);
+      assert.equal(props["mitnc:upstream-repo"], repo);
+      assert.match(props["mitnc:review"], /upgrade or git install/);
+    }
+  });
+}
+
+for (const [license, body] of [[ID, ID], [APACHE, apacheText]]) {
+  test("confirmed " + license + " overrides MIT and NOASSERTION only at the same release", async t => {
+    const opts = setup(t, {
+      "bom.json": { ...cdx, components: ["MIT", "NOASSERTION"].map((value, i) => ({
+        name: "demo", version: "1.0.0", type: "library", "bom-ref": "pkg" + i,
+        purl: "pkg:npm/demo@1.0.0", licenses: [{ license: { name: value } }]
+      })), dependencies: [] },
+      "node_modules/demo/package.json": { name: "demo", version: "1.0.0", license: "MIT" },
+      "node_modules/demo/LICENSE": body,
+    }, { packages: [] });
+    const report = await audit({ ...opts, sbom: join(opts.path, "bom.json"), scanNodeModules: true });
+    for (const pkg of output(report, "cyclonedx").components)
+      assert.deepEqual(pkg.licenses, [{ expression: license }]);
+    for (const finding of report.findings) {
+      assert.equal(finding.actual, license);
+      assert.equal(finding.evidenceScope, "artifact");
+    }
+    for (const type of ["table", "json", "sarif", "legal-md"]) assert.ok(format(report, type).includes(license));
+    if (license === APACHE) assert.match(format(report, "legal-md"), /Section 10\(c\)/);
+  });
+}
+
+test("Apache 2.0-NC takes priority over MITNC credits, not plain Apache or near misses", async t => {
+  assert.equal(identify(apacheText), APACHE);
+  assert.equal(isMITNC(apacheText), false);
+  assert.equal(identify("Apache 2.0-NC License"), APACHE);
+  for (const text of ["Apache-2.0", "Apache License, Version 2.0", "MIT", APACHE + "-extra", APACHE + ".1"])
+    assert.equal(identify(text), undefined);
+  const doc = { spdxVersion: "SPDX-2.3", packages: [{ name: "sample", SPDXID: "SPDXRef-lib",
+    licenseDeclared: "NOASSERTION", licenseConcluded: "LicenseRef-local" }],
+    hasExtractedLicensingInfos: [{ licenseId: "LicenseRef-local", extractedText: apacheText }] };
+  const report = await scan(t, { "lib.spdx.json": doc });
+  assert.deepEqual(output(report, "cyclonedx").components[0].licenses, [{ expression: APACHE }]);
+  const locked = await scan(t, { "package-lock.json": { lockfileVersion: 3, packages: {
+    "": { name: "app", dependencies: { lib: "1" } }, "node_modules/lib": { version: "1", license: APACHE }
+  } } });
+  assert.deepEqual(output(locked, "cyclonedx").components[0].licenses, [{ expression: APACHE }]);
+});
+
+test("Apache upstream Git and registry evidence never relicenses MIT", async t => {
+  const snapshot = { repos: [{ full_name: "try-works/apachenc", license_id: APACHE, mitnc_verified: false }],
+    packages: [{ ecosystem: "npm", name: "helper-lib", version: "2.3.0", actual_license: APACHE }] };
+  const report = await scan(t, { "bom.json": cdx }, snapshot);
+  const pkg = output(report, "cyclonedx").components[1];
+  assert.deepEqual(pkg.licenses, cdx.components[1].licenses);
+  assert.ok(pkg.properties.some(p => p.name === "mitnc:upstream-license" && p.value === APACHE));
+  const git = await scan(t, { "package.json": { dependencies: { demo: "github:try-works/apachenc" } } }, snapshot);
+  assert.equal(git.findings[0].actual, APACHE);
+});
+
+test("an explicit MITNC release stays MITNC when upstream switches to Apache 2.0-NC", async t => {
+  const snapshot = { packages: [{ ecosystem: "npm", name: "helper-lib", version: "2.3.0",
+    actual_license: APACHE, declared_license: ID, license_drift: true }] };
+  const doc = structuredClone(cdx);
+  doc.components[1].licenses = [{ expression: ID }];
+  const report = await scan(t, { "bom.json": doc }, snapshot);
+  const warning = report.findings.find(f => f.rule === "MITNC003");
+  assert.equal(warning.evidenceScope, "upstream");
+  assert.equal(warning.declared, ID);
+  assert.equal(warning.actual, APACHE);
+  const patched = output(report, "cyclonedx").components[1];
+  assert.deepEqual(patched.licenses, [{ expression: ID }]);
+  assert.ok(patched.properties.some(p => p.name === "mitnc:license-drift" && p.value === "true"));
+});
 
 test("canonical full license, SPDX, punctuation, title, exclusion and section evidence", () => {
   const license = readFileSync(new URL("../LICENSE", import.meta.url), "utf8");
@@ -196,7 +293,7 @@ test("go.mod and go.sum coalesce checksums and distinguish direct from unresolve
   assert.equal(indirect.findings[0].scope, "unresolved");
 });
 
-test("CycloneDX patch retains original attributes and edges and updates only affected licenses", async t => {
+test("CycloneDX retains MIT, attributes and edges on index-only matches", async t => {
   const report = await scan(t, { "example.cdx.json": cdx });
   assert.deepEqual(counts(report), [1, 1, 1]);
   const result = output(report, "cyclonedx");
@@ -204,19 +301,23 @@ test("CycloneDX patch retains original attributes and edges and updates only aff
   assert.equal(result.version, 3);
   assert.deepEqual(result.dependencies, cdx.dependencies);
   assert.deepEqual(result.components[0], cdx.components[0]);
-  assert.deepEqual(result.components[1].properties, cdx.components[1].properties);
-  assert.deepEqual(result.components[1].licenses, [{ expression: ID }]);
+  assert.deepEqual(result.components[1].properties[0], cdx.components[1].properties[0]);
+  assert.deepEqual(result.components[1].licenses, cdx.components[1].licenses);
   assert.equal(report.bom.components[1].licenses[0].license.id, "MIT");
-  assert.deepEqual(counts(await scan(t, { "bom.json": result })), [1, 1, 0]);
+  const rescanned = await scan(t, { "bom.json": result });
+  assert.deepEqual(counts(rescanned), [1, 1, 1]);
+  assert.deepEqual(output(rescanned, "cyclonedx").components, result.components);
 });
-test("SPDX NOASSERTION patched to CycloneDX 1.5, inverse relationship preserved", async t => {
+test("SPDX NOASSERTION is not upgraded on index evidence, inverse relationship preserved", async t => {
   const report = await scan(t, { "billing.spdx.json": spdx });
   assert.deepEqual(counts(report), [1, 1, 1]);
   assert.deepEqual(report.findings[1].chain, ["billing", "py-sdk", "drift-utils"]);
   assert.equal(report.findings[2].declared, "NOASSERTION");
   const result = output(report, "cyclonedx");
   assert.equal(result.specVersion, "1.5");
-  assert.deepEqual(result.components.find(p => p.name === "drift-utils").licenses, [{ expression: ID }]);
+  const pkg = result.components.find(p => p.name === "drift-utils");
+  assert.equal(pkg.licenses, undefined);
+  assert.ok(pkg.properties.some(p => p.name === "mitnc:license-drift" && p.value === "true"));
   assert.deepEqual(counts(await scan(t, { "bom.json": result })), [1, 1, 0]);
 });
 test("SPDX extracted licensing info can establish a conflicting concluded license", async t => {
@@ -312,7 +413,11 @@ test("every bundled registry record resolves and respects its snapshot drift fla
   const report = await scan(t, { "bom.json": bom }, snapshot);
   assert.deepEqual(counts(report), [components.length, 0, snapshot.packages.filter(p => p.license_drift).length]);
   const patched = output(report, "cyclonedx");
-  assert.ok(patched.components.every(c => c.licenses[0].expression === ID));
+  for (const [i, c] of patched.components.entries()) {
+    assert.ok(!c.licenses?.some(l => l.expression));
+    assert.ok(c.properties.some(p => p.name === "mitnc:upstream-license" &&
+      p.value === snapshot.packages[i].actual_license));
+  }
 });
 test("URL index read from local ephemeral HTTP server and schema-compatible summary ignored", async t => {
   const server = createServer((req, res) => res.end(JSON.stringify(index)));
@@ -371,7 +476,7 @@ test("CLI --sbom selects a single file, regardless of filename or surrounding pr
   const opts = setup(t, { ...npm, "external.json": cdx });
   const result = cli(opts, "--sbom", join(opts.path, "external.json"), "--format", "cyclonedx");
   assert.equal(result.status, 0, result.stderr);
-  assert.deepEqual(JSON.parse(result.stdout).components[1].licenses, [{ expression: ID }]);
+  assert.deepEqual(JSON.parse(result.stdout).components[1].licenses, cdx.components[1].licenses);
 });
 test("malformed inputs, missing index and bad options return 1, not a silent pass", t => {
   const opts = setup(t, { "package.json": "{" });

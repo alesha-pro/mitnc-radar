@@ -15,12 +15,13 @@ import type { Snapshot } from '../shared/schema'
 import { example, type CheckInput, type Report } from './audit'
 import CheckWorker from './check.worker?worker&inline'
 import { workflow } from './Integration'
-import { CopyButton, External, fmt, Pager, Sample, time } from './ui'
+import { CopyButton, External, fmt, LicenseBadge, Pager, Sample, time } from './ui'
+import { licenseLabel } from '../shared/schema'
 
 function brief(report: Report, snapshot: Snapshot) {
   const escape = (s: string) => s.replace(/[\r\n]/g, ' ').replace(/[\\<>\[\]*_~|#\x60]/g, '\\$&')
   const md = [
-    '# MITNC-1.0 legal compliance brief',
+    '# MITNC-1.0 and Apache 2.0-NC compliance brief',
     '',
     report.demo || snapshot.sample
       ? 'Sample data only. Not evidence of actual exposure.'
@@ -44,7 +45,7 @@ function brief(report: Report, snapshot: Snapshot) {
           : ''),
       '- Declared: ' +
         escape(h.declared) +
-        '; detected or indexed: LicenseRef-MITNC-1.0' +
+        '; evidence: ' + h.licenseId + (h.upstream ? '; upstream HEAD: ' + h.upstream : '') +
         (h.drift ? ' (license drift)' : ''),
       ...(h.url && /^https:\/\//.test(h.url) ? ['- Repository: ' + escape(h.url)] : []),
       '',
@@ -52,8 +53,8 @@ function brief(report: Report, snapshot: Snapshot) {
     '## Review steps',
     '',
     '1. Verify LICENSE and notices in the exact artifact. An index match alone does not prove release coverage.',
-    '2. Reconcile manifest and SBOM declarations. Preserve Section 1 notices and Section 2 restrictions downstream.',
-    '3. Check recipients and uses against the Anthropic, PBC exclusion. Section 2(c) preserves independent tool choice for non-Anthropic purposes.',
+    '2. Check MITNC-1.0 Sections 1 and 2 or Apache 2.0-NC Sections 4 and 10 for notices and redistribution terms.',
+    '3. Review the Anthropic, PBC exclusion and independent use under Section 2(c) or Section 10(c), respectively.',
     '',
     ...report.notes,
     '',
@@ -124,10 +125,10 @@ function Results({
                     )}
                   </td>
                   <td>
-                    {h.evidence}
+                    <LicenseBadge id={h.licenseId} /> {h.evidence}
                     <br />
                     {h.indexedVersion && <small>Index: {h.indexedVersion}</small>}
-                    {h.drift && <b className="red block">Drift: {h.declared} vs MITNC-1.0</b>}
+                    {h.drift && <b className="red block">Drift: {h.declared} vs HEAD {licenseLabel(h.upstream || h.licenseId)}</b>}
                   </td>
                 </tr>
               ))}
@@ -139,7 +140,7 @@ function Results({
         </div>
       ) : (
         <p>
-          No MITNC-1.0 match in this input against the loaded index. This does not certify compliance.
+          No MITNC-1.0 or Apache 2.0-NC match in this input. This does not certify compliance.
         </p>
       )}
       {report.notes.map((n) => (

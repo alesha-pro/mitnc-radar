@@ -1,8 +1,8 @@
 import pytest
 
 from audit import audit, same_release
-from manifests import drift, parse, verified
-from registries import matches
+from manifests import APACHE_NC, MITNC, drift, license_id, parse, repository, verified
+from registries import matches, registry_license
 from transport import ROOT
 
 
@@ -12,6 +12,47 @@ def test_license():
     assert not verified(body.replace("MITNC-1.0", "MITNC-1.01"))
     assert not verified("Mention of MITNC-1.0 and NO CLAUDE in documentation")
     assert not verified(body.replace("Anthropic", "company"))
+
+
+def test_apache_nc():
+    body = """Apache 2.0-NC License
+SPDX-License-Identifier: LicenseRef-Apache-2.0-NC
+The No Claude exclusion is adapted from MITNC-1.0
+10. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
+(a) "Excluded Party" means: (i) Anthropic, PBC"""
+    assert license_id(body) == APACHE_NC
+    alternate = body.replace(
+        "Apache 2.0-NC License", "Apache 2.0 + NO CLAUDE License (Apache-2.0-NC)"
+    )
+    assert license_id(alternate) == APACHE_NC
+    for marker in [APACHE_NC, "10.", "Anthropic", "Excluded Party"]:
+        assert not verified(body.replace(marker, "missing"))
+    r = repository(
+        dict(
+            nameWithOwner="owner/name",
+            description="",
+            primaryLanguage=None,
+            stargazerCount=1,
+            forkCount=0,
+            licenseInfo=None,
+            createdAt="",
+            pushedAt="",
+            files={"LICENSE": body, "package.json": '{"name":"app","license":"Apache-2.0"}'},
+        )
+    )
+    assert r["license_id"] == APACHE_NC and not r["mitnc_verified"]
+    assert r["license_drift"] and "Apache 2.0-NC" in r["drift_reason"]
+    assert drift(MITNC, APACHE_NC) and drift(APACHE_NC, MITNC)
+    assert not drift(APACHE_NC, APACHE_NC)
+    assert not drift("Apache 2.0-NC", APACHE_NC)
+
+
+def test_standard_grants():
+    apache = "Apache License\n              Version 2.0, January 2004\n"
+    assert not verified(apache)
+    assert registry_license(apache) == "Apache-2.0"
+    assert registry_license("Apache License") == "Apache License"
+    assert not verified("MIT License\nPermission is hereby granted, free of charge")
 
 
 @pytest.mark.parametrize(
@@ -57,6 +98,10 @@ def test_python():
 
 
 def test_rust():
+    assert (
+        parse("Cargo.toml", '\ufeff[workspace.package]\nlicense="Apache-2.0"').license
+        == "Apache-2.0"
+    )
     m = parse(
         "Cargo.toml",
         '[workspace.package]\nlicense="MIT"\n[package]\nname="a"\nlicense.workspace=true\n[dependencies]\nalias={package="real",version="1"}',

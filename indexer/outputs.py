@@ -3,6 +3,7 @@ import re
 from collections import Counter
 from datetime import datetime
 
+from manifests import APACHE_NC, MITNC
 from transport import ROOT
 
 TRANSLATE = str.maketrans({"\u2014": "-", "\xab": '"', "\xbb": '"'})
@@ -40,7 +41,11 @@ def summarize(repos, packages, audit, estimate):
 def graph(snapshot, evidence):
     nodes = {}
     edges = {}
-    for r in snapshot["repos"][:25]:
+    # Include the leading source for each family even without a registry release.
+    leaders = {}
+    for r in snapshot["repos"]:
+        leaders.setdefault(r["license_id"], r)
+    for r in snapshot["repos"][:25] + list(leaders.values()):
         name = r["full_name"]
         id = "github:" + name
         nodes[id] = dict(
@@ -129,6 +134,11 @@ def check_shape(item, example, path=""):
 
 
 def validate(s, g):
+    # Version 1.0 had no license_id and only accepted verified MITNC records.
+    s = {
+        **s,
+        "repos": [{"license_id": MITNC, **r} if r.get("mitnc_verified") else r for r in s["repos"]],
+    }
     examples = re.findall(r"```json\s*(.*?)```", (ROOT.parent / "SCHEMA.md").read_text(), re.S)
     for obj, example in zip((s, g), examples[:2], strict=True):
         check_shape(obj, json.loads(example))
@@ -147,7 +157,9 @@ def validate(s, g):
     )
     require(
         all(
-            r["mitnc_verified"]
+            r["license_id"] in (MITNC, APACHE_NC)
+            and r["mitnc_verified"] == (r["license_id"] == MITNC)
+            and r["mitnc_version"] == ("MITNC-1.0" if r["license_id"] == MITNC else "Apache 2.0-NC")
             and r["mitnc_file"]
             and r["license_drift"] == bool(r["drift_reason"])
             for r in repos.values()
@@ -157,6 +169,7 @@ def validate(s, g):
     require(
         all(
             p["repo"] in repos
+            and p["actual_license"] == repos[p["repo"]]["license_id"]
             and p["name"] in repos[p["repo"]]["packages"]
             and p["version"]
             and p["registry_url"]

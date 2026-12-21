@@ -1,7 +1,8 @@
 import { Fragment, useEffect, useState } from 'react'
 import { ChevronDown, Database, FileTerminal, SlidersHorizontal } from 'lucide-react'
 import type { Audit, Package, Scanner, Snapshot } from '../shared/schema'
-import { Empty, External, fmt, Pager, Sample, SearchField, time } from './ui'
+import { MITNC, licenseLabel } from '../shared/schema'
+import { Empty, External, fmt, LicenseBadge, LicenseFilter, Pager, Sample, SearchField, time } from './ui'
 
 function detection(s: Scanner) {
   const raw = s.current_detection_on_mitnc
@@ -182,6 +183,7 @@ export function Registry({ snapshot }: { snapshot: Snapshot }) {
   const [q, search] = useState('')
   const [filter, setFilter] = useState('')
   const [drift, setDrift] = useState(false)
+  const [family, setFamily] = useState('')
   const [sort, setSort] = useState('stars')
   const [page, setPage] = useState(0)
   const org = snapshot.anthropics_audit
@@ -190,6 +192,7 @@ export function Registry({ snapshot }: { snapshot: Snapshot }) {
     setTab(i)
     search('')
     setFilter('')
+    setFamily('')
     setDrift(onlyDrift)
     setSort(i === 1 ? 'downloads' : i === 2 ? 'dependencies' : 'stars')
     setPage(0)
@@ -202,7 +205,7 @@ export function Registry({ snapshot }: { snapshot: Snapshot }) {
     window.addEventListener('registry-view', view)
     return () => window.removeEventListener('registry-view', view)
   }, [])
-  const labels = ['All MITNC repos', 'Published packages & drift', 'anthropics/* org audit']
+  const labels = ['Verified repos', 'Published packages & drift', 'anthropics/* org audit']
   const opts = [
     ['stars', 'forks', 'drift', 'name'],
     ['downloads', 'stars', 'drift', 'name'],
@@ -210,7 +213,7 @@ export function Registry({ snapshot }: { snapshot: Snapshot }) {
   ]
   const columns = [
     ['Repository', 'Language', 'Stars', 'Forks', 'GitHub detection', 'Manifest', 'Drift'],
-    ['Package / registry', 'Source repository', 'Stars', 'DL / month', 'Declared', 'LICENSE', 'Drift'],
+    ['Package / registry', 'Source repository', 'Stars', 'DL / month', 'Registry license', 'Upstream HEAD', 'Drift'],
     [
       'Public repository',
       'Manifests checked',
@@ -233,7 +236,8 @@ export function Registry({ snapshot }: { snapshot: Snapshot }) {
       ? snapshot.repos
           .filter(
             (r) =>
-              match([r.full_name, r.mitnc_file, r.manifest_license_declared, ...r.packages].join(' ')) &&
+              match([r.full_name, r.mitnc_file, r.mitnc_version, r.license_id, r.manifest_license_declared, ...r.packages].join(' ')) &&
+              (!family || (r.license_id || MITNC) === family) &&
               (!filter || (r.language || 'Unknown') === filter) &&
               (!drift || r.license_drift),
           )
@@ -252,8 +256,9 @@ export function Registry({ snapshot }: { snapshot: Snapshot }) {
       ? snapshot.packages
           .filter(
             (p) =>
-              match(p.repo + ' ' + p.name) &&
+              match([p.repo, p.name, p.actual_license, licenseLabel(p.actual_license)].join(' ')) &&
               (!filter || p.ecosystem === filter) &&
+              (!family || p.actual_license === family) &&
               (!drift || p.license_drift),
           )
           .sort((a, b) =>
@@ -319,6 +324,7 @@ export function Registry({ snapshot }: { snapshot: Snapshot }) {
             ))}
           </select>
         )}
+        {tab !== 2 && <LicenseFilter value={family} change={(value) => { setFamily(value); setPage(0) }} />}
         <label className="sort">
           <SlidersHorizontal size={14} />
           <select
@@ -369,7 +375,7 @@ export function Registry({ snapshot }: { snapshot: Snapshot }) {
             {fmt(snapshot.packages.filter((p) => p.license_drift).length)} registry drift flags.{' '}
             {snapshot.packages.some(reviewMIT) &&
               'Amber MIT labels identify linked artifacts that may have a separate license. '}
-            Check the artifact for your exact release before changing an SBOM.
+            HEAD can differ from a shipped release. Review the next upgrade or git install before changing an SBOM.
           </p>
         </>
       )}
@@ -390,6 +396,7 @@ export function Registry({ snapshot }: { snapshot: Snapshot }) {
                     <b title={r.mitnc_file + ': ' + r.mitnc_version}>
                       <External href={r.url}>{r.full_name}</External>
                     </b>
+                    <div><LicenseBadge id={r.license_id || MITNC} /></div>
                   </td>
                   <td>{r.language || 'Unknown'}</td>
                   <td>{fmt(r.stars)}</td>
@@ -426,7 +433,7 @@ export function Registry({ snapshot }: { snapshot: Snapshot }) {
                       p.declared_license || 'Not stated'
                     )}
                   </td>
-                  <td>{p.actual_license}</td>
+                  <td><LicenseBadge id={p.actual_license} /></td>
                   <td>
                     {reviewMIT(p) ? (
                       <span className="amber">Review scope</span>

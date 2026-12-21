@@ -5,6 +5,10 @@ Never include em dashes or guillemets in public strings.
 
 ## 1. `data/snapshot.json` (produced by Indexer W2; consumed by CLI W3 and Web W4)
 
+Version 1.1 adds `repos[].license_id`: `LicenseRef-MITNC-1.0` or `LicenseRef-Apache-2.0-NC`. Only verified root licenses are indexed. Older records without this key are MITNC only when `mitnc_verified` is true. For compatibility, `mitnc_verified` remains false for Apache 2.0-NC, `mitnc_file` holds the source path for either family, and `mitnc_version` carries the display label (`MITNC-1.0` or `Apache 2.0-NC`).
+
+For packages, `actual_license` is the linked repository's license at the indexed commit, not the contents of a release archive. `declared_license` is registry metadata. A package drift flag prompts review before an upgrade or git install; it does not change the license of a published version. `summary.license_drift_count` counts repositories with a conflicting root manifest, not packages. The GitHub estimate remains the MITNC-1.0 mention query; it is not a sum of overlapping searches.
+
 ```json
 {
   "generated_at": "2026-12-21T00:00:00Z",
@@ -40,6 +44,7 @@ Never include em dashes or guillemets in public strings.
       "created_at": "2025-01-01T00:00:00Z",
       "pushed_at": "2026-12-20T12:00:00Z",
       "github_detected_license": "NOASSERTION",
+      "license_id": "LicenseRef-MITNC-1.0",
       "mitnc_verified": true,
       "mitnc_file": "LICENSE",
       "mitnc_version": "MITNC-1.0",
@@ -87,6 +92,8 @@ Never include em dashes or guillemets in public strings.
 ```
 
 ## 2. `data/supply-chain-graph.json` (produced by Indexer W2; consumed by Web W4)
+
+The legacy node type `mitnc_package` includes both families. Join on `repo` to the snapshot's `full_name` to retrieve the upstream license. The audit key `mitnc_hits` likewise covers both families.
 
 ```json
 {

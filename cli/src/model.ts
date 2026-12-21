@@ -28,6 +28,7 @@ export interface Package {
   declared?: string;
   repository?: string;
   licenseFile?: string;
+  artifactLicense?: string;
   verified?: string;
   purl?: string;
   root?: boolean;
@@ -69,6 +70,7 @@ export interface Finding {
   declared?: string;
   declarationSource?: string;
   actual: string;
+  evidenceScope: "artifact" | "upstream";
   evidence: string;
   repo?: string;
   chain: string[];
@@ -79,6 +81,10 @@ export interface Component extends Package {
   id: string;
   children: string[];
   matched: boolean;
+  upstreamLicense?: string;
+  upstreamRepo?: string;
+  upstreamDrift?: boolean;
+  registryLicense?: string;
 }
 export interface Report {
   index: { source: string; generated_at?: string; packages: number; verifiedRepos: number };

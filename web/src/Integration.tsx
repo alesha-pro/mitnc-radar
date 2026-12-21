@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npx --yes mitnc-audit@1.0.0 . --fail-on high --sarif-out mitnc.sarif
+      - run: npx --yes mitnc-audit@1.1.0 . --fail-on high --sarif-out mitnc.sarif
       - uses: github/codeql-action/upload-sarif@v4
         if: always() && hashFiles('mitnc.sarif') != ''
         with:
@@ -37,7 +37,7 @@ const commands = [
   [
     'CycloneDX patch',
     'npx mitnc-audit --sbom bom.cdx.json --format cyclonedx --out reviewed.cdx.json',
-    'Write a separate SBOM with LicenseRef-MITNC-1.0 expressions. Review the changes before signing or distributing it.',
+    'Keep release licenses intact on upstream alerts. Only confirmed input evidence warrants a LicenseRef correction.',
   ],
 ]
 export function Integration() {
@@ -67,17 +67,16 @@ export function Integration() {
       <div className="policy" id="policy" tabIndex={-1}>
         <Scale size={20} />
         <div>
-          <h3>MITNC-1.0 Section 2(c): Independent users</h3>
+          <h3>Independent use: MITNC-1.0 §2(c) and Apache 2.0-NC §10(c)</h3>
           <p>
-            The license responds to restrictions on public LLM pretraining research. A registry may say
-            MIT while the repository uses LicenseRef-MITNC-1.0. Treating those grants as identical can
-            hide a corporate exclusion from an SBOM review.
+            A release may ship MIT or Apache-2.0 while upstream now uses MITNC-1.0 or Apache 2.0-NC.
+            Review the next upgrade or git install separately.
           </p>
           <p>
             Independent developers may use their chosen tools, including Claude, for their own
             non-Anthropic purposes. This does not grant Anthropic, PBC or its affiliates rights to
-            retain, train on or otherwise use the work. Section 1 requires notices and the Section 2
-            exclusion to travel with redistributed copies.
+            retain, train on or otherwise use the work. For redistribution, check MITNC Sections 1 and 2
+            or Apache 2.0-NC Sections 4 and 10, including applicable NOTICE requirements.
           </p>
           <p>
             Check the license shipped with each release. An indexed match is a review signal, not proof

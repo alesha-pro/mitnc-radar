@@ -1,4 +1,4 @@
-import { ID } from "../detector.js";
+import { APACHE, ID } from "../detector.js";
 import type { Finding, Report } from "../model.js";
 import { cyclonedx } from "./cyclonedx.js";
 import { sarif } from "./sarif.js";
@@ -14,27 +14,27 @@ const summary = ({ summary: s }: Report) => "CRITICAL " + s.CRITICAL + "  |  HIG
 function table(report: Report) {
   const line = summary(report);
   const border = "+" + "-".repeat(line.length + 2) + "+";
-  const lines = ["mitnc-audit | " + ID, border, "| " + line + " |", border,
+  const lines = ["mitnc-audit | MITNC-1.0 + Apache 2.0-NC", border, "| " + line + " |", border,
     "Index: " + clean(report.index.source) + " (" + report.index.packages + " packages)"];
   for (const f of report.findings) {
     lines.push("", f.severity.padEnd(9) + clean(label(f)) + "  [" + f.scope + "]",
-      "         " + clean(f.chain.join(" -> ")));
+      "         " + f.evidenceScope + ": " + f.actual, "         " + clean(f.chain.join(" -> ")));
     for (const path of f.alternateChains ?? []) lines.push("         " + clean(path.join(" -> ")));
     if (f.pathsTruncated) lines.push("         Additional paths omitted. See the JSON graph.");
-    if (f.severity === "WARN") lines.push("         License Drift: " + clean(f.declared ?? "") + " -> " + ID +
+    if (f.severity === "WARN") lines.push("         License Drift: " + clean(f.declared ?? "") + " -> " + f.actual +
       (f.declarationSource === "snapshot index" ? " (indexed declaration)" : ""));
     lines.push("         " + clean(f.file) + (f.file === f.evidence ? "" : " | " + clean(f.evidence)) +
       (f.repo ? " | " + clean(f.repo) : ""));
   }
   lines.push("", report.findings.length
-    ? "Review the pinned release, correct the SBOM and retain Section 1 notices and Section 2 terms."
-    : "No MITNC-1.0 evidence found in the scanned inputs.");
+    ? "Verify the pinned release and retain its notices before changing an SBOM."
+    : "No MITNC-1.0 or Apache 2.0-NC evidence found in the scanned inputs.");
   for (const note of report.notes) lines.push("Note: " + note);
   return lines.join("\n");
 }
 
 function legal(report: Report) {
-  const lines = ["# MITNC-1.0 compliance brief", "", summary(report), "",
+  const lines = ["# MITNC-1.0 and Apache 2.0-NC compliance brief", "", summary(report), "",
     "Index: " + code(report.index.source) + (report.index.generated_at ? " as of " + code(report.index.generated_at) : "") +
     ". Findings describe license evidence, not a conclusion of breach.", ""];
   const drift = report.findings.filter(f => f.severity === "WARN");
@@ -45,21 +45,27 @@ function legal(report: Report) {
     for (const f of exposures) {
       const origin = f.file === f.evidence ? f.file : f.file + ": " + f.evidence;
       lines.push("| " + f.scope + " | " + code(label(f)) + " | " + code(f.chain.join(" -> ")) + " | " +
-        code(origin + (f.repo ? " (" + f.repo + ")" : "")) + " |");
+        code(f.evidenceScope + ": " + f.actual + " / " + origin + (f.repo ? " (" + f.repo + ")" : "")) + " |");
     }
-  } else lines.push("No MITNC-1.0 evidence found in the scanned inputs. This is not a clearance opinion.");
+  } else lines.push("No matching license evidence found in the scanned inputs. This is not a clearance opinion.");
   lines.push("", "## License Drift", "");
   if (!drift.length) lines.push("No conflicting declarations found.");
   for (const f of drift) lines.push("- " + code(label(f)) + ": " + code(f.declared ?? "") +
-    " in " + code(f.declarationSource ?? f.file) + " differs from " + code(ID) + ". Verify the release and reconcile the SBOM.");
+    " in " + code(f.declarationSource ?? f.file) + " differs from " + f.evidenceScope + " " + code(f.actual) +
+    ". Verify the release before changing the SBOM.");
   for (const note of report.notes) lines.push("", "Note: " + note);
-  lines.push("", "## Review checklist", "",
+  lines.push("", "## Review checklist", "");
+  if (exposures.some(f => f.actual === APACHE)) lines.push(
+    "- [ ] Apache 2.0-NC Section 4: retain applicable notices, include the license and mark modified files.",
+    "- [ ] Section 10: copyright and patent grants exclude Anthropic, PBC and other Excluded Parties. Check the no-pass-through rule and independent use in Section 10(c).");
+  if (exposures.some(f => f.actual === ID)) lines.push(
     "- [ ] Section 1: preserve copyright, permission notice and Section 2 in copies or substantial portions. Keep redistributions, sublicenses and derivatives, including derived datasets, weights and benchmarks, subject to Section 2.",
     "- [ ] Section 2(a)-(b): check recipients and processing against the Excluded Party definition, including Anthropic, PBC, its affiliates and parties acting on their behalf.",
-    "- [ ] Section 2(c): do not sublicense, transfer, sell or knowingly provide the work or covered derivatives to an Excluded Party. Public hosting alone is not a breach. Independent users may choose their own tools for their own non-Anthropic purposes.",
+    "- [ ] Section 2(c): do not sublicense, transfer, sell or knowingly provide the work or covered derivatives to an Excluded Party. Public hosting alone is not a breach. Independent users may choose their own tools for their own non-Anthropic purposes.");
+  lines.push(
     "- [ ] Review service terms and retention settings. Independent use grants Anthropic, PBC and its affiliates no rights to retain, train on, evaluate, distill or otherwise use the work.",
     "- [ ] EU DSM Art. 4(3) TDM opt-out: " + (exposures.length
-      ? "MITNC-1.0 reserves rights against Excluded Parties. Confirm the reservation in the exact release and preserve applicable machine-readable notices."
+      ? "Confirm the reservation against Excluded Parties in the exact release and preserve applicable machine-readable notices."
       : "not established by this scan. Review other rights reservations separately."));
   return lines.join("\n");
 }

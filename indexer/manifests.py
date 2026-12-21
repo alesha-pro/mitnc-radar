@@ -23,18 +23,45 @@ class Manifest:
     vscode: str = ""
 
 
-def verified(body):
+MITNC = "LicenseRef-MITNC-1.0"
+APACHE_NC = "LicenseRef-Apache-2.0-NC"
+
+
+def license_id(body):
     # Exclude mentions in license lists and unrelated copies of plain MIT.
-    return bool(
+    if (
+        re.search(
+            r"(?im)^[ \t#]*Apache 2\.0(?:-NC License| \+ NO CLAUDE License \(Apache-2\.0-NC\))\s*$",
+            body,
+        )
+        and re.search(r"(?im)^\s*SPDX-License-Identifier:\s*LicenseRef-Apache-2\.0-NC\s*$", body)
+        and re.search(
+            r"\b10\.\s+NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS", body, re.IGNORECASE
+        )
+        and re.search(r"\bAnthropic,?\s+PBC\b", body, re.IGNORECASE)
+        and re.search(r"\bExcluded Part(?:y|ies)\b", body, re.IGNORECASE)
+    ):
+        return APACHE_NC
+    if (
         re.search(r"\bMITNC-1\.0\b(?!\.\d)", body, re.I)
         and re.search(r"MIT\s*\+\s*NO\s+CLAUDE", body, re.I)
         and re.search(r"\bAnthropic,?\s+PBC\b", body, re.I)
         and re.search(r"permission is hereby granted", body, re.I)
-    )
+    ):
+        return MITNC
+    return None
 
 
-def drift(license):
+def verified(body):
+    return license_id(body) is not None
+
+
+def drift(license, upstream=MITNC):
     s = license.strip().lower()
+    if re.fullmatch(r"(?:licenseref-)?apache[ -]2\.0-nc(?: license)?", s):
+        return upstream != APACHE_NC
+    if re.fullmatch(r"(?:licenseref-)?mitnc-1\.0|mit \+ no claude", s):
+        return upstream != MITNC
     if not s or "mitnc" in s or "no claude" in s or "licenseref-" in s:
         return False
     if s in {
@@ -168,7 +195,7 @@ def parse(path, text):
         m = Manifest("pypi")
         python_deps(m.direct, text.splitlines())
     elif path in ("pyproject.toml", "Cargo.toml", "Cargo.lock", "poetry.lock", "uv.lock"):
-        d = tomllib.loads(text)
+        d = tomllib.loads(text.removeprefix("\ufeff"))
         if path.endswith(".lock"):
             m = Manifest("cargo" if path == "Cargo.lock" else "pypi")
             for p in d.get("package", []):
@@ -240,20 +267,24 @@ def manifests(row):
 
 
 def repository(row):
-    file = next((n for n, s in row["files"].items() if LICENSE.fullmatch(n) and verified(s)), None)
-    if not file:
+    for file, body in row["files"].items():
+        if LICENSE.fullmatch(file) and (identifier := license_id(body)):
+            break
+    else:
         return None
+    family = "Apache 2.0-NC" if identifier == APACHE_NC else "MITNC-1.0"
     ms = manifests(row)
     name = row["nameWithOwner"]
     priority = sorted(
-        ms, key=lambda f: (not drift(ms[f].license), not ms[f].license, MANIFESTS.index(f))
+        ms,
+        key=lambda f: (not drift(ms[f].license, identifier), not ms[f].license, MANIFESTS.index(f)),
     )
     path = priority[0] if priority else ""
     declared = ms[path].license if path else ""
     reason = " | ".join(
-        f"{file} is MITNC-1.0 but {n} declares {ms[n].license}"
+        f"{file} is {family} but {n} declares {ms[n].license}"
         for n in priority
-        if drift(ms[n].license)
+        if drift(ms[n].license, identifier)
     )
     return dict(
         full_name=name,
@@ -269,9 +300,10 @@ def repository(row):
         created_at=row["createdAt"],
         pushed_at=row["pushedAt"],
         github_detected_license=(row["licenseInfo"] or {}).get("spdxId"),
-        mitnc_verified=True,
+        license_id=identifier,
+        mitnc_verified=identifier == MITNC,
         mitnc_file=file,
-        mitnc_version="MITNC-1.0",
+        mitnc_version=family,
         manifest_file=path,
         manifest_license_declared=declared,
         license_drift=bool(reason),

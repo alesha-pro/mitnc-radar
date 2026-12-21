@@ -1,5 +1,6 @@
 import { parse as yaml } from 'yaml'
 import { parse as toml } from 'smol-toml'
+import { APACHE, MITNC } from '../shared/schema'
 
 // The input is untrusted structured data. Narrow containers before traversing.
 type Dict = Record<string, unknown>
@@ -16,20 +17,28 @@ const clean = (v: unknown) =>
     .replace(/^["']|["',]+$/g, '')
 const title = /\bMIT\s*\+\s*NO\s+CLAUDE\b/i
 const identifier = /(?:^|[^a-z0-9.-])(?:licenseref-)?mitnc-1\.0(?![a-z0-9-]|\.[a-z0-9])/i
-export function detectMITNC(input: string) {
+const apache = /(?:^|[^a-z0-9._-])(?:licenseref-)?apache[ -]2\.0-nc(?![a-z0-9_-]|\.[a-z0-9])/i
+export function identify(input: string) {
   const t = input
     .normalize('NFKC')
     .replace(/[\u2010-\u2015\u2212]/g, '-')
     .replace(/\s+/g, ' ')
     .trim()
-  return (
+  // Apache 2.0-NC credits MITNC in its preamble. Check its specific markers first.
+  if (apache.test(t) || (/\b10\. no claude exclusion and reservation of rights\b/i.test(t) &&
+    /\banthropic,? pbc\b/i.test(t) && /\bexcluded party\b/i.test(t))) return APACHE
+  if (
     identifier.test(t) ||
     title.test(t) ||
     /\bno claude exclusion\b/i.test(t) ||
     (/\bexcluded part(?:y|ies)\b/i.test(t) &&
       /\banthropic,? pbc\b/i.test(t) &&
       /\b(no license|excluded uses|reservation of rights|no rights)\b/i.test(t))
-  )
+  ) return MITNC
+  return ''
+}
+export function detectMITNC(input: string) {
+  return identify(input) === MITNC
 }
 
 export type Entry = {
@@ -86,7 +95,7 @@ function npmManifest(data: Dict) {
     add(inv, 'npm', alias ? npmName(alias) : name, spec, true, name, [], '', str(spec))
   }
   const license = str(data.license) || str(obj(data.license).type)
-  if (detectMITNC(license))
+  if (identify(license))
     add(inv, 'npm', str(data.name) || 'Root manifest', data.version, true, '.', [], license)
   return inv
 }
@@ -128,7 +137,7 @@ function npmLock(data: Dict) {
       str(p.resolved),
     )
   }
-  if (detectMITNC(str(root.license)))
+  if (identify(str(root.license)))
     add(inv, 'npm', str(root.name) || 'Root manifest', root.version, true, '.', [], str(root.license))
   inv.roots.push(...roots.filter(Boolean))
   return inv
@@ -148,6 +157,7 @@ function purl(input: string) {
       .replace(/^golang$/, 'go')
       .replace(/^crates\.io$/, 'cargo'),
     name,
+    version: match[2].match(/@([^/]+)$/)?.[1],
   }
 }
 function sbom(data: Dict, spdx: boolean) {
@@ -177,6 +187,16 @@ function sbom(data: Dict, spdx: boolean) {
     }
   }
   const list = arr(spdx ? data.packages : data.components).map(obj)
+  const extracted = new Map<string, string>()
+  if (spdx) {
+    for (const item of arr(data.hasExtractedLicensingInfos).map(obj)) {
+      const id = identify(str(item.extractedText)) || identify(str(item.name))
+      if (id && str(item.licenseId)) extracted.set(str(item.licenseId), id)
+    }
+  } else {
+    const root = obj(obj(data.metadata).component)
+    if (root.name && root.licenses) list.push(root)
+  }
   if (!list.length) throw new Error('No package or component inventory found in the SBOM.')
   for (let i = 0; i < list.length; i++) {
     const c = list[i]
@@ -196,8 +216,9 @@ function sbom(data: Dict, spdx: boolean) {
     const license = spdx
       ? [
           ...new Set(
-            [c.licenseDeclared, c.licenseConcluded]
+            [c.licenseDeclared, c.licenseConcluded, ...arr(c.licenseInfoFromFiles)]
               .map(str)
+              .map((s) => s.replace(/LicenseRef-[\w.-]+/g, (ref) => extracted.get(ref) || ref))
               .filter((s) => s !== 'NOASSERTION' && s !== 'NONE'),
           ),
         ]
@@ -214,12 +235,12 @@ function sbom(data: Dict, spdx: boolean) {
           .map(obj)
           .find((x) => x.type === 'vcs')?.url,
       )
-    if (!roots.has(id) || detectMITNC(license))
+    if (!roots.has(id) || identify(license))
       add(
         inv,
         spec?.ecosystem || 'unknown',
         name,
-        c.version || c.versionInfo,
+        c.version || c.versionInfo || spec?.version,
         roots.has(id),
         id,
         links.get(id),
@@ -405,7 +426,7 @@ function tomlFile(text: string, filename: string) {
     }
   }
   const manifest = obj(cargo ? data.package : data.project)
-  if (detectMITNC(str(manifest.license)))
+  if (identify(str(manifest.license)))
     add(
       inv,
       ecosystem,
@@ -452,10 +473,10 @@ export function parseFile(input: string, filename = ''): Inventory {
       text,
     ) &&
       !/^[{[]/.test(text)) ||
-    (!/^[{[]/.test(text) && (detectMITNC(text.split('\n')[0]) || /\bno claude exclusion\b/i.test(text)))
+    (!/^[{[]/.test(text) && (identify(text.split('\n')[0]) || /\bno claude exclusion\b/i.test(text)))
   ) {
     const inv = inventory('LICENSE')
-    add(inv, 'text', 'License text', '', true, '.', [], detectMITNC(text) ? 'LicenseRef-MITNC-1.0' : '')
+    add(inv, 'text', 'License text', '', true, '.', [], identify(text))
     return inv
   }
   let result: Inventory

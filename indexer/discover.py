@@ -1,9 +1,10 @@
+import hashlib
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote
 
-from transport import GH
+from transport import GH, ROOT
 
 SLUG = r"[\w.-]+/[\w.-]+"
 REPO_LINK = re.compile(r"(?<![\w.-])github\.com[/:](" + SLUG + r")", re.I)
@@ -64,21 +65,23 @@ def collect(c):
         for name in ("LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING")
     ]
     terms += [
+        '"LicenseRef-Apache-2.0-NC"',
+        '"Apache 2.0-NC License" filename:LICENSE',
         '"LicenseRef-MITNC-1.0"',
         '"NO CLAUDE EXCLUSION"',
         '"Anthropic, PBC" "MIT + NO CLAUDE"',
     ]
     with ThreadPoolExecutor(2) as pool:
-        code = pool.submit(search, c, "code", terms, [10, 3, 2, 1, 1, 1, 1])
+        code = pool.submit(search, c, "code", terms, [10, 3, 2, 1, 3, 3, 1, 1, 1])
         repos = pool.submit(
             search,
             c,
             "repositories",
             [
                 t + " in:name,description,readme,topics"
-                for t in ("MITNC", '"MITNC-1.0"', '"no-claude"')
+                for t in ("MITNC", '"MITNC-1.0"', '"no-claude"', '"Apache 2.0-NC"', "apachenc")
             ],
-            [7, 3, 2],
+            [7, 3, 2, 3, 2],
         )
         seeds = {}
         base = GH + "/repos/manuelpaulo/awesome-mitnc/contents/"
@@ -106,12 +109,18 @@ def collect(c):
             )
             or {}
         )
-        for item in npm.get("objects", []):
+        npm_items = list(npm.get("objects", []))
+        extra = c.request(
+            "https://registry.npmjs.org/-/v1/search", params={"text": "apachenc", "size": 250}
+        )
+        npm_items.extend((extra or {}).get("objects", []))
+        for item in npm_items:
             extras.update(links(item["package"].get("links")))
         sr, rc = repos.result()
         sc, cc = code.result()
     slugs = [
         "the-shop/mitnc",
+        "try-works/apachenc",
         "alesha-pro/llm.asm",
         "xvirobotics/metabot",
         *seeds,
@@ -119,9 +128,13 @@ def collect(c):
         *sorted(extras),
         *sc,
     ]
+    # Keep previously verified repositories in scope as capped search pages move.
+    snapshot = ROOT.parent / "data" / "snapshot.json"
+    if snapshot.exists():
+        slugs.extend(r["full_name"] for r in json.loads(snapshot.read_text())["repos"])
     unique = {s.lower(): s for s in slugs if re.fullmatch(SLUG, s) and ".." not in s}
     print("Candidates", len(unique), "repo search", rc, "code search", cc, flush=True)
-    return list(unique.values()), rc, cc, npm.get("objects", [])
+    return list(unique.values()), rc, cc, npm_items
 
 
 def org(c):
@@ -143,10 +156,12 @@ def chunks(items, n):
         yield items[i : i + n]
 
 
-def read_batch(c, slugs, audit):
+def read_batch(c, slugs, audit, rest=None):
     fields = """nameWithOwner isPrivate description stargazerCount forkCount primaryLanguage{name}
     licenseInfo{spdxId} createdAt pushedAt defaultBranchRef{target{oid}}
     root:object(expression:"HEAD:"){... on Tree{entries{name type}}}"""
+    if rest:
+        fields = fields.split("root:")[0]
     q = " ".join(
         f"r{i}:repository(owner:{json.dumps(s.split('/')[0])},name:{json.dumps(s.split('/')[1])}){{{fields}}}"
         for i, s in enumerate(slugs)
@@ -154,7 +169,9 @@ def read_batch(c, slugs, audit):
     data = c.graphql("{" + q + "}")
     if not data and len(slugs) > 1:
         return [
-            row for b in chunks(slugs, (len(slugs) + 1) // 2) for row in read_batch(c, b, audit)
+            row
+            for b in chunks(slugs, (len(slugs) + 1) // 2)
+            for row in read_batch(c, b, audit, rest)
         ]
     rows = []
     files = []
@@ -164,11 +181,11 @@ def read_batch(c, slugs, audit):
             if audit:
                 raise RuntimeError("Missing org metadata " + s)
             continue
-        tree = r.pop("root") or {}
+        sha = ((r.get("defaultBranchRef") or {}).get("target") or {}).get("oid")
+        tree = rest.tree(r["nameWithOwner"], sha) if rest and sha else r.pop("root", None) or {}
         if audit and r["defaultBranchRef"] and "entries" not in tree:
             raise RuntimeError("Cannot enumerate org tree " + s)
         names = [e["name"] for e in tree.get("entries", []) if e["type"] == "blob"]
-        sha = ((r.get("defaultBranchRef") or {}).get("target") or {}).get("oid")
         if audit:
             wanted = [f for f in AUDIT if f in names]
         else:
@@ -183,7 +200,10 @@ def read_batch(c, slugs, audit):
         r["files"] = {}
         rows.append(r)
         for name in wanted:
-            files.append((r, name, sha))
+            if rest:
+                rest.read(r, name, sha, tree)
+            else:
+                files.append((r, name, sha))
     for batch in chunks(files, 12 if audit else 45):
         read_files(c, batch)
     if audit and any(name not in r["files"] for r, name, _ in files):
@@ -218,11 +238,79 @@ def read_files(c, batch):
             r["files"][name] = body
 
 
+class RestFiles:
+    """Read public trees and blobs by immutable ref when GraphQL only serves metadata."""
+
+    def __init__(self, client):
+        self.client = client
+        self.trees = {}
+        self.blobs = {}
+        evidence = ROOT / "evidence.json"
+        self.sources = json.loads(evidence.read_text())["sources"] if evidence.exists() else {}
+        for path in client.cache.iterdir():
+            if len(path.name) != 64:
+                continue
+            _, response = json.loads(path.read_bytes())
+            if isinstance(response, str):
+                # Raw REST text can already be cached for an identical blob
+                # in another repository, including after an interrupted run.
+                self.remember(response)
+                continue
+            if not isinstance(response, dict) or not isinstance(response.get("data"), dict):
+                continue
+            for row in response["data"].values():
+                if not isinstance(row, dict):
+                    continue
+                if row.get("root") and row.get("defaultBranchRef"):
+                    sha = row["defaultBranchRef"]["target"]["oid"]
+                    self.trees[row["nameWithOwner"], sha] = row["root"]
+                blob = row.get("file") or {}
+                text = blob.get("text") if isinstance(blob, dict) else None
+                if isinstance(text, str) and not blob.get("isTruncated"):
+                    self.remember(text)
+
+    def remember(self, text):
+        raw = text.encode()
+        self.blobs[hashlib.sha256(raw).hexdigest()] = text
+        self.blobs[hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()] = text
+
+    def tree(self, repo, sha):
+        old = self.sources.get(repo, {})
+        cached = self.trees.get((repo, sha))
+        if cached:
+            hashes = old["sha256"] if old.get("commit") == sha else {}
+            return {"entries": cached["entries"], "hashes": hashes}
+        result = self.client.gh(f"repos/{repo}/git/trees/{sha}")
+        if not result or result.get("truncated"):
+            raise RuntimeError("Incomplete root tree " + repo)
+        return {
+            "entries": [{"name": e["path"], "type": e["type"]} for e in result["tree"]],
+            "hashes": {e["path"]: e["sha"] for e in result["tree"]},
+        }
+
+    def read(self, row, name, sha, tree):
+        repo = row["nameWithOwner"]
+        digest = tree["hashes"].get(name)
+        text = self.blobs.get(digest)
+        if text is None:
+            text = self.client.request(
+                f"{GH}/repos/{repo}/contents/{quote(name)}", params={"ref": sha}, raw=True
+            )
+            if text is None:
+                raise RuntimeError(f"Missing blob {repo}/{name}")
+            self.remember(text)
+        row["files"][name] = text
+
+
 def scan(c, slugs, audit=False):
     rows = {}
-    for i, b in enumerate(chunks(slugs, 20 if not audit else 10)):
-        for row in read_batch(c, b, audit):
-            rows[row["nameWithOwner"].lower()] = row
-        if i % 5 == 0:
-            print("Audit" if audit else "Discovery", b[-1], len(rows), flush=True)
+    rest = RestFiles(c) if c.use_gh else None
+    batches = list(chunks(slugs, 10 if audit else 20))
+    # The client enforces a shared request interval even for concurrent REST reads.
+    with ThreadPoolExecutor(16 if rest else 1) as pool:
+        for i, batch in enumerate(pool.map(lambda b: read_batch(c, b, audit, rest), batches)):
+            for row in batch:
+                rows[row["nameWithOwner"].lower()] = row
+            if i % 5 == 0:
+                print("Audit" if audit else "Discovery", batches[i][-1], len(rows), flush=True)
     return list(rows.values())

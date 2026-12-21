@@ -1,5 +1,10 @@
 export type Feed = { generated_at: string; sample?: boolean }
 
+export const MITNC = 'LicenseRef-MITNC-1.0'
+export const APACHE = 'LicenseRef-Apache-2.0-NC'
+export const licenseLabel = (id: string) =>
+  id === APACHE ? 'Apache 2.0-NC' : id === MITNC ? 'MITNC-1.0' : id
+
 export interface Repo {
   full_name: string
   url: string
@@ -10,6 +15,7 @@ export interface Repo {
   created_at: string
   pushed_at: string
   github_detected_license: string | null
+  license_id?: string
   mitnc_verified: boolean
   mitnc_file: string
   mitnc_version: string
