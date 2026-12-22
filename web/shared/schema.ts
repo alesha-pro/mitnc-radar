@@ -2,8 +2,14 @@ export type Feed = { generated_at: string; sample?: boolean }
 
 export const MITNC = 'LicenseRef-MITNC-1.0'
 export const APACHE = 'LicenseRef-Apache-2.0-NC'
-export const licenseLabel = (id: string) =>
-  id === APACHE ? 'Apache 2.0-NC' : id === MITNC ? 'MITNC-1.0' : id
+export const VNAC = 'LicenseRef-VNAC-1.2'
+const labels = new Map([
+  [MITNC, 'MITNC-1.0'],
+  [APACHE, 'Apache 2.0-NC'],
+  [VNAC, 'VNAC-1.2'],
+])
+export const licenseIds = [...labels.keys()]
+export const licenseLabel = (id: string) => labels.get(id) || id
 
 export interface Repo {
   full_name: string

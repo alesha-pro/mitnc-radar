@@ -1,6 +1,6 @@
 # mitnc-audit
 
-Find `LicenseRef-MITNC-1.0` and [`LicenseRef-Apache-2.0-NC`](https://github.com/try-works/apachenc/blob/main/LICENSE) in dependency graphs, local licenses and software bills of materials. Neither is the standard MIT or Apache-2.0 grant. No package manager, install script or repository code is executed by the scan.
+Find `LicenseRef-MITNC-1.0`, [`LicenseRef-Apache-2.0-NC`](https://github.com/try-works/apachenc/blob/main/LICENSE) and [`LicenseRef-VNAC-1.2`](https://github.com/d2e2f2/vnac-license/blob/main/LICENSE) in dependency graphs, local licenses and software bills of materials. These custom licenses differ from standard MIT and Apache-2.0. No package manager, install script or repository code is executed by the scan.
 
 ## Run locally
 
@@ -22,6 +22,7 @@ The npm binary is `mitnc-audit`. Once installed, use `npx mitnc-audit [path]` or
 
 - JavaScript: package.json, package-lock v2/v3 (including scoped, nested and hoisted installations), pnpm-lock.yaml, classic Yarn and Berry. Python: pyproject.toml, requirements.txt, uv.lock, poetry.lock and distribution metadata. Rust: Cargo.toml and Cargo.lock. Go: go.mod and go.sum.
 - License, COPYING and NOTICE variants are checked throughout ordinary source and vendor directories. Source files are checked for explicit SPDX comment headers, not prose. Symlink entries and installed trees are skipped by default. Opt in with `--scan-node-modules` and `--scan-venv`. The latter includes venv and site-packages.
+- VNAC detection accepts `VNAC-1.2`, `LicenseRef-VNAC-1.2` and the canonical heading `Viral No-Anthropic & No-Claude License (VNAC-1.2)`. Other versions and general mentions of Claude do not establish a VNAC-1.2 match.
 - CycloneDX JSON (`bom.json` and `*.cdx.json`) and SPDX 2.x JSON (`*.spdx.json`) are discovered automatically. Use `--sbom FILE` to isolate one document of any filename. Combine it with installed-tree flags to use same-ecosystem, same-version license evidence from the target directory.
 - `--index` accepts a snapshot path or trusted HTTP(S) URL. No network access is required otherwise. A checkout uses the repository's data/snapshot.json if present; packaged installations fall back to data/fallback-index.json. The fallback is limited, not a registry mirror. Maintainers can run `npm run refresh-index` against a verified repository snapshot before packaging.
 - Matches use ecosystem and normalized package name, or a verified repository. A known version mismatch does not match the indexed release. Unpinned package or repository matches are labeled version unverified. A declaration in the scanned input overrides the index-only drift flag. Review the actual distribution before accepting a correction. No registry resolution or platform-specific build is performed.
@@ -51,4 +52,4 @@ The root composite action accepts `path`, `index-path`, `sbom-file`, `fail-on`, 
 
 Use the example in .github/workflows/mitnc-audit-example.yml. Pin the action to a reviewed commit for use outside this repository. Code scanning requires security-events write permission and a repository with code scanning enabled. PR comments require pull-requests write permission and a pull_request event. Both options are off by default. Do not grant write access to untrusted fork code.
 
-See LICENSE for the governing terms. Independent third-party users may choose their own tools for their own non-Anthropic purposes under Section 2(c). The report is evidence for review, not a legal opinion.
+The auditor's own MITNC-1.0 [LICENSE](LICENSE) allows independent users to choose tools for their own non-Anthropic purposes under Section 2(c). VNAC-1.2 Section 4 restricts processing covered material with Claude and Anthropic coding agents even in private use. The report is evidence for review, not a legal opinion.

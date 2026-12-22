@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from manifests import VNAC
 from outputs import clean, validate
 from transport import ROOT
 
@@ -40,6 +41,16 @@ def test_legacy_mitnc_records_are_readable():
         if repo["mitnc_verified"]:
             repo.pop("license_id", None)
     validate(snapshot, graph)
+
+
+def test_vnac_verification():
+    snapshot, graph = read_feeds()
+    repo = next(r for r in snapshot["repos"] if not r["packages"])
+    repo.update(license_id=VNAC, mitnc_version="VNAC-1.2", mitnc_verified=False)
+    validate(snapshot, graph)
+    repo["mitnc_verified"] = True
+    with pytest.raises(ValueError, match="Invalid verification"):
+        validate(snapshot, graph)
 
 
 def test_upstream_family_must_match_package():

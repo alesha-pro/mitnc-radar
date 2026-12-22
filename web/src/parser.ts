@@ -1,6 +1,6 @@
 import { parse as yaml } from 'yaml'
 import { parse as toml } from 'smol-toml'
-import { APACHE, MITNC } from '../shared/schema'
+import { APACHE, MITNC, VNAC } from '../shared/schema'
 
 // The input is untrusted structured data. Narrow containers before traversing.
 type Dict = Record<string, unknown>
@@ -18,12 +18,26 @@ const clean = (v: unknown) =>
 const title = /\bMIT\s*\+\s*NO\s+CLAUDE\b/i
 const identifier = /(?:^|[^a-z0-9.-])(?:licenseref-)?mitnc-1\.0(?![a-z0-9-]|\.[a-z0-9])/i
 const apache = /(?:^|[^a-z0-9._-])(?:licenseref-)?apache[ -]2\.0-nc(?![a-z0-9_-]|\.[a-z0-9])/i
-export function identify(input: string) {
-  const t = input
+const vnacTitle = /^(?:#{1,6} )?viral no-anthropic & no-claude license \(vnac-1\.2\)$/i
+const vnacId = /^(?:licenseref-)?vnac-1\.2$/i
+function normalize(input: string) {
+  return input
     .normalize('NFKC')
     .replace(/[\u2010-\u2015\u2212]/g, '-')
     .replace(/\s+/g, ' ')
     .trim()
+}
+export function identify(input: string) {
+  const t = normalize(input)
+  // The VNAC template has a versioned heading but no SPDX header.
+  if (/vnac-1\.2/i.test(t)) {
+    const first = input.trimStart().split(/\r?\n/, 1)[0]
+    if (vnacTitle.test(normalize(first))) return VNAC
+    const header = input.match(/^[ \t]*SPDX-License-Identifier:[ \t]*(.+)$/im)?.[1]
+    const expression = (header ?? input).trimEnd().replace(/\*\/$/, '').replace(/[()]/g, ' ')
+    const ids = normalize(expression).split(/ (?:AND|OR|WITH) /)
+    if (ids.some(id => vnacId.test(id)) && ids.every(id => /^[a-z0-9.:+-]+$/i.test(id))) return VNAC
+  }
   // Apache 2.0-NC credits MITNC in its preamble. Check its specific markers first.
   if (apache.test(t) || (/\b10\. no claude exclusion and reservation of rights\b/i.test(t) &&
     /\banthropic,? pbc\b/i.test(t) && /\bexcluded party\b/i.test(t))) return APACHE
@@ -47,6 +61,7 @@ export type Entry = {
   ecosystem: string
   version: string
   license: string
+  licenseId: string
   deps: string[]
   repo: string
   indirect?: boolean
@@ -65,13 +80,14 @@ function add(
   deps: string[] = [],
   license = '',
   source = '',
+  licenseId = identify(license),
 ) {
   if (!name) return
   const repo =
     source.match(/(?:\bgithub\.com[/:]|^github:)([\w.-]+\/[\w.-]+)/i)?.[1].replace(/\.git$/, '') || ''
   // Do not carry private registry URLs or source credentials into downloaded briefs.
   const display = /:|\/\//.test(str(version)) ? 'Source reference' : str(version)
-  inv.entries.push({ id, name, ecosystem, version: display, deps, license, repo })
+  inv.entries.push({ id, name, ecosystem, version: display, deps, license, licenseId, repo })
   if (direct) inv.roots.push(id)
 }
 function requireName(text: string) {
@@ -213,7 +229,7 @@ function sbom(data: Dict, spdx: boolean) {
     if (!spec?.name && !str(c.name))
       throw new Error('An SBOM component has no name or valid package URL.')
     const name = spec?.name || (str(c.group).startsWith('@') ? str(c.group) + '/' : '') + str(c.name)
-    const license = spdx
+    const licenses = spdx
       ? [
           ...new Set(
             [c.licenseDeclared, c.licenseConcluded, ...arr(c.licenseInfoFromFiles)]
@@ -222,12 +238,11 @@ function sbom(data: Dict, spdx: boolean) {
               .filter((s) => s !== 'NOASSERTION' && s !== 'NONE'),
           ),
         ]
-          .join(' ')
-          .trim()
       : arr(c.licenses)
           .map(obj)
           .map((x) => str(x.expression) || str(obj(x.license).id) || str(obj(x.license).name))
-          .join(' ')
+    // Separate declarations need not form a single SPDX expression.
+    const licenseId = licenses.map(identify).find(Boolean) || ''
     const repo =
       str(c.downloadLocation) ||
       str(
@@ -235,7 +250,7 @@ function sbom(data: Dict, spdx: boolean) {
           .map(obj)
           .find((x) => x.type === 'vcs')?.url,
       )
-    if (!roots.has(id) || identify(license))
+    if (!roots.has(id) || licenseId)
       add(
         inv,
         spec?.ecosystem || 'unknown',
@@ -244,8 +259,9 @@ function sbom(data: Dict, spdx: boolean) {
         roots.has(id),
         id,
         links.get(id),
-        license,
+        licenses.join(' ').trim(),
         repo,
+        licenseId,
       )
   }
   if (!roots.size) {

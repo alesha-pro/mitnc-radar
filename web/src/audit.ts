@@ -80,7 +80,7 @@ export function check({
           )
         : index.get(e.ecosystem + ':' + key(e.ecosystem, e.name)) || []
     const knownRepo = repoIndex.get(e.repo.toLowerCase())
-    const explicit = identify(e.license)
+    const explicit = e.licenseId
     if (!matches.length && !knownRepo && !explicit) continue
     const chain = [e.name]
     let id = parent.get(e.id)
@@ -103,7 +103,10 @@ export function check({
       const unique = JSON.stringify([e.id, e.version, p?.repo, p?.ecosystem])
       if (seen.has(unique)) continue
       seen.add(unique)
-      const upstream = identify(p?.actual_license || repo?.license_id || '') || (repo?.mitnc_verified ? MITNC : '')
+      const upstream =
+        identify(p?.actual_license || '') ||
+        identify(repo?.license_id || '') ||
+        (repo?.mitnc_verified ? MITNC : '')
       const licenseId = explicit || upstream
       if (!licenseId) continue
       const conflict = !!upstream && !!e.license && explicit !== upstream && !/^see license in /i.test(e.license)

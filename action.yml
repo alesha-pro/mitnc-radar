@@ -1,5 +1,5 @@
 name: MITNC dependency compliance
-description: Audit manifests, dependency paths and SBOMs for MITNC-1.0, Apache 2.0-NC and license drift.
+description: Audit manifests, dependency paths and SBOMs for MITNC-1.0, Apache 2.0-NC, VNAC-1.2 and license drift.
 inputs:
   path:
     description: Project directory or file, relative to the workspace

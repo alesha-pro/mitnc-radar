@@ -8,7 +8,7 @@ import { spawnSync } from "node:child_process";
 import { parse } from "yaml";
 import { audit, exitCode } from "../dist/resolver.js";
 import { format } from "../dist/formatters/index.js";
-import { APACHE, detectLicense, identify, isMITNC } from "../dist/detector.js";
+import { APACHE, VNAC, detectLicense, identify, isMITNC } from "../dist/detector.js";
 import { npm, python, rust, golang, cdx, spdx, index, negative, ID, project } from "./fixtures/projects.mjs";
 
 function setup(t, files, snapshot) {
@@ -25,6 +25,9 @@ const output = (report, name) => JSON.parse(format(report, name));
 const apacheText = "Apache 2.0-NC License\nSPDX-License-Identifier: " + APACHE +
   "\nThe No Claude exclusion is adapted from MITNC-1.0\n10. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS." +
   '\n(a) "Excluded Party" means: (i) Anthropic, PBC';
+const vnacTitle = "Viral No-Anthropic & No-Claude License (VNAC-1.2)";
+const vnacText = vnacTitle + '\n\n1. Definitions\n"Excluded Entity" means Anthropic, PBC' +
+  "\n3. No Anthropic and no indirect supply\n4. No Claude and no Anthropic coding agents";
 
 for (const [name, version] of [["asynch", "0.4.1"], ["asyncmy", "0.3.0"]]) {
   test(name + "@" + version + ": keep shipped Apache-2.0 and flag upstream MITNC for review", async t => {
@@ -54,7 +57,7 @@ for (const [name, version] of [["asynch", "0.4.1"], ["asyncmy", "0.3.0"]]) {
   });
 }
 
-for (const [license, body] of [[ID, ID], [APACHE, apacheText]]) {
+for (const [license, body] of [[ID, ID], [APACHE, apacheText], [VNAC, vnacText]]) {
   test("confirmed " + license + " overrides MIT and NOASSERTION only at the same release", async t => {
     const opts = setup(t, {
       "bom.json": { ...cdx, components: ["MIT", "NOASSERTION"].map((value, i) => ({
@@ -73,6 +76,12 @@ for (const [license, body] of [[ID, ID], [APACHE, apacheText]]) {
     }
     for (const type of ["table", "json", "sarif", "legal-md"]) assert.ok(format(report, type).includes(license));
     if (license === APACHE) assert.match(format(report, "legal-md"), /Section 10\(c\)/);
+    if (license === VNAC) {
+      const brief = format(report, "legal-md");
+      assert.match(brief, /Claude Code/);
+      assert.match(brief, /combined program/);
+      assert.doesNotMatch(brief, /Independent use|Section 2\(c\)|Section 10\(c\)/);
+    }
   });
 }
 
@@ -93,16 +102,36 @@ test("Apache 2.0-NC takes priority over MITNC credits, not plain Apache or near 
   assert.deepEqual(output(locked, "cyclonedx").components[0].licenses, [{ expression: APACHE }]);
 });
 
-test("Apache upstream Git and registry evidence never relicenses MIT", async t => {
-  const snapshot = { repos: [{ full_name: "try-works/apachenc", license_id: APACHE, mitnc_verified: false }],
-    packages: [{ ecosystem: "npm", name: "helper-lib", version: "2.3.0", actual_license: APACHE }] };
-  const report = await scan(t, { "bom.json": cdx }, snapshot);
-  const pkg = output(report, "cyclonedx").components[1];
-  assert.deepEqual(pkg.licenses, cdx.components[1].licenses);
-  assert.ok(pkg.properties.some(p => p.name === "mitnc:upstream-license" && p.value === APACHE));
-  const git = await scan(t, { "package.json": { dependencies: { demo: "github:try-works/apachenc" } } }, snapshot);
-  assert.equal(git.findings[0].actual, APACHE);
+test("VNAC-1.2 requires a versioned heading or declaration, not a mention", async t => {
+  for (const text of [VNAC, "VNAC-1.2", vnacTitle, vnacText, "\ufeff# " + vnacText,
+    "(MIT OR " + VNAC + ")", "SPDX-License-Identifier: " + VNAC])
+    assert.equal(identify(text), VNAC);
+  for (const text of ["VNAC", VNAC + "0", VNAC + ".1", VNAC + "-extra", "VNAC-1.1",
+    vnacText.replace("1.2", "1.3"), "See also " + vnacTitle, "Not licensed under " + VNAC,
+    "Compare MIT OR " + VNAC, "https://example.org/VNAC-1.2"])
+    assert.equal(identify(text), undefined);
+  const report = await scan(t, { "README.md": vnacText, "notes.js": 'const example = "' + VNAC + '";',
+    "file.c": "/* SPDX-License-Identifier: " + VNAC + " */", "package.json": { name: "app", license: "MIT" } });
+  assert.deepEqual(report.findings.map(f => [f.file, f.actual]), [["file.c", VNAC]]);
+  const doc = { spdxVersion: "SPDX-2.3", packages: [{ name: "sample", SPDXID: "SPDXRef-lib",
+    licenseConcluded: "LicenseRef-local" }],
+    hasExtractedLicensingInfos: [{ licenseId: "LicenseRef-local", extractedText: vnacText }] };
+  const result = await scan(t, { "lib.spdx.json": doc });
+  assert.deepEqual(output(result, "cyclonedx").components[0].licenses, [{ expression: VNAC }]);
 });
+
+for (const [repo, license] of [["try-works/apachenc", APACHE], ["d2e2f2/vnac-license", VNAC]]) {
+  test(license + " upstream Git and registry evidence never relicenses MIT", async t => {
+    const snapshot = { repos: [{ full_name: repo, license_id: license, mitnc_verified: false }],
+      packages: [{ ecosystem: "npm", name: "helper-lib", version: "2.3.0", actual_license: license }] };
+    const report = await scan(t, { "bom.json": cdx }, snapshot);
+    const pkg = output(report, "cyclonedx").components[1];
+    assert.deepEqual(pkg.licenses, cdx.components[1].licenses);
+    assert.ok(pkg.properties.some(p => p.name === "mitnc:upstream-license" && p.value === license));
+    const git = await scan(t, { "package.json": { dependencies: { demo: "github:" + repo } } }, snapshot);
+    assert.equal(git.findings[0].actual, license);
+  });
+}
 
 test("an explicit MITNC release stays MITNC when upstream switches to Apache 2.0-NC", async t => {
   const snapshot = { packages: [{ ecosystem: "npm", name: "helper-lib", version: "2.3.0",

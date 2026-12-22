@@ -163,7 +163,7 @@ function Overview({ snapshot, audit }: { snapshot: Snapshot; audit: Feeds['audit
         <div>
           <h1>MITNC Supply-Chain Radar</h1>
           <div className="position">
-            MITNC-1.0 and Apache 2.0-NC.{' '}
+            MITNC-1.0, Apache 2.0-NC and VNAC-1.2.{' '}
             <button className="link" onClick={() => jump('policy')}>
               License terms <ArrowUpRight size={13} />
             </button>

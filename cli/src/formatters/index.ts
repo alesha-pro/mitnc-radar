@@ -1,4 +1,4 @@
-import { APACHE, ID } from "../detector.js";
+import { APACHE, ID, VNAC } from "../detector.js";
 import type { Finding, Report } from "../model.js";
 import { cyclonedx } from "./cyclonedx.js";
 import { sarif } from "./sarif.js";
@@ -14,7 +14,7 @@ const summary = ({ summary: s }: Report) => "CRITICAL " + s.CRITICAL + "  |  HIG
 function table(report: Report) {
   const line = summary(report);
   const border = "+" + "-".repeat(line.length + 2) + "+";
-  const lines = ["mitnc-audit | MITNC-1.0 + Apache 2.0-NC", border, "| " + line + " |", border,
+  const lines = ["mitnc-audit | MITNC-1.0 + Apache 2.0-NC + VNAC-1.2", border, "| " + line + " |", border,
     "Index: " + clean(report.index.source) + " (" + report.index.packages + " packages)"];
   for (const f of report.findings) {
     lines.push("", f.severity.padEnd(9) + clean(label(f)) + "  [" + f.scope + "]",
@@ -28,13 +28,13 @@ function table(report: Report) {
   }
   lines.push("", report.findings.length
     ? "Verify the pinned release and retain its notices before changing an SBOM."
-    : "No MITNC-1.0 or Apache 2.0-NC evidence found in the scanned inputs.");
+    : "No MITNC-1.0, Apache 2.0-NC or VNAC-1.2 evidence found in the scanned inputs.");
   for (const note of report.notes) lines.push("Note: " + note);
   return lines.join("\n");
 }
 
 function legal(report: Report) {
-  const lines = ["# MITNC-1.0 and Apache 2.0-NC compliance brief", "", summary(report), "",
+  const lines = ["# MITNC-1.0, Apache 2.0-NC and VNAC-1.2 compliance brief", "", summary(report), "",
     "Index: " + code(report.index.source) + (report.index.generated_at ? " as of " + code(report.index.generated_at) : "") +
     ". Findings describe license evidence, not a conclusion of breach.", ""];
   const drift = report.findings.filter(f => f.severity === "WARN");
@@ -61,11 +61,16 @@ function legal(report: Report) {
   if (exposures.some(f => f.actual === ID)) lines.push(
     "- [ ] Section 1: preserve copyright, permission notice and Section 2 in copies or substantial portions. Keep redistributions, sublicenses and derivatives, including derived datasets, weights and benchmarks, subject to Section 2.",
     "- [ ] Section 2(a)-(b): check recipients and processing against the Excluded Party definition, including Anthropic, PBC, its affiliates and parties acting on their behalf.",
-    "- [ ] Section 2(c): do not sublicense, transfer, sell or knowingly provide the work or covered derivatives to an Excluded Party. Public hosting alone is not a breach. Independent users may choose their own tools for their own non-Anthropic purposes.");
+    "- [ ] MITNC-1.0 Section 2(c): do not sublicense, transfer, sell or knowingly provide the work or covered derivatives to an Excluded Party. Public hosting alone is not a breach. Independent users may choose their own tools for their own non-Anthropic purposes.");
+  if (exposures.some(f => f.actual === ID || f.actual === APACHE)) lines.push(
+    "- [ ] Review service terms and retention settings for MITNC-1.0 and Apache 2.0-NC. Independent use grants Anthropic, PBC and its affiliates no rights to retain, train on, evaluate, distill or otherwise use the work.");
+  if (exposures.some(f => f.actual === VNAC)) lines.push(
+    "- [ ] Under VNAC-1.2 Section 3, check for knowing supply of Covered Works or Covered AI Materials to Excluded Entities, including through intermediaries.",
+    "- [ ] Under VNAC-1.2 Section 4, keep covered material out of Prohibited Models and Anthropic coding agents even in private use. Check background indexing, routing, fallbacks and Claude Code even with a different model.",
+    "- [ ] Under VNAC-1.2 Section 5, distribute covered material, including a combined program as a whole, under VNAC-1.2. Include the full license, preserve notices, identify changes and authors, and check third-party terms.");
   lines.push(
-    "- [ ] Review service terms and retention settings. Independent use grants Anthropic, PBC and its affiliates no rights to retain, train on, evaluate, distill or otherwise use the work.",
     "- [ ] EU DSM Art. 4(3) TDM opt-out: " + (exposures.length
-      ? "Confirm the reservation against Excluded Parties in the exact release and preserve applicable machine-readable notices."
+      ? "Confirm the reservation in the exact release and preserve applicable machine-readable notices."
       : "not established by this scan. Review other rights reservations separately."));
   return lines.join("\n");
 }

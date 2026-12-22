@@ -21,7 +21,7 @@ import { licenseLabel } from '../shared/schema'
 function brief(report: Report, snapshot: Snapshot) {
   const escape = (s: string) => s.replace(/[\r\n]/g, ' ').replace(/[\\<>\[\]*_~|#\x60]/g, '\\$&')
   const md = [
-    '# MITNC-1.0 and Apache 2.0-NC compliance brief',
+    '# MITNC-1.0, Apache 2.0-NC and VNAC-1.2 compliance brief',
     '',
     report.demo || snapshot.sample
       ? 'Sample data only. Not evidence of actual exposure.'
@@ -53,8 +53,8 @@ function brief(report: Report, snapshot: Snapshot) {
     '## Review steps',
     '',
     '1. Verify LICENSE and notices in the exact artifact. An index match alone does not prove release coverage.',
-    '2. Check MITNC-1.0 Sections 1 and 2 or Apache 2.0-NC Sections 4 and 10 for notices and redistribution terms.',
-    '3. Review the Anthropic, PBC exclusion and independent use under Section 2(c) or Section 10(c), respectively.',
+    '2. For MITNC-1.0 (Sections 1 and 2) or Apache 2.0-NC (Sections 4 and 10), check notices, redistribution and the Anthropic exclusion. Review independent use under Sections 2(c) and 10(c), respectively.',
+    '3. For VNAC-1.2 (Sections 3–5), check the Anthropic exclusion and distribution terms for combined programs. Even independent users may not have Claude or Anthropic coding agents process covered material.',
     '',
     ...report.notes,
     '',
@@ -140,7 +140,7 @@ function Results({
         </div>
       ) : (
         <p>
-          No MITNC-1.0 or Apache 2.0-NC match in this input. This does not certify compliance.
+          No MITNC-1.0, Apache 2.0-NC or VNAC-1.2 match in this input. This does not certify compliance.
         </p>
       )}
       {report.notes.map((n) => (

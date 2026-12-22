@@ -4,6 +4,7 @@ import configparser
 import json
 import re
 import tomllib
+import unicodedata
 from dataclasses import dataclass, field
 
 from packaging.requirements import InvalidRequirement, Requirement
@@ -25,10 +26,27 @@ class Manifest:
 
 MITNC = "LicenseRef-MITNC-1.0"
 APACHE_NC = "LicenseRef-Apache-2.0-NC"
+VNAC = "LicenseRef-VNAC-1.2"
+VNAC_TITLE = "Viral No-Anthropic & No-Claude License (VNAC-1.2)"
+LICENSE_NAMES = {MITNC: "MITNC-1.0", APACHE_NC: "Apache 2.0-NC", VNAC: "VNAC-1.2"}
+
+
+def normalize_declaration(text):
+    text = unicodedata.normalize("NFKC", text)
+    return " ".join(re.sub(r"[\u2010-\u2015\u2212]", "-", text).lower().split())
 
 
 def license_id(body):
     # Exclude mentions in license lists and unrelated copies of plain MIT.
+    # The VNAC template has no SPDX header. Check the versioned title and operative sections.
+    heading = re.sub(r"^#{1,6}\s+", "", body.lstrip("\ufeff").lstrip().partition("\n")[0])
+    if (
+        normalize_declaration(heading) == VNAC_TITLE.lower()
+        and re.search(r'"Excluded Entity"\s+means\s+Anthropic,?\s+PBC\b', body, re.I)
+        and re.search(r"\b3\.\s+No Anthropic and no indirect supply\b", body, re.I)
+        and re.search(r"\b4\.\s+No Claude and no Anthropic coding agents\b", body, re.I)
+    ):
+        return VNAC
     if (
         re.search(
             r"(?im)^[ \t#]*Apache 2\.0(?:-NC License| \+ NO CLAUDE License \(Apache-2\.0-NC\))\s*$",
@@ -58,11 +76,13 @@ def verified(body):
 
 def drift(license, upstream=MITNC):
     s = license.strip().lower()
+    if normalize_declaration(s) in (VNAC.lower(), LICENSE_NAMES[VNAC].lower(), VNAC_TITLE.lower()):
+        return upstream != VNAC
     if re.fullmatch(r"(?:licenseref-)?apache[ -]2\.0-nc(?: license)?", s):
         return upstream != APACHE_NC
     if re.fullmatch(r"(?:licenseref-)?mitnc-1\.0|mit \+ no claude", s):
         return upstream != MITNC
-    if not s or "mitnc" in s or "no claude" in s or "licenseref-" in s:
+    if not s or "mitnc" in s or "vnac" in s or "no claude" in s or "licenseref-" in s:
         return False
     if s in {
         "unlicensed",
@@ -272,7 +292,7 @@ def repository(row):
             break
     else:
         return None
-    family = "Apache 2.0-NC" if identifier == APACHE_NC else "MITNC-1.0"
+    family = LICENSE_NAMES[identifier]
     ms = manifests(row)
     name = row["nameWithOwner"]
     priority = sorted(

@@ -67,16 +67,23 @@ export function Integration() {
       <div className="policy" id="policy" tabIndex={-1}>
         <Scale size={20} />
         <div>
-          <h3>Independent use: MITNC-1.0 §2(c) and Apache 2.0-NC §10(c)</h3>
+          <h3>Independent use and redistribution</h3>
           <p>
-            A release may ship MIT or Apache-2.0 while upstream now uses MITNC-1.0 or Apache 2.0-NC.
+            A release may ship MIT or Apache-2.0 while upstream now uses MITNC-1.0, Apache 2.0-NC or VNAC-1.2.
             Review the next upgrade or git install separately.
           </p>
           <p>
-            Independent developers may use their chosen tools, including Claude, for their own
-            non-Anthropic purposes. This does not grant Anthropic, PBC or its affiliates rights to
+            Under MITNC-1.0 §2(c) and Apache 2.0-NC §10(c), independent developers may use their chosen
+            tools, including Claude, for their own non-Anthropic purposes. This does not grant
+            Anthropic, PBC or its affiliates rights to
             retain, train on or otherwise use the work. For redistribution, check MITNC Sections 1 and 2
             or Apache 2.0-NC Sections 4 and 10, including applicable NOTICE requirements.
+          </p>
+          <p>
+            VNAC-1.2 Sections 3–5 prohibit sending covered material to Claude or Anthropic coding
+            agents, even for independent or private use. This includes Claude Code running a different
+            model. Review restrictions on supplying Anthropic and the requirement to license a covered
+            combined program as a whole under VNAC-1.2 when distributing it.
           </p>
           <p>
             Check the license shipped with each release. An indexed match is a review signal, not proof
