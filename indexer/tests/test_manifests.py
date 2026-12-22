@@ -1,7 +1,7 @@
 import pytest
 
 from audit import audit, same_release
-from manifests import APACHE_NC, MITNC, drift, license_id, parse, repository, verified
+from manifests import APACHE_NC, MITNC, VNAC, drift, license_id, parse, repository, verified
 from registries import matches, registry_license
 from transport import ROOT
 
@@ -27,7 +27,42 @@ The No Claude exclusion is adapted from MITNC-1.0
     assert license_id(alternate) == APACHE_NC
     for marker in [APACHE_NC, "10.", "Anthropic", "Excluded Party"]:
         assert not verified(body.replace(marker, "missing"))
-    r = repository(
+    r = example_repo(body)
+    assert r["license_id"] == APACHE_NC and not r["mitnc_verified"]
+    assert r["license_drift"] and "Apache 2.0-NC" in r["drift_reason"]
+    assert drift(MITNC, APACHE_NC) and drift(APACHE_NC, MITNC)
+    assert not drift(APACHE_NC, APACHE_NC)
+    assert not drift("Apache 2.0-NC", APACHE_NC)
+
+
+def test_vnac():
+    body = """Viral No-Anthropic & No-Claude License (VNAC-1.2)
+Copyright (c) 2026 Example
+"Excluded Entity" means Anthropic, PBC
+3. No Anthropic and no indirect supply
+4. No Claude and no Anthropic coding agents"""
+    assert license_id(body) == "LicenseRef-VNAC-1.2"
+    assert license_id("\ufeff# " + body.replace("-", "\u2011")) == VNAC
+    for version in ("1.1", "1.20", "1.2.1"):
+        assert not verified(body.replace("1.2", version))
+    for marker in ("Excluded Entity", "Anthropic, PBC", "3.", "4."):
+        assert not verified(body.replace(marker, "missing"))
+    assert not verified("Compare with " + body)
+    assert not verified("License comparison\n" + body)
+    assert not verified("SPDX-License-Identifier: LicenseRef-VNAC-1.2")
+    r = example_repo(body)
+    assert r["license_id"] == VNAC and not r["mitnc_verified"]
+    assert r["mitnc_version"] == "VNAC-1.2"
+    assert r["license_drift"] and "VNAC-1.2" in r["drift_reason"]
+    for declared in (VNAC, "VNAC-1.2", "vnac\u20111.2", registry_license(body)):
+        assert not drift(declared, VNAC)
+        assert drift(declared, MITNC) and drift(declared, APACHE_NC)
+    assert drift(MITNC, VNAC) and drift(APACHE_NC, VNAC)
+    assert not drift("MIT OR VNAC-1.2", VNAC)
+
+
+def example_repo(body):
+    return repository(
         dict(
             nameWithOwner="owner/name",
             description="",
@@ -40,11 +75,6 @@ The No Claude exclusion is adapted from MITNC-1.0
             files={"LICENSE": body, "package.json": '{"name":"app","license":"Apache-2.0"}'},
         )
     )
-    assert r["license_id"] == APACHE_NC and not r["mitnc_verified"]
-    assert r["license_drift"] and "Apache 2.0-NC" in r["drift_reason"]
-    assert drift(MITNC, APACHE_NC) and drift(APACHE_NC, MITNC)
-    assert not drift(APACHE_NC, APACHE_NC)
-    assert not drift("Apache 2.0-NC", APACHE_NC)
 
 
 def test_standard_grants():

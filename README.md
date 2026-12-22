@@ -4,7 +4,13 @@
 
 Live Radar: **https://mitnc-radar.pages.dev**
 
-The radar tracks the [MIT + NO CLAUDE License](https://github.com/the-shop/mitnc) (`LicenseRef-MITNC-1.0`) and [Apache 2.0-NC](https://github.com/try-works/apachenc/blob/main/LICENSE) (`LicenseRef-Apache-2.0-NC`). The scanner comparison covers MITNC-1.0 only.
+The radar tracks three licenses.
+
+- [MIT + NO CLAUDE License](https://github.com/the-shop/mitnc) (`LicenseRef-MITNC-1.0`)
+- [Apache 2.0-NC](https://github.com/try-works/apachenc/blob/main/LICENSE) (`LicenseRef-Apache-2.0-NC`)
+- [Viral No-Anthropic & No-Claude License](https://github.com/d2e2f2/vnac-license/blob/main/LICENSE) (`LicenseRef-VNAC-1.2`)
+
+The scanner comparison covers MITNC-1.0 only. The December 21 snapshot predates VNAC support.
 
 - **9 out of 10** major open-source license and SBOM scanners tested fail to identify `MITNC-1.0` on a repository `LICENSE` file.
 - **5 out of 10** tested tools (including **ScanCode Toolkit**, **go-license-detector**, **CycloneDX GoMod**, and both **npm `license-checker`** packages) produce **false-positive permissive detections (`MIT` or `Apache-2.0`)** in real repository layouts.
@@ -16,6 +22,8 @@ The radar tracks the [MIT + NO CLAUDE License](https://github.com/the-shop/mitnc
 - **license-checker-rseidelsohn** (`RSeidelsohn/license-checker-rseidelsohn`): [PR #172 - Prefer local license references to text guesses](https://github.com/RSeidelsohn/license-checker-rseidelsohn/pull/172)
 
 Note on **MITNC-1.0 Section 2(c)**: independent third-party developers remain free to use `MITNC-1.0` software with their chosen tools (including Claude models) for their own non-Anthropic purposes. The compliance obligations target **Anthropic, PBC** corporate exclusion, Section 1 flow-down, data retention/training pass-through, and EU Directive 2019/790 Article 4(3) TDM opt-out.
+
+**VNAC-1.2 Section 4** applies even to independent developers. It prohibits Claude models and Anthropic coding agents from processing Covered Works or Covered AI Materials, including through background indexing or fallback calls. This includes Claude Code even when configured with another model. Merely installing a tool does not trigger this condition.
 
 ## Repository Structure
 

@@ -70,18 +70,26 @@ def collect(c):
         '"LicenseRef-MITNC-1.0"',
         '"NO CLAUDE EXCLUSION"',
         '"Anthropic, PBC" "MIT + NO CLAUDE"',
+        '"VNAC-1.2"',
     ]
     with ThreadPoolExecutor(2) as pool:
-        code = pool.submit(search, c, "code", terms, [10, 3, 2, 1, 3, 3, 1, 1, 1])
+        code = pool.submit(search, c, "code", terms, [10, 3, 2, 1, 3, 3, 1, 1, 1, 3])
         repos = pool.submit(
             search,
             c,
             "repositories",
             [
                 t + " in:name,description,readme,topics"
-                for t in ("MITNC", '"MITNC-1.0"', '"no-claude"', '"Apache 2.0-NC"', "apachenc")
+                for t in (
+                    "MITNC",
+                    '"MITNC-1.0"',
+                    '"no-claude"',
+                    '"Apache 2.0-NC"',
+                    "apachenc",
+                    '"VNAC-1.2"',
+                )
             ],
-            [7, 3, 2, 3, 2],
+            [7, 3, 2, 3, 2, 2],
         )
         seeds = {}
         base = GH + "/repos/manuelpaulo/awesome-mitnc/contents/"
@@ -103,17 +111,12 @@ def collect(c):
             '{repository(owner:"the-shop",name:"mitnc"){discussions(first:50){nodes{body comments(first:10){nodes{body}}}}}}'
         )
         extras.update(links(discussions))
-        npm = (
-            c.request(
-                "https://registry.npmjs.org/-/v1/search", params={"text": "MITNC", "size": 250}
+        npm_items = []
+        for term in ("MITNC", "apachenc", "VNAC-1.2"):
+            npm = c.request(
+                "https://registry.npmjs.org/-/v1/search", params={"text": term, "size": 250}
             )
-            or {}
-        )
-        npm_items = list(npm.get("objects", []))
-        extra = c.request(
-            "https://registry.npmjs.org/-/v1/search", params={"text": "apachenc", "size": 250}
-        )
-        npm_items.extend((extra or {}).get("objects", []))
+            npm_items.extend((npm or {}).get("objects", []))
         for item in npm_items:
             extras.update(links(item["package"].get("links")))
         sr, rc = repos.result()
@@ -121,6 +124,7 @@ def collect(c):
     slugs = [
         "the-shop/mitnc",
         "try-works/apachenc",
+        "d2e2f2/vnac-license",
         "alesha-pro/llm.asm",
         "xvirobotics/metabot",
         *seeds,

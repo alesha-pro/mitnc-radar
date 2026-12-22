@@ -155,8 +155,9 @@ def audit(records, repos, packages, now):
         f"deps.dev graphs ({len(graphs)}, registry-linked releases only, earlier release when latest unavailable): "
         + (", ".join(n["package"] + "@" + n["graph_version"] for _, n in graphs) or "none")
         + ". "
-        "Name matches do not establish use of any licensed version or a violation. MITNC-1.0 and Apache 2.0-NC describe current repository files, "
-        "not necessarily published artifacts. See MITNC Section 2(c) and Apache 2.0-NC Section 10(c)."
+        "Name matches do not establish use of any licensed version or a violation. MITNC-1.0, Apache 2.0-NC and VNAC-1.2 "
+        "describe current repository files. Published artifacts may differ. "
+        "See MITNC Section 2(c), Apache 2.0-NC Section 10(c) and VNAC-1.2 Sections 3-5."
     )
     return dict(
         scanned_at=now,

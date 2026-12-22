@@ -3,7 +3,7 @@ import re
 from collections import Counter
 from datetime import datetime
 
-from manifests import APACHE_NC, MITNC
+from manifests import LICENSE_NAMES, MITNC
 from transport import ROOT
 
 TRANSLATE = str.maketrans({"\u2014": "-", "\xab": '"', "\xbb": '"'})
@@ -157,9 +157,9 @@ def validate(s, g):
     )
     require(
         all(
-            r["license_id"] in (MITNC, APACHE_NC)
+            r["license_id"] in LICENSE_NAMES
             and r["mitnc_verified"] == (r["license_id"] == MITNC)
-            and r["mitnc_version"] == ("MITNC-1.0" if r["license_id"] == MITNC else "Apache 2.0-NC")
+            and r["mitnc_version"] == LICENSE_NAMES[r["license_id"]]
             and r["mitnc_file"]
             and r["license_drift"] == bool(r["drift_reason"])
             for r in repos.values()

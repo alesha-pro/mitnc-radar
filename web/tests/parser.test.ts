@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import type { Package, Snapshot } from '../shared/schema'
 import { check, example } from '../src/audit'
 import { detectMITNC, identify, parseFile } from '../src/parser'
-import { APACHE, MITNC } from '../shared/schema'
+import { APACHE, MITNC, VNAC, licenseIds, licenseLabel } from '../shared/schema'
 
 const pkg = (eco: string, name = 'frame-kit', drift = false): Package => ({
   name,
@@ -51,6 +51,46 @@ describe('MITNC text evidence', () => {
   it('does not convert an ordinary MIT grant into a Python requirement', () =>
     expect(run('MIT License\nPermission is hereby granted').status).toBe('CLEAN'))
 })
+describe('VNAC-1.2', () => {
+  const title = 'Viral No-Anthropic & No-Claude License (VNAC-1.2)'
+  it('labels the license separately in the dashboard and recognizes the template without SPDX', () => {
+    const text = title + '\r\n\r\nCopyright (c) 2026 Example\r\n\r\n1. Definitions'
+    expect(licenseIds).toContain(VNAC)
+    expect(licenseLabel(VNAC)).toBe('VNAC-1.2')
+    expect(detectMITNC(text)).toBe(false)
+    for (const filename of ['', 'LICENSE']) {
+      expect(run(text, filename, []).hits[0].licenseId).toBe(VNAC)
+    }
+  })
+  it.each([
+    VNAC, 'VNAC-1.2', 'VNAC\u20101.2', '\ufeff# ' + title, '(MIT OR LicenseRef-VNAC-1.2)',
+    'Copyright Example\nSPDX-License-Identifier: LicenseRef-VNAC-1.2\n',
+  ])('matches %s', (text) => expect(identify(text)).toBe(VNAC))
+  it.each([
+    'VNAC', 'VNAC-1.1', 'VNAC-1.20', 'VNAC-1.2.1', 'NonVNAC-1.2', VNAC + '-extra',
+    title.replace('1.2', '1.3'), 'Compare with VNAC-1.2', 'https://example.org/VNAC-1.2',
+    'No Claude and no Anthropic coding agents',
+  ])('ignores %s', (value) => expect(identify(value)).toBe(''))
+  it('recognizes declarations independently in manifests and multi-license SBOMs', () => {
+    for (const doc of [
+      { name: 'lib', license: 'VNAC-1.2' },
+      { spdxVersion: 'SPDX-2.3', packages: [
+        { name: 'lib', licenseDeclared: 'MIT', licenseInfoFromFiles: ['LicenseRef-custom'] },
+      ], hasExtractedLicensingInfos: [{ licenseId: 'LicenseRef-custom', extractedText: title }] },
+      { bomFormat: 'CycloneDX', components: [
+        { name: 'lib', licenses: [{ license: { id: 'MIT' } }, { expression: VNAC }] },
+      ] },
+    ]) expect(run(JSON.stringify(doc), '', []).hits[0].licenseId).toBe(VNAC)
+  })
+  it('reports upstream VNAC separately from a release declaration', () => {
+    const repos = [{ full_name: 'example/frame-kit', license_id: VNAC, mitnc_verified: false }] as Snapshot['repos']
+    const result = check({
+      text: '{"lockfileVersion":3,"packages":{"node_modules/frame-kit":{"license":"MIT"}}}',
+      filename: 'package-lock.json', packages: [{ ...pkg('npm'), actual_license: 'MIT' }], repos,
+    })
+    expect(result.hits[0]).toMatchObject({ declared: 'MIT', upstream: VNAC, drift: true })
+  })
+})
 describe('Apache 2.0-NC and release drift', () => {
   const text = [
     'Apache 2.0-NC License',
@@ -87,7 +127,7 @@ describe('Apache 2.0-NC and release drift', () => {
       filename: 'package.json', packages: [], repos })
     expect(result.hits[0].upstream).toBe(APACHE)
   })
-  it.each([MITNC, APACHE])('preserves the input license separately from upstream %s', (id) => {
+  it.each([MITNC, APACHE, VNAC])('preserves the input license separately from upstream %s', (id) => {
     const doc = { bomFormat: 'CycloneDX', components: [
       { purl: 'pkg:pypi/asynch@0.4.1', licenses: [{ license: { id: 'Apache-2.0' } }] },
     ] }

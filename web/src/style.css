@@ -449,6 +449,10 @@ select:hover {
   background: #e6efff;
   color: #224b90;
 }
+.badge.vnac {
+  background: #f1eaff;
+  color: #5c3492;
+}
 .badge.red {
   background: #fce9e6;
   color: #ac291d;

@@ -5,7 +5,13 @@ Never include em dashes or guillemets in public strings.
 
 ## 1. `data/snapshot.json` (produced by Indexer W2; consumed by CLI W3 and Web W4)
 
-Version 1.1 adds `repos[].license_id`: `LicenseRef-MITNC-1.0` or `LicenseRef-Apache-2.0-NC`. Only verified root licenses are indexed. Older records without this key are MITNC only when `mitnc_verified` is true. For compatibility, `mitnc_verified` remains false for Apache 2.0-NC, `mitnc_file` holds the source path for either family, and `mitnc_version` carries the display label (`MITNC-1.0` or `Apache 2.0-NC`).
+Version 1.1 adds `repos[].license_id`. Only verified root licenses are indexed. Older records without this key are MITNC only when `mitnc_verified` is true. For compatibility, `mitnc_file` holds the source path for all three families.
+
+| `license_id` | `mitnc_version` | `mitnc_verified` |
+| --- | --- | --- |
+| `LicenseRef-MITNC-1.0` | `MITNC-1.0` | `true` |
+| `LicenseRef-Apache-2.0-NC` | `Apache 2.0-NC` | `false` |
+| `LicenseRef-VNAC-1.2` | `VNAC-1.2` | `false` |
 
 For packages, `actual_license` is the linked repository's license at the indexed commit, not the contents of a release archive. `declared_license` is registry metadata. A package drift flag prompts review before an upgrade or git install; it does not change the license of a published version. `summary.license_drift_count` counts repositories with a conflicting root manifest, not packages. The GitHub estimate remains the MITNC-1.0 mention query; it is not a sum of overlapping searches.
 
@@ -86,14 +92,14 @@ For packages, `actual_license` is the linked repository's license at the indexed
         "mitnc_hits": []
       }
     ],
-    "methodology_note": "Checked public repositories under github.com/anthropics against indexed MITNC-1.0 packages and repos."
+    "methodology_note": "Checked public repositories under github.com/anthropics against indexed packages and repos for all tracked licenses."
   }
 }
 ```
 
 ## 2. `data/supply-chain-graph.json` (produced by Indexer W2; consumed by Web W4)
 
-The legacy node type `mitnc_package` includes both families. Join on `repo` to the snapshot's `full_name` to retrieve the upstream license. The audit key `mitnc_hits` likewise covers both families.
+The legacy node type `mitnc_package` and audit key `mitnc_hits` include all three families. Join on `repo` to the snapshot's `full_name` to retrieve the upstream license.
 
 ```json
 {

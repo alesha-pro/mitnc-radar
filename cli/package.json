@@ -1,7 +1,7 @@
 {
   "name": "mitnc-audit",
   "version": "1.1.0",
-  "description": "Offline-first MITNC-1.0 and Apache 2.0-NC dependency, license drift and SBOM auditor",
+  "description": "Offline-first MITNC-1.0, Apache 2.0-NC and VNAC-1.2 dependency, license drift and SBOM auditor",
   "license": "LicenseRef-MITNC-1.0",
   "type": "module",
   "engines": { "node": ">=20.19" },

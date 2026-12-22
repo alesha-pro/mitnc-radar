@@ -3,8 +3,8 @@ import { posix } from "node:path";
 import type { Report } from "../model.js";
 
 const rules = [
-  { id: "MITNC001", name: "DirectOrLocalMITNC", description: "Direct or local MITNC-1.0 or Apache 2.0-NC evidence" },
-  { id: "MITNC002", name: "IndirectMITNC", description: "Transitive or unresolved MITNC-1.0 or Apache 2.0-NC evidence" },
+  { id: "MITNC001", name: "DirectOrLocalMITNC", description: "Direct or local MITNC-1.0, Apache 2.0-NC or VNAC-1.2 evidence" },
+  { id: "MITNC002", name: "IndirectMITNC", description: "Transitive or unresolved MITNC-1.0, Apache 2.0-NC or VNAC-1.2 evidence" },
   { id: "MITNC003", name: "MITNCLicenseDrift", description: "License Drift: declaration differs from license evidence" }
 ];
 
